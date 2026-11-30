@@ -1,0 +1,11 @@
+sensitive_files=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR \
+  | grep -E '^\.claude/|(^|/)(\.env(\..*)?|id_rsa[^/]*|id_ed25519[^/]*|[^/]*\.(pem|key|p12|pfx|sqlite|dump))$' \
+  | grep -vE '(^|/)\.env\.example$' || true)
+
+if [ -n "$sensitive_files" ]; then
+  echo "Commit blocked. Sensitive files are staged:"
+  echo "$sensitive_files"
+  exit 1
+fi
+
+pnpm exec lint-staged --concurrent false
