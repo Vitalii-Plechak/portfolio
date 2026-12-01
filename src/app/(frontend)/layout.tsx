@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 
+import { SkipToContent } from "@/components/ui/skip-to-content";
 import { Scrollbar } from "@/features/scrollbar/scrollbar";
 import { SiteHeader } from "@/features/site-header/site-header";
 import { FONT_VARIABLES } from "@/lib/fonts";
@@ -23,13 +24,7 @@ export default function FrontendLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <ThemeProvider attribute="data-theme" storageKey="theme">
-          <a
-            href="#main"
-            className="fixed inset-x-0 top-0 z-100 -translate-y-full bg-ink px-3.5 py-2.5 text-center text-ground
-              transition-transform duration-300 ease-out focus:translate-y-0 motion-reduce:transition-none"
-          >
-            Skip to content
-          </a>
+          <SkipToContent href="#main" />
           <SiteHeader />
           <main id="main">{children}</main>
           <Scrollbar />
