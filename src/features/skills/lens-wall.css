@@ -67,6 +67,7 @@
   .lens-blur {
     filter: none;
     opacity: 1;
+    color: var(--spark);
   }
 
   .lens-sharp,

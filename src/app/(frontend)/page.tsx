@@ -1,3 +1,4 @@
+import { CharacterPortrait } from "@/features/character/character-portrait";
 import { CharacterStage } from "@/features/character/character-stage";
 import { Hero } from "@/features/hero/hero";
 import { PageLoader } from "@/features/page-loader/page-loader";
@@ -9,9 +10,12 @@ export default function HomePage() {
   return (
     <>
       <PageLoader />
-      <Hero />
+      <Hero>
+        <CharacterPortrait outfit="casual" />
+      </Hero>
       <Skills>
         <CharacterStage />
+        <CharacterPortrait outfit="hiking" />
       </Skills>
       {SECTIONS.filter(({ id }) => id !== "hero" && id !== "skills").map(({ id, label }) => (
         <section key={id} id={id} className="mx-auto grid min-h-svh w-content place-items-center">

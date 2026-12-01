@@ -27,7 +27,7 @@ function NameWord({ word, delay }: { word: string; delay: string }) {
   );
 }
 
-export async function Hero() {
+export async function Hero({ children }: { children?: React.ReactNode }) {
   const { hero } = await getHomePage();
   const { firstName, lastName, role, statement } = hero;
 
@@ -105,6 +105,7 @@ export async function Hero() {
         </div>
         <BookCallBadge />
       </div>
+      {children}
     </section>
   );
 }
