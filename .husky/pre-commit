@@ -1,3 +1,10 @@
+case "$(git branch --show-current)" in
+  develop | main)
+    echo "Commit blocked. Commit to a feature branch, then merge it through a pull request."
+    exit 1
+    ;;
+esac
+
 sensitive_files=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR \
   | grep -E '^\.claude/|(^|/)(\.env(\..*)?|id_rsa[^/]*|id_ed25519[^/]*|[^/]*\.(pem|key|p12|pfx|sqlite|dump))$' \
   | grep -vE '(^|/)\.env\.example$' || true)

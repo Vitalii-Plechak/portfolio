@@ -45,7 +45,8 @@ The hooks run through husky.
 
 | Hook         | Check                                                                                                            |
 | ------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `pre-commit` | Blocks staged env files, keys, certificates, database files, and files in `.claude/`.                            |
+| `pre-commit` | Blocks commits on `develop` and `main`.                                                                          |
+|              | Blocks staged env files, keys, certificates, database files, and files in `.claude/`.                            |
 |              | If a Payload schema file is staged, regenerates the types and the import map. Blocks the commit if they changed. |
 |              | Runs Prettier, ESLint, and secretlint on the staged files.                                                       |
 | `commit-msg` | Runs commitlint with the rules in the `commitlint` field of `package.json`.                                      |
