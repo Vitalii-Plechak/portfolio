@@ -51,4 +51,53 @@ describe("seed", () => {
 
     expect(afterSecondRun).toBe(afterFirstRun);
   });
+
+  it("fills each content collection with related documents", async () => {
+    await seed(payload);
+
+    const positions = await payload.find({ collection: "positions", pagination: false });
+    const projects = await payload.find({ collection: "projects", pagination: false, depth: 0 });
+    const caseStudies = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
+
+    expect(positions.docs.some(({ endDate }) => !endDate)).toBe(true);
+    expect(positions.docs.map(({ slug }) => slug)).toContain("northwind-systems");
+    expect(caseStudies.docs.map(({ slug }) => slug)).toContain("lorem-ipsum-case-study");
+    expect(projects.docs.length).toBeGreaterThan(0);
+    expect(caseStudies.docs.length).toBeGreaterThan(0);
+
+    const positionIds = positions.docs.map(({ id }) => id);
+    const projectIds = projects.docs.map(({ id }) => id);
+
+    for (const { position, stackTools } of projects.docs) {
+      expect(positionIds).toContain(position);
+      expect(stackTools).not.toHaveLength(0);
+    }
+
+    for (const { project } of caseStudies.docs) {
+      expect(projectIds).toContain(project);
+    }
+  });
+
+  it("fills site settings without a resume", async () => {
+    await seed(payload);
+
+    const { email, bookingUrl, resume } = await payload.findGlobal({ slug: "site-settings" });
+
+    expect(email).toEqual(expect.any(String));
+    expect(bookingUrl).toEqual(expect.any(String));
+    expect(resume).toBeFalsy();
+  });
+
+  it("keeps the content counts on a second run", async () => {
+    const collections = ["positions", "projects", "case-studies"] as const;
+    const countAll = async () =>
+      Promise.all(collections.map(async (collection) => (await payload.count({ collection })).totalDocs));
+
+    await seed(payload);
+    const afterFirstRun = await countAll();
+
+    await seed(payload);
+
+    expect(await countAll()).toEqual(afterFirstRun);
+  });
 });

@@ -9,3 +9,4 @@ next-env.d.ts
 .vscode/
 .vsconfig
 .DS_Store
+/media
