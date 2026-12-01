@@ -1,0 +1,103 @@
+import config from "@payload-config";
+import { getPayload, type Payload } from "payload";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { seed } from "./seed";
+
+describe("seed", () => {
+  let payload: Payload;
+
+  beforeAll(async () => {
+    payload = await getPayload({ config });
+  });
+
+  afterAll(async () => {
+    await payload.destroy();
+  });
+
+  it("hero tab content of the home page", async () => {
+    await seed(payload);
+
+    const { hero } = await payload.findGlobal({ slug: "home-page" });
+
+    expect(hero).toEqual({
+      firstName: expect.any(String),
+      lastName: expect.any(String),
+      role: expect.objectContaining({ root: expect.any(Object) }),
+      statement: expect.objectContaining({ root: expect.any(Object) }),
+    });
+  });
+
+  it("fills the skills tab with standards and tool groups", async () => {
+    await seed(payload);
+
+    const { skills } = await payload.findGlobal({ slug: "home-page", depth: 1 });
+
+    expect(skills.standards.length).toBeGreaterThan(0);
+    expect(skills.toolGroups.length).toBeGreaterThan(0);
+
+    for (const { stackTools } of skills.toolGroups) {
+      expect(stackTools).not.toHaveLength(0);
+      expect(stackTools).toEqual(expect.arrayContaining([expect.objectContaining({ name: expect.any(String) })]));
+    }
+  });
+
+  it("keeps the stack tool count on a second run", async () => {
+    await seed(payload);
+    const { totalDocs: afterFirstRun } = await payload.count({ collection: "stack-tools" });
+
+    await seed(payload);
+    const { totalDocs: afterSecondRun } = await payload.count({ collection: "stack-tools" });
+
+    expect(afterSecondRun).toBe(afterFirstRun);
+  });
+
+  it("fills each content collection with related documents", async () => {
+    await seed(payload);
+
+    const positions = await payload.find({ collection: "positions", pagination: false });
+    const projects = await payload.find({ collection: "projects", pagination: false, depth: 0 });
+    const caseStudies = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
+
+    expect(positions.docs.some(({ endDate }) => !endDate)).toBe(true);
+    expect(positions.docs.map(({ slug }) => slug)).toContain("northwind-systems");
+    expect(caseStudies.docs.map(({ slug }) => slug)).toContain("lorem-ipsum-case-study");
+    expect(projects.docs.length).toBeGreaterThan(0);
+    expect(caseStudies.docs.length).toBeGreaterThan(0);
+
+    const positionIds = positions.docs.map(({ id }) => id);
+    const projectIds = projects.docs.map(({ id }) => id);
+
+    for (const { position, stackTools } of projects.docs) {
+      expect(positionIds).toContain(position);
+      expect(stackTools).not.toHaveLength(0);
+    }
+
+    for (const { project } of caseStudies.docs) {
+      expect(projectIds).toContain(project);
+    }
+  });
+
+  it("fills site settings without a resume", async () => {
+    await seed(payload);
+
+    const { email, bookingUrl, resume } = await payload.findGlobal({ slug: "site-settings" });
+
+    expect(email).toEqual(expect.any(String));
+    expect(bookingUrl).toEqual(expect.any(String));
+    expect(resume).toBeFalsy();
+  });
+
+  it("keeps the content counts on a second run", async () => {
+    const collections = ["positions", "projects", "case-studies"] as const;
+    const countAll = async () =>
+      Promise.all(collections.map(async (collection) => (await payload.count({ collection })).totalDocs));
+
+    await seed(payload);
+    const afterFirstRun = await countAll();
+
+    await seed(payload);
+
+    expect(await countAll()).toEqual(afterFirstRun);
+  });
+});

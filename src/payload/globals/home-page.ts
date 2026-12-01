@@ -1,0 +1,73 @@
+import type { GlobalConfig } from "payload";
+
+import { createGlobalRevalidateHooks } from "@/lib/revalidate-cache-tag-hooks";
+
+import { inlineMarksEditor } from "../inline-marks-editor";
+
+export const HomePage: GlobalConfig = {
+  slug: "home-page",
+  hooks: createGlobalRevalidateHooks("home-page"),
+  fields: [
+    {
+      type: "tabs",
+      tabs: [
+        {
+          name: "hero",
+          label: "Hero",
+          fields: [
+            { name: "firstName", type: "text", required: true },
+            { name: "lastName", type: "text", required: true },
+            {
+              name: "role",
+              type: "richText",
+              required: true,
+              editor: inlineMarksEditor,
+              admin: { description: "Bold text takes the accent colour." },
+            },
+            {
+              name: "statement",
+              type: "richText",
+              required: true,
+              editor: inlineMarksEditor,
+              admin: { description: "Underlined text gets the scribble." },
+            },
+          ],
+        },
+        {
+          name: "skills",
+          label: "Skills",
+          fields: [
+            { name: "titleLead", type: "text", required: true, admin: { description: "The light part of the title." } },
+            {
+              name: "titleEmphasis",
+              type: "text",
+              required: true,
+              admin: { description: "The heavy part of the title." },
+            },
+            {
+              name: "standards",
+              type: "array",
+              required: true,
+              minRows: 1,
+              fields: [
+                { name: "name", type: "text", required: true },
+                { name: "summary", type: "textarea", required: true },
+              ],
+            },
+            { name: "toolsIntro", type: "text", required: true },
+            {
+              name: "toolGroups",
+              type: "array",
+              required: true,
+              minRows: 1,
+              fields: [
+                { name: "name", type: "text", required: true },
+                { name: "stackTools", type: "relationship", relationTo: "stack-tools", hasMany: true, required: true },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};

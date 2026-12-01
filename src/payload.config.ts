@@ -3,7 +3,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 
+import { CaseStudies } from "./payload/collections/case-studies";
+import { Media } from "./payload/collections/media";
+import { Positions } from "./payload/collections/positions";
+import { Projects } from "./payload/collections/projects";
+import { StackTools } from "./payload/collections/stack-tools";
 import { Users } from "./payload/collections/users";
+import { HomePage } from "./payload/globals/home-page";
+import { SiteSettings } from "./payload/globals/site-settings";
 
 const sourceDirectory = path.dirname(fileURLToPath(import.meta.url));
 
@@ -14,7 +21,8 @@ export default buildConfig({
       baseDir: sourceDirectory,
     },
   },
-  collections: [Users],
+  collections: [Users, Media, StackTools, Positions, Projects, CaseStudies],
+  globals: [HomePage, SiteSettings],
   secret: process.env.PAYLOAD_SECRET ?? "",
   db: postgresAdapter({
     pool: {

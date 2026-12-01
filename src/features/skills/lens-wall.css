@@ -1,0 +1,107 @@
+.lens-wall {
+  --lens-x: 50%;
+  --lens-y: 50%;
+  --lens-radius: 80px;
+}
+
+.lens-layer {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.1vw, 50px);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+
+  & > span {
+    margin-right: 0.34em;
+    white-space: nowrap;
+  }
+
+  & > span:nth-child(3n + 2) {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    font-stretch: normal;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+
+.lens-blur {
+  filter: blur(5px);
+  opacity: 0.5;
+}
+
+.lens-sharp {
+  position: absolute;
+  inset: 0;
+  color: var(--spark);
+  clip-path: circle(var(--lens-radius) at var(--lens-x) var(--lens-y));
+}
+
+:root[data-theme="dark"] .lens-sharp {
+  text-shadow: 0 0 24px rgb(95 211 243 / 0.45);
+}
+
+.lens-ring {
+  position: absolute;
+  top: var(--lens-y);
+  left: var(--lens-x);
+  width: calc(var(--lens-radius) * 2);
+  height: calc(var(--lens-radius) * 2);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  .lens-wall:not([data-revealed]) {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-blur {
+    filter: none;
+    opacity: 1;
+    color: var(--spark);
+  }
+
+  .lens-sharp,
+  .lens-ring {
+    display: none;
+  }
+}
+
+.lens-wall[data-revealed] {
+  & .lens-blur {
+    filter: none;
+    opacity: 1;
+    color: var(--spark);
+  }
+
+  & .lens-sharp,
+  & .lens-ring {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lens-blur,
+  .lens-sharp,
+  .lens-ring {
+    transition:
+      filter 0.7s ease,
+      opacity 0.7s ease,
+      color 0.7s ease;
+  }
+}
+
+@media (width < 48rem) {
+  .lens-wall {
+    overflow: clip;
+  }
+}

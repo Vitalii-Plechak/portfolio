@@ -53,6 +53,60 @@
   --mark-fold-shadow: var(--color-fold-deep);
 }
 
+@utility scribble-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 1.2s ease 0.9s;
+
+  :root[data-loaded] & {
+    stroke-dashoffset: 0;
+  }
+
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
+@utility glass-band {
+  background-color: color-mix(in srgb, var(--ground) 15%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
+  opacity: 0;
+  transition: opacity 0.9s ease 0.4s;
+
+  :root[data-loaded] & {
+    opacity: 1;
+  }
+
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+@utility animate-hero-entrance {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.9s ease var(--hero-entrance-delay, 0s),
+    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--hero-entrance-delay, 0s);
+
+  :root[data-loaded] & {
+    opacity: 1;
+    translate: none;
+  }
+
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
 @utility animate-scroll-slide {
   animation: scroll-slide auto linear both;
   animation-timeline: scroll(root);
@@ -74,6 +128,42 @@
 @utility animate-scroll-slide-down {
   animation: scroll-slide-down auto linear both;
   animation-timeline: scroll(root);
+}
+
+@utility animate-title-pop {
+  color: var(--spark);
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: title-pop linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 30%;
+    }
+  }
+}
+
+@utility animate-leaf-grow {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: leaf-grow linear both;
+      animation-timeline: view();
+      animation-range: cover 3% cover 20%;
+    }
+  }
+}
+
+@keyframes title-pop {
+  from {
+    color: color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+}
+
+@keyframes leaf-grow {
+  from {
+    scale: 0.2;
+    rotate: -30deg;
+    opacity: 0;
+  }
 }
 
 @keyframes scroll-slide {

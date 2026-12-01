@@ -21,7 +21,7 @@ function startObserver() {
         activate(crossingEntry.target.id as SectionId);
       }
     },
-    { rootMargin: "-50% 0px -50% 0px" },
+    { rootMargin: "-30% 0px -70% 0px" },
   );
 
   SECTIONS.forEach(({ id }) => {

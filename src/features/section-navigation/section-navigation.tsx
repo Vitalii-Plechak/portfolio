@@ -58,8 +58,8 @@ export function SectionNavigation() {
       <div
         aria-hidden="true"
         className={cn(
-          `pointer-events-none fixed inset-x-0 bottom-0 z-44 h-21 bg-ground
-          mask-[linear-gradient(transparent,black_34%)]`,
+          `pointer-events-none fixed inset-x-0 bottom-0 z-44 h-24 glass-band
+          mask-[linear-gradient(transparent,black_35%)]`,
           "transition-[background-color,opacity] duration-700 ease-[ease] motion-reduce:transition-none",
           "in-data-theme-switching:transition-none",
           activeSectionId === "experience" && "opacity-0",
