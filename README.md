@@ -22,22 +22,33 @@ The local Postgres listens on port 5433. Payload push mode makes the tables in t
 
 ## Scripts
 
-| Command                   | Action                                                    |
-| ------------------------- | --------------------------------------------------------- |
-| `pnpm dev`                | Starts the dev server.                                    |
-| `pnpm build`              | Builds the production app.                                |
-| `pnpm start`              | Starts the production server after a build.               |
-| `pnpm format`             | Formats all files with Prettier.                          |
-| `pnpm format:check`       | Checks the format and changes no file.                    |
-| `pnpm lint`               | Lints with ESLint.                                        |
-| `pnpm typecheck`          | Generates the Next.js route types and runs `tsc`.         |
-| `pnpm vitest`             | Runs the Vitest tests. Postgres must run.                 |
-| `pnpm db:start`           | Starts Postgres in Docker and waits until it is healthy.  |
-| `pnpm dev:start`          | Starts Postgres, then the dev server.                     |
-| `pnpm dev:stop`           | Stops the dev server of this project and Postgres.        |
-| `pnpm db:stop`            | Stops Postgres. The data stays in the Docker volume.      |
-| `pnpm generate:types`     | Generates `src/payload-types.ts` from the Payload config. |
-| `pnpm generate:importmap` | Generates the import map of the Payload admin.            |
+| Command                   | Action                                                       |
+| ------------------------- | ------------------------------------------------------------ |
+| `pnpm dev`                | Starts the dev server.                                       |
+| `pnpm build`              | Builds the production app.                                   |
+| `pnpm start`              | Starts the production server after a build.                  |
+| `pnpm format`             | Formats all files with Prettier.                             |
+| `pnpm format:check`       | Checks the format and changes no file.                       |
+| `pnpm lint`               | Lints with ESLint.                                           |
+| `pnpm typecheck`          | Generates the Next.js route types and runs `tsc`.            |
+| `pnpm seed`               | Fills the database with placeholder content.                 |
+| `pnpm vitest`             | Runs the Vitest tests on the test database.                  |
+| `pnpm db:start`           | Starts Postgres, waits until it is healthy, creates test DB. |
+| `pnpm dev:start`          | Starts Postgres, then the dev server.                        |
+| `pnpm dev:stop`           | Stops the dev server of this project and Postgres.           |
+| `pnpm db:stop`            | Stops Postgres. The data stays in the Docker volume.         |
+| `pnpm generate:types`     | Generates `src/payload-types.ts` from the Payload config.    |
+| `pnpm generate:importmap` | Generates the import map of the Payload admin.               |
+
+## Seed
+
+```bash
+pnpm seed
+```
+
+Warning: the seed replaces all content in the `DATABASE_URL` database.
+
+The tests use their own database, `portfolio_test`, from `TEST_DATABASE_URL`. `pnpm db:start` creates it.
 
 ## Git hooks
 

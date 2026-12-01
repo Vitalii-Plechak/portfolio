@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 
 import { Users } from "./payload/collections/users";
+import { HomePage } from "./payload/globals/home-page";
 
 const sourceDirectory = path.dirname(fileURLToPath(import.meta.url));
 
@@ -15,6 +16,7 @@ export default buildConfig({
     },
   },
   collections: [Users],
+  globals: [HomePage],
   secret: process.env.PAYLOAD_SECRET ?? "",
   db: postgresAdapter({
     pool: {

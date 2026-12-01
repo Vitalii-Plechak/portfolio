@@ -53,6 +53,25 @@
   --mark-fold-shadow: var(--color-fold-deep);
 }
 
+@utility scribble-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 1.8s ease 0.5s;
+
+  :root[data-loaded] & {
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
 @utility animate-scroll-slide {
   animation: scroll-slide auto linear both;
   animation-timeline: scroll(root);

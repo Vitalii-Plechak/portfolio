@@ -15,12 +15,13 @@
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
     "prepare": "husky",
-    "db:start": "docker compose up --detach --wait",
+    "db:start": "docker compose up --detach --wait && docker compose exec -T postgres sh -c \"createdb -U portfolio portfolio_test 2>/dev/null || true\"",
     "db:stop": "docker compose stop",
     "dev:start": "pnpm db:start && next dev",
     "dev:stop": "pkill -f \"$PWD/node_modules/.*next dev\"; pnpm db:stop",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap",
+    "seed": "payload run src/payload/seed.ts",
     "vitest": "vitest run"
   },
   "lint-staged": {
@@ -65,6 +66,7 @@
     "@base-ui/react": "1.9.0",
     "@payloadcms/db-postgres": "3.94.2",
     "@payloadcms/next": "3.94.2",
+    "@payloadcms/richtext-lexical": "3.94.2",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "graphql": "16.15.0",
