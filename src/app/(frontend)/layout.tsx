@@ -13,7 +13,13 @@ export const metadata: Metadata = {
 
 export default function FrontendLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-section={INITIAL_SECTION_ID} className={FONT_VARIABLES} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-section={INITIAL_SECTION_ID}
+      data-scroll-behavior="smooth"
+      className={FONT_VARIABLES}
+      suppressHydrationWarning
+    >
       <body>
         <ThemeProvider attribute="data-theme" storageKey="theme">
           <a

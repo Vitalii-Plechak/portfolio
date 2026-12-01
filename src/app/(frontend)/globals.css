@@ -45,6 +45,36 @@
   --font-body: var(--font-hanken-grotesk);
 }
 
+@utility animate-scroll-slide {
+  animation: scroll-slide auto linear both;
+  animation-timeline: scroll(root);
+}
+
+@utility animate-scroll-reveal {
+  animation: scroll-reveal auto linear both;
+  animation-timeline: scroll(root);
+}
+
+@keyframes scroll-slide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes scroll-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
 :root {
   --slant: 16px;
 
@@ -132,6 +162,12 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
