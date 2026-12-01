@@ -47,19 +47,23 @@ export async function Hero() {
           {BASE_LOCATION.name}
           <BaseClock />
         </span>
-        <Suspense fallback={<ClockSkeleton className="h-3.5 w-24" />}>
-          <WeatherLine />
-        </Suspense>
+        <div className="max-md:hidden">
+          <Suspense fallback={<ClockSkeleton className="h-3.5 w-24" />}>
+            <WeatherLine />
+          </Suspense>
+        </div>
       </div>
       <div
         className="absolute top-[calc(76px+2svh)] right-0 flex animate-hero-entrance items-baseline gap-x-4 text-sm
-          text-ink-soft [--hero-entrance-delay:0.4s] max-[900px]:hidden"
+          text-ink-soft [--hero-entrance-delay:0.4s]"
       >
         <span className="flex items-baseline gap-1.5">
           Your time
           <VisitorTime />
         </span>
-        <VisitorDifference />
+        <div className="max-md:hidden">
+          <VisitorDifference />
+        </div>
       </div>
       <h1
         id="hero-title"
