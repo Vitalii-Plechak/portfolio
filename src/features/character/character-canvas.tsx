@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { isReducedMotion } from "@/lib/reduced-motion";
 
-import { outfitForSection, PORTRAIT_ALT } from "./character-config";
+import { outfitForSection, PORTRAIT_ALT, smearTintFor } from "./character-config";
 import type { CharacterScene } from "./character-scene";
 
 const MAX_FRAME_SECONDS = 0.05;
@@ -76,9 +76,15 @@ export function CharacterCanvas() {
     };
   }, []);
 
+  const stageTheme = resolvedTheme === "dark" ? "dark" : "light";
+
   useEffect(() => {
-    scene?.light(resolvedTheme === "dark" ? "dark" : "light");
-  }, [scene, resolvedTheme]);
+    scene?.light(stageTheme);
+  }, [scene, stageTheme]);
+
+  useEffect(() => {
+    scene?.tint(smearTintFor(activeSectionId, stageTheme));
+  }, [scene, activeSectionId, stageTheme]);
 
   useEffect(() => {
     scene?.wear(outfitForSection(activeSectionId));
@@ -131,6 +137,7 @@ export function CharacterCanvas() {
       cancelAnimationFrame(frameId);
 
       if (isIntersecting && !document.hidden) {
+        scene?.settle();
         previousTime = performance.now();
         frameId = requestAnimationFrame(renderFrame);
       }

@@ -12,6 +12,7 @@ type StageLighting = {
   keyIntensity: number;
   rimColor: string;
   rimIntensity: number;
+  sparkColor: string;
 };
 
 export const STAGE_LIGHTING = {
@@ -23,6 +24,7 @@ export const STAGE_LIGHTING = {
     keyIntensity: 2.4,
     rimColor: "#9ad8bd",
     rimIntensity: 1.6,
+    sparkColor: "#fd550a",
   },
   dark: {
     skyColor: "#cfe2f0",
@@ -32,6 +34,7 @@ export const STAGE_LIGHTING = {
     keyIntensity: 2.1,
     rimColor: "#5fd3f3",
     rimIntensity: 3.4,
+    sparkColor: "#5fd3f3",
   },
 } satisfies Record<string, StageLighting>;
 
@@ -41,4 +44,10 @@ const CASUAL_SECTION_IDS: ReadonlySet<SectionId> = new Set(["hero", "contact"]);
 
 export function outfitForSection(sectionId: SectionId): Outfit {
   return CASUAL_SECTION_IDS.has(sectionId) ? "casual" : "hiking";
+}
+
+const CREST_COLOR = "#e0f354";
+
+export function smearTintFor(sectionId: SectionId, theme: StageTheme) {
+  return sectionId === "hero" ? CREST_COLOR : STAGE_LIGHTING[theme].sparkColor;
 }
