@@ -55,6 +55,20 @@
   --line: rgb(240 239 234 / 0.2);
   --spark: var(--color-mandarin);
   --footer-ground: var(--color-fold-deep);
+
+  --mark-monogram-top: #ecebe6;
+  --mark-monogram-bottom: #b5bcb8;
+  --mark-fold-top: #3f8a6c;
+  --mark-fold-bottom: var(--color-fold-light);
+  --mark-fold-shadow: var(--color-fold);
+}
+
+:root:not([data-theme="dark"]):is([data-section="skills"], [data-section="experience"], [data-section="contact"]) {
+  --mark-monogram-top: var(--color-graphite-soft);
+  --mark-monogram-bottom: var(--color-graphite);
+  --mark-fold-top: var(--color-fold);
+  --mark-fold-bottom: #5fa287;
+  --mark-fold-shadow: var(--color-fold-deep);
 }
 
 :root[data-section="skills"] {
@@ -132,4 +146,31 @@
       transition: none;
     }
   }
+
+  :root[data-theme-switching] body {
+    transition: none;
+  }
+
+  :root[data-theme="dark"] body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+/* Unlayered, so the focus outline also wins over component utilities such as `outline-none`. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
