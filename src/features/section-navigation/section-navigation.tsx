@@ -4,6 +4,7 @@ import { useEffect, useRef, type MouseEvent } from "react";
 
 import { useActiveSection } from "@/hooks/use-active-section";
 import { createLinePath, ELEVATION_PROFILE, ELEVATION_PROFILE_BOX } from "@/lib/elevation-profile";
+import { measureScrollableHeight, scrollToProgress } from "@/lib/scroll";
 import { SECTIONS } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
@@ -13,10 +14,6 @@ const PROFILE_LINE_PATH = createLinePath(ELEVATION_PROFILE);
 const PROFILE_AREA_PATH = `${PROFILE_LINE_PATH} L${BOX_WIDTH} ${BOX_HEIGHT} L0 ${BOX_HEIGHT} Z`;
 const PROFILE_LAYER = "absolute inset-x-0 top-0 h-8.5 w-full overflow-visible";
 const HIDDEN_WITHOUT_SCROLL_TIMELINE = "not-supports-[animation-timeline:scroll()]:hidden";
-
-function measureScrollableHeight() {
-  return Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-}
 
 export function SectionNavigation() {
   const activeSectionId = useActiveSection();
@@ -51,7 +48,7 @@ export function SectionNavigation() {
 
     const bounds = event.currentTarget.getBoundingClientRect();
 
-    window.scrollTo({ top: ((event.clientX - bounds.left) / bounds.width) * measureScrollableHeight() });
+    scrollToProgress((event.clientX - bounds.left) / bounds.width);
   }
 
   return (
@@ -113,8 +110,8 @@ export function SectionNavigation() {
               aria-current={id === activeSectionId || undefined}
               className="absolute bottom-0 -translate-x-1/2 text-xs/none font-semibold whitespace-nowrap opacity-70
                 transition-opacity duration-200 before:absolute before:bottom-4 before:left-1/2 before:h-1.75
-                before:w-[1.5px] before:bg-current hover:opacity-100 aria-[current=true]:opacity-100
-                max-[900px]:not-aria-[current=true]:text-[0px]"
+                before:w-[1.5px] before:bg-current hover:opacity-100 aria-current:opacity-100
+                max-[900px]:not-aria-current:text-[0px]"
             >
               {label}
             </a>

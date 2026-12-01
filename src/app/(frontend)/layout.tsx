@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 
+import { Scrollbar } from "@/features/scrollbar/scrollbar";
 import { SiteHeader } from "@/features/site-header/site-header";
 import { FONT_VARIABLES } from "@/lib/fonts";
 import { INITIAL_SECTION_ID } from "@/lib/sections";
@@ -31,6 +32,7 @@ export default function FrontendLayout({ children }: LayoutProps<"/">) {
           </a>
           <SiteHeader />
           <main id="main">{children}</main>
+          <Scrollbar />
         </ThemeProvider>
       </body>
     </html>

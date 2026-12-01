@@ -55,6 +55,11 @@
   animation-timeline: scroll(root);
 }
 
+@utility animate-scroll-slide-down {
+  animation: scroll-slide-down auto linear both;
+  animation-timeline: scroll(root);
+}
+
 @keyframes scroll-slide {
   from {
     transform: translateX(0);
@@ -62,6 +67,16 @@
 
   to {
     transform: translateX(100%);
+  }
+}
+
+@keyframes scroll-slide-down {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
   }
 }
 
@@ -167,6 +182,16 @@
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    html {
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
     }
   }
 
