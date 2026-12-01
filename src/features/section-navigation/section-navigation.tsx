@@ -3,15 +3,15 @@
 import { useEffect, useRef, type MouseEvent } from "react";
 
 import { useActiveSection } from "@/hooks/use-active-section";
-import { createLinePath, ELEVATION_PROFILE, ELEVATION_PROFILE_BOX } from "@/lib/elevation-profile";
+import {
+  ELEVATION_PROFILE_AREA_PATH,
+  ELEVATION_PROFILE_LINE_PATH,
+  ELEVATION_PROFILE_VIEW_BOX,
+} from "@/lib/elevation-profile";
 import { measureScrollableHeight, scrollToProgress } from "@/lib/scroll";
 import { SECTIONS } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
-const { width: BOX_WIDTH, height: BOX_HEIGHT } = ELEVATION_PROFILE_BOX;
-const PROFILE_VIEW_BOX = `0 0 ${BOX_WIDTH} ${BOX_HEIGHT}`;
-const PROFILE_LINE_PATH = createLinePath(ELEVATION_PROFILE);
-const PROFILE_AREA_PATH = `${PROFILE_LINE_PATH} L${BOX_WIDTH} ${BOX_HEIGHT} L0 ${BOX_HEIGHT} Z`;
 const PROFILE_LAYER = "absolute inset-x-0 top-0 h-8.5 w-full overflow-visible";
 const HIDDEN_WITHOUT_SCROLL_TIMELINE = "not-supports-[animation-timeline:scroll()]:hidden";
 
@@ -69,22 +69,27 @@ export function SectionNavigation() {
         onClick={scrollToPointer}
         className="fixed inset-x-0 bottom-3.5 z-45 mx-auto h-13 w-content cursor-pointer text-ink"
       >
-        <svg viewBox={PROFILE_VIEW_BOX} preserveAspectRatio="none" aria-hidden="true" className={PROFILE_LAYER}>
-          <path d={PROFILE_AREA_PATH} className="fill-current opacity-12" />
+        <svg
+          viewBox={ELEVATION_PROFILE_VIEW_BOX}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className={PROFILE_LAYER}
+        >
+          <path d={ELEVATION_PROFILE_AREA_PATH} className="fill-current opacity-12" />
           <path
-            d={PROFILE_LINE_PATH}
+            d={ELEVATION_PROFILE_LINE_PATH}
             vectorEffect="non-scaling-stroke"
             className="fill-none stroke-current stroke-[1.5] opacity-55"
           />
         </svg>
         <svg
-          viewBox={PROFILE_VIEW_BOX}
+          viewBox={ELEVATION_PROFILE_VIEW_BOX}
           preserveAspectRatio="none"
           aria-hidden="true"
           className={cn(PROFILE_LAYER, "animate-scroll-reveal", HIDDEN_WITHOUT_SCROLL_TIMELINE)}
         >
           <path
-            d={PROFILE_LINE_PATH}
+            d={ELEVATION_PROFILE_LINE_PATH}
             vectorEffect="non-scaling-stroke"
             className="fill-none stroke-accent stroke-[2.5]"
           />

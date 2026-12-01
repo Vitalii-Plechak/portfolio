@@ -45,14 +45,30 @@
   --font-body: var(--font-hanken-grotesk);
 }
 
+@utility mark-graphite {
+  --mark-monogram-top: var(--color-graphite-soft);
+  --mark-monogram-bottom: var(--color-graphite);
+  --mark-fold-top: var(--color-fold);
+  --mark-fold-bottom: #5fa287;
+  --mark-fold-shadow: var(--color-fold-deep);
+}
+
 @utility animate-scroll-slide {
   animation: scroll-slide auto linear both;
   animation-timeline: scroll(root);
 }
 
 @utility animate-scroll-reveal {
-  animation: scroll-reveal auto linear both;
+  animation: clip-reveal auto linear both;
   animation-timeline: scroll(root);
+}
+
+@utility animate-load-progress {
+  animation: clip-reveal var(--load-progress-duration) cubic-bezier(0.1, 1, 0.2, 0.9) both;
+}
+
+@utility animate-fallback-exit {
+  animation: fallback-exit 200ms ease var(--load-progress-duration) forwards;
 }
 
 @utility animate-scroll-slide-down {
@@ -80,7 +96,7 @@
   }
 }
 
-@keyframes scroll-reveal {
+@keyframes clip-reveal {
   from {
     clip-path: inset(0 100% 0 0);
   }
@@ -90,8 +106,16 @@
   }
 }
 
+@keyframes fallback-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 :root {
   --slant: 16px;
+  --load-progress-duration: 15s;
 
   --ground: var(--color-fold);
   --ink: var(--color-shirt);
@@ -109,11 +133,7 @@
 }
 
 :root:not([data-theme="dark"]):is([data-section="skills"], [data-section="experience"], [data-section="contact"]) {
-  --mark-monogram-top: var(--color-graphite-soft);
-  --mark-monogram-bottom: var(--color-graphite);
-  --mark-fold-top: var(--color-fold);
-  --mark-fold-bottom: #5fa287;
-  --mark-fold-shadow: var(--color-fold-deep);
+  @apply mark-graphite;
 }
 
 :root[data-section="skills"] {
