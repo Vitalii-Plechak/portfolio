@@ -20,7 +20,8 @@
     "dev:start": "pnpm db:start && next dev",
     "dev:stop": "pkill -f \"$PWD/node_modules/.*next dev\"; pnpm db:stop",
     "generate:types": "payload generate:types",
-    "generate:importmap": "payload generate:importmap"
+    "generate:importmap": "payload generate:importmap",
+    "vitest": "vitest run"
   },
   "lint-staged": {
     "*": [
@@ -81,6 +82,8 @@
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
     "secretlint": "^14.1.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

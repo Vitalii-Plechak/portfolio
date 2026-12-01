@@ -31,6 +31,7 @@ The local Postgres listens on port 5433. Payload push mode makes the tables in t
 | `pnpm format:check`       | Checks the format and changes no file.                    |
 | `pnpm lint`               | Lints with ESLint.                                        |
 | `pnpm typecheck`          | Generates the Next.js route types and runs `tsc`.         |
+| `pnpm test`               | Runs the Vitest tests. Postgres must run.                 |
 | `pnpm db:start`           | Starts Postgres in Docker and waits until it is healthy.  |
 | `pnpm dev:start`          | Starts Postgres, then the dev server.                     |
 | `pnpm dev:stop`           | Stops the dev server of this project and Postgres.        |
