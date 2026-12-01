@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme static {
+  --color-*: initial;
+  --color-graphite: #1c2321;
+  --color-graphite-soft: #4a5552;
+  --color-fold: #1f5f4a;
+  --color-fold-deep: #123b2e;
+  --color-fold-light: #9ad8bd;
+  --color-shirt: #f0efea;
+  --color-denim: #2f3352;
+  --color-sage: #7f9466;
+  --color-sage-light: #b9c7a3;
+  --color-leather: #c9844a;
+  --color-mandarin: #fd550a;
+  --color-crest: #e0f354;
+  --color-ice: #e4eef1;
+  --color-glacier: #5fd3f3;
+
+  --container-content: min(1360px, calc(100vw - clamp(32px, 7vw, 112px)));
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-spark: var(--spark);
+  --color-footer-ground: var(--footer-ground);
+
+  --color-background: var(--ground);
+  --color-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--ground);
+  --color-border: var(--line);
+  --color-ring: var(--accent);
+
+  --font-display: var(--font-bricolage-grotesque);
+  --font-serif: var(--font-cormorant-garamond);
+  --font-body: var(--font-hanken-grotesk);
+}
+
+:root {
+  --slant: 16px;
+
+  --ground: var(--color-fold);
+  --ink: var(--color-shirt);
+  --ink-soft: rgb(240 239 234 / 0.74);
+  --accent: var(--color-fold-light);
+  --line: rgb(240 239 234 / 0.2);
+  --spark: var(--color-mandarin);
+  --footer-ground: var(--color-fold-deep);
+}
+
+:root[data-section="skills"] {
+  --ground: var(--color-shirt);
+  --ink: var(--color-graphite);
+  --ink-soft: #545e5a;
+  --accent: var(--color-fold);
+  --line: rgb(28 35 33 / 0.14);
+}
+
+:root[data-section="experience"] {
+  --ground: #e6eae4;
+  --ink: var(--color-graphite);
+  --ink-soft: #545e5a;
+  --accent: var(--color-fold);
+  --line: rgb(28 35 33 / 0.14);
+}
+
+:root[data-section="case-studies"] {
+  --ground: var(--color-denim);
+  --accent: var(--color-crest);
+}
+
+:root[data-section="contact"] {
+  --ground: var(--color-fold-light);
+  --ink: var(--color-graphite);
+  --ink-soft: #2f4a40;
+  --accent: var(--color-fold-deep);
+  --line: rgb(28 35 33 / 0.18);
+}
+
+:root[data-theme="dark"] {
+  --ground: #071a4a;
+  --ink: var(--color-ice);
+  --ink-soft: rgb(228 238 241 / 0.72);
+  --accent: var(--color-fold-light);
+  --line: rgb(228 238 241 / 0.16);
+  --spark: var(--color-glacier);
+  --footer-ground: #03100f;
+}
+
+:root[data-theme="dark"][data-section="skills"] {
+  --ground: #0a1216;
+  --accent: var(--color-glacier);
+}
+
+:root[data-theme="dark"][data-section="experience"] {
+  --ground: #050c1c;
+  --accent: var(--color-glacier);
+}
+
+:root[data-theme="dark"][data-section="case-studies"] {
+  --ground: #0a1446;
+  --accent: var(--color-crest);
+}
+
+:root[data-theme="dark"][data-section="contact"] {
+  --ground: #072a31;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-ground font-body text-[18px]/[1.55] text-ink antialiased;
+    transition:
+      background-color 0.7s ease,
+      color 0.7s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      transition: none;
+    }
+  }
+}

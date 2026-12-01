@@ -24,7 +24,7 @@ const featureIsolationZones = readFeatureNames().map((featureName) => ({
   target: `${FEATURES_PATH}/${featureName}`,
   from: FEATURES_PATH,
   except: [`./${featureName}`],
-  message: "A feature never imports another feature (ADR-0002, rule 2).",
+  message: "A feature never imports another feature.",
 }));
 
 const architectureZones = [
@@ -32,22 +32,22 @@ const architectureZones = [
   {
     target: [FEATURES_PATH, ...SHARED_LAYERS, ...PAYLOAD_LAYER],
     from: "./src/app",
-    message: "Only app imports from app (ADR-0002, rule 5).",
+    message: "Only app imports from app.",
   },
   {
     target: SHARED_LAYERS,
     from: FEATURES_PATH,
-    message: "Shared code never imports a feature (ADR-0002, rules 3 and 5).",
+    message: "Shared code never imports a feature.",
   },
   {
     target: PAYLOAD_LAYER,
     from: [FEATURES_PATH, "./src/components", "./src/hooks"],
-    message: "Payload imports only from lib (ADR-0002, rule 5).",
+    message: "Payload imports only from lib.",
   },
   {
     target: "./src/lib",
     from: "./src/payload",
-    message: "Lib imports only the Payload config and the generated types (ADR-0002, rule 5).",
+    message: "Lib imports only the Payload config and the generated types.",
   },
 ];
 
@@ -62,7 +62,7 @@ export default defineConfig([
   {
     files: ["src/**/index.ts", "src/**/index.tsx"],
     rules: {
-      "no-restricted-syntax": ["error", { selector: "Program", message: "No barrel index files (ADR-0002, rule 4)." }],
+      "no-restricted-syntax": ["error", { selector: "Program", message: "No barrel index files." }],
     },
   },
 ]);
