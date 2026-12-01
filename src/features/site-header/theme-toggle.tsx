@@ -4,6 +4,8 @@ import { useTheme } from "next-themes";
 import { useId, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 
+import { isReducedMotion } from "@/lib/reduced-motion";
+
 const THEME_REVEAL_ANIMATION: KeyframeAnimationOptions = {
   duration: 760,
   easing: "cubic-bezier(0.7, 0, 0.2, 1)",
@@ -16,7 +18,7 @@ function revealTheme(applyTheme: () => void, origin: Element) {
 
   root.dataset.themeSwitching = "";
 
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (!document.startViewTransition || isReducedMotion()) {
     applyTheme();
     requestAnimationFrame(() => requestAnimationFrame(endThemeSwitch));
     return;

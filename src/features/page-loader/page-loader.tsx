@@ -8,6 +8,7 @@ import {
   ELEVATION_PROFILE_LINE_PATH,
   ELEVATION_PROFILE_VIEW_BOX,
 } from "@/lib/elevation-profile";
+import { isReducedMotion } from "@/lib/reduced-motion";
 
 const FADE_OUT_TIMING: KeyframeAnimationOptions = { duration: 200, easing: "ease", fill: "forwards" };
 
@@ -40,7 +41,7 @@ function markPageLoaded() {
 async function playExit(loader: HTMLElement, mark: HTMLElement, profile: SVGSVGElement, signal: AbortSignal) {
   const pageLoaded = waitForWindowLoad();
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (isReducedMotion()) {
     await pageLoaded;
     await loader.animate([{ opacity: 0 }], FADE_OUT_TIMING).finished;
 
@@ -108,7 +109,7 @@ export function PageLoader() {
         viewBox={ELEVATION_PROFILE_VIEW_BOX}
         preserveAspectRatio="none"
         className="aspect-100/13 min-h-11 w-[min(72vw,720px)] animate-load-progress overflow-visible
-          motion-reduce:invisible"
+          motion-reduce:hidden"
       >
         <path d={ELEVATION_PROFILE_AREA_PATH} className="fill-current opacity-8" />
         <path

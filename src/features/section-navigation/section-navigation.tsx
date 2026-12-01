@@ -34,6 +34,8 @@ export function SectionNavigation() {
 
         link.style.left = `${(Math.min(sectionTop / scrollableHeight, 1) * 100).toFixed(2)}%`;
       });
+
+      navigation.dataset.ready = "";
     });
 
     pageResizeObserver.observe(document.body);
@@ -67,7 +69,8 @@ export function SectionNavigation() {
         ref={navigationRef}
         aria-label="Page sections"
         onClick={scrollToPointer}
-        className="fixed inset-x-0 bottom-3.5 z-45 mx-auto h-13 w-content cursor-pointer text-ink"
+        className="fixed inset-x-0 bottom-3.5 z-45 mx-auto h-13 w-content cursor-pointer text-ink
+          not-data-ready:pointer-events-none not-data-ready:animate-pulse"
       >
         <svg
           viewBox={ELEVATION_PROFILE_VIEW_BOX}
@@ -107,7 +110,7 @@ export function SectionNavigation() {
               after:-left-1.25 after:size-3 after:bg-accent after:[clip-path:polygon(4px_0,100%_0,100%_100%,0_100%)]"
           />
         </div>
-        <div className="absolute inset-x-0 bottom-0 h-4.5">
+        <div className="absolute inset-x-0 bottom-0 h-4.5 not-in-data-ready:invisible">
           {SECTIONS.map(({ id, label }) => (
             <a
               key={id}
