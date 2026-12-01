@@ -8,4 +8,16 @@ if [ -n "$sensitive_files" ]; then
   exit 1
 fi
 
+if git diff --cached --name-only | grep -qE '^src/(payload/|payload\.config\.ts$)'; then
+  pnpm -s generate:types > /dev/null
+  pnpm -s generate:importmap > /dev/null
+
+  if ! git diff --quiet -- src/payload-types.ts 'src/app/(payload)/admin/importMap.js'; then
+    echo "Commit blocked. The Payload schema changed, but the staged generated files are out of date."
+    echo "The hook regenerated them. Review the changes and stage them:"
+    echo "  git add src/payload-types.ts 'src/app/(payload)/admin/importMap.js'"
+    exit 1
+  fi
+fi
+
 pnpm exec lint-staged --concurrent false
