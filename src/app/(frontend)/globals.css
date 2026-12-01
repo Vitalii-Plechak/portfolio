@@ -72,6 +72,11 @@
   }
 }
 
+@utility glass-band {
+  background-color: color-mix(in srgb, var(--ground) 15%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
 @utility animate-hero-entrance {
   opacity: 0;
   translate: 0 24px;

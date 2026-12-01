@@ -3,7 +3,7 @@ import { getHomePage } from "@/lib/get-home-page";
 
 import { LensWall } from "./lens-wall";
 
-export async function Skills() {
+export async function Skills({ children }: { children?: React.ReactNode }) {
   const { skills } = await getHomePage();
   const { titleLead, titleEmphasis, standards, toolsIntro, toolGroups } = skills;
   const namedToolGroups = toolGroups.map(({ id, name, stackTools }) => ({
@@ -17,8 +17,9 @@ export async function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="mx-auto grid min-h-svh w-content gap-12 pt-35 pb-37.5 md:grid-cols-2"
+      className="mx-auto grid min-h-svh w-content gap-12 pt-35 pb-37.5 max-[900px]:pt-0 md:grid-cols-2"
     >
+      {children}
       <div className="md:col-start-2">
         <h2
           id="skills-title"

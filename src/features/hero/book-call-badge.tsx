@@ -2,14 +2,14 @@ export function BookCallBadge() {
   return (
     <div
       className="col-start-3 animate-hero-entrance [--hero-entrance-delay:0.3s] max-[900px]:absolute max-[900px]:right-4
-        max-[900px]:bottom-[calc(46svh-40px)] max-[900px]:z-10"
+        max-[900px]:-bottom-45 max-[900px]:z-10"
     >
       <a
         href="#contact"
         aria-label="Book a call"
         className="relative grid size-37 place-items-center rounded-full bg-spark text-fold-deep transition-transform
           duration-300 ease-[cubic-bezier(0.3,1.6,0.5,1)] hover:scale-[1.07] hover:-rotate-6
-          motion-reduce:hover:transform-none max-[900px]:size-26 dark:text-[#04202a]
+          motion-reduce:hover:transform-none max-[900px]:size-30 dark:text-[#04202a]
           dark:shadow-[0_0_48px_rgb(95_211_243/0.35)]"
       >
         <svg
@@ -22,7 +22,7 @@ export function BookCallBadge() {
           </defs>
           <text
             className="fill-current font-display text-[13.5px] font-extrabold tracking-[0.2em] uppercase
-              [font-variation-settings:'wdth'_85] max-[900px]:text-xs"
+              [font-variation-settings:'wdth'_85] max-[900px]:text-[18px]"
           >
             <textPath href="#book-call-circle">Book a call · Book a call</textPath>
           </text>

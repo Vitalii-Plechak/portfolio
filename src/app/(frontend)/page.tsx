@@ -1,3 +1,4 @@
+import { CharacterStage } from "@/features/character/character-stage";
 import { Hero } from "@/features/hero/hero";
 import { PageLoader } from "@/features/page-loader/page-loader";
 import { SectionNavigation } from "@/features/section-navigation/section-navigation";
@@ -9,7 +10,9 @@ export default function HomePage() {
     <>
       <PageLoader />
       <Hero />
-      <Skills />
+      <Skills>
+        <CharacterStage />
+      </Skills>
       {SECTIONS.filter(({ id }) => id !== "hero" && id !== "skills").map(({ id, label }) => (
         <section key={id} id={id} className="mx-auto grid min-h-svh w-content place-items-center">
           <h2 className="font-display text-6xl font-bold">{label}</h2>

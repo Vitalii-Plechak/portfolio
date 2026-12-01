@@ -36,8 +36,8 @@ export async function Hero() {
       id="hero"
       aria-labelledby="hero-title"
       className="relative mx-auto flex min-h-svh w-content flex-col pt-[calc(76px+7svh)] pb-24
-        [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.165)] max-[900px]:pt-33
-        max-[900px]:pb-[calc(46svh+80px)] max-[900px]:[--name-size:27vw]"
+        [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.165)] max-[900px]:min-h-0
+        max-[900px]:pt-33 max-[900px]:pb-8 max-[900px]:[--name-size:27vw]"
     >
       <div
         className="absolute top-[calc(76px+2svh)] left-0 flex animate-hero-entrance items-baseline gap-x-4 text-sm
@@ -77,13 +77,15 @@ export async function Hero() {
         <NameWord word={lastName} delay="0.1s" />
       </h1>
       <p
-        className="mt-4.5 animate-hero-entrance text-center font-serif text-[clamp(40px,5.6vw,96px)] leading-none
-          font-medium text-shirt italic [--hero-entrance-delay:0.3s] max-[900px]:mt-1.5 max-[900px]:text-[40px]"
+        className="z-10 mt-4.5 animate-hero-entrance text-center font-serif text-[clamp(40px,5.6vw,96px)] leading-none
+          font-medium text-shirt italic [--hero-entrance-delay:0.3s]
+          [text-shadow:0_0_6px_var(--color-fold-deep),0_0_18px_var(--color-fold-deep),0_2px_28px_var(--color-fold-deep)]
+          max-[900px]:mt-1.5 max-[900px]:text-[40px]"
       >
         <RichText data={role} converters={INLINE_MARKS_CONVERTERS} disableContainer />
       </p>
       <div
-        className="mt-auto grid grid-cols-[minmax(0,420px)_1fr_auto] items-end gap-8 max-[900px]:mt-5.5
+        className="z-10 mt-auto grid grid-cols-[minmax(0,420px)_1fr_auto] items-end gap-8 max-[900px]:mt-5.5
           max-[900px]:grid-cols-1"
       >
         <div className="grid animate-hero-entrance [--hero-entrance-delay:0.3s]">

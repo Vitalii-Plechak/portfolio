@@ -1,0 +1,82 @@
+.character-stage {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  width: 50vw;
+  height: 100svh;
+  pointer-events: none;
+  transition:
+    transform 1.1s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.6s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.character-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.character-portrait--hiking,
+:root[data-section="skills"] .character-portrait--casual,
+:root[data-section="experience"] .character-portrait--casual,
+:root[data-section="case-studies"] .character-portrait--casual {
+  display: none;
+}
+
+:root[data-section="skills"] .character-portrait--hiking,
+:root[data-section="experience"] .character-portrait--hiking,
+:root[data-section="case-studies"] .character-portrait--hiking {
+  display: block;
+}
+
+:root {
+  --glass-left: 61vw;
+}
+
+:root[data-section="hero"] .character-stage {
+  transform: translateX(-50%);
+}
+
+:root[data-section="skills"] .character-stage {
+  transform: translateX(-100%);
+}
+
+:root[data-section="experience"] .character-stage {
+  opacity: 0;
+  transform: translateX(-60%) translateY(6%);
+}
+
+:root[data-section="case-studies"] .character-stage {
+  transform: translateX(calc((var(--glass-left) - 50vw) / 2));
+}
+
+:root[data-section="contact"] .character-stage {
+  transform: translateX(0);
+}
+
+.character-track {
+  display: contents;
+}
+
+@media (max-width: 900px) {
+  .character-track {
+    display: block;
+    height: 86svh;
+  }
+
+  :root[data-section] .character-stage {
+    position: sticky;
+    inset: auto;
+    top: calc(100svh - 46svh - 64px);
+    width: 100%;
+    height: 46svh;
+    transform: none;
+  }
+}
