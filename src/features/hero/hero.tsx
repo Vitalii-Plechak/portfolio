@@ -1,10 +1,16 @@
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { INLINE_MARKS_CONVERTERS } from "@/components/ui/inline-marks-converters";
+import { BASE_LOCATION } from "@/lib/base-location";
 import { getHomePage } from "@/lib/get-home-page";
 
 import { BookCallBadge } from "./book-call-badge";
+import { BaseClock } from "./base-clock";
+import { ClockSkeleton } from "./clock-skeleton";
+import { VisitorDifference, VisitorTime } from "./visitor-clock";
+import { WeatherLine } from "./weather-line";
 
 function NameWord({ word, delay }: { word: string; delay: string }) {
   return (
@@ -30,9 +36,31 @@ export async function Hero() {
       id="hero"
       aria-labelledby="hero-title"
       className="relative mx-auto flex min-h-svh w-content flex-col pt-[calc(76px+7svh)] pb-24
-        [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.165)] max-[900px]:pt-23
+        [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.165)] max-[900px]:pt-33
         max-[900px]:pb-[calc(46svh+80px)] max-[900px]:[--name-size:27vw]"
     >
+      <div
+        className="absolute top-[calc(76px+2svh)] left-0 flex animate-hero-entrance items-baseline gap-x-4 text-sm
+          text-ink-soft [--hero-entrance-delay:0.4s]"
+      >
+        <span className="flex items-baseline gap-1.5">
+          {BASE_LOCATION.name}
+          <BaseClock />
+        </span>
+        <Suspense fallback={<ClockSkeleton className="h-3.5 w-24" />}>
+          <WeatherLine />
+        </Suspense>
+      </div>
+      <div
+        className="absolute top-[calc(76px+2svh)] right-0 flex animate-hero-entrance items-baseline gap-x-4 text-sm
+          text-ink-soft [--hero-entrance-delay:0.4s] max-[900px]:hidden"
+      >
+        <span className="flex items-baseline gap-1.5">
+          Your time
+          <VisitorTime />
+        </span>
+        <VisitorDifference />
+      </div>
       <h1
         id="hero-title"
         aria-label={`${firstName} ${lastName}`}
