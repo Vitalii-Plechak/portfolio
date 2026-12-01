@@ -9,7 +9,6 @@ import {
   ELEVATION_PROFILE_VIEW_BOX,
 } from "@/lib/elevation-profile";
 
-const PROFILE_COMPLETION_TIMING: KeyframeAnimationOptions = { duration: 350, easing: "ease-out", fill: "forwards" };
 const FADE_OUT_TIMING: KeyframeAnimationOptions = { duration: 200, easing: "ease", fill: "forwards" };
 
 const subscribeToNothing = () => () => {};
@@ -38,38 +37,53 @@ function markPageLoaded() {
   document.documentElement.dataset.loaded = "";
 }
 
-async function playExit(loader: HTMLElement, profile: SVGSVGElement) {
-  await waitForWindowLoad();
+async function playExit(loader: HTMLElement, mark: HTMLElement, profile: SVGSVGElement, signal: AbortSignal) {
+  const pageLoaded = waitForWindowLoad();
 
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    await profile.animate([{ clipPath: "inset(0)" }], PROFILE_COMPLETION_TIMING).finished;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    await pageLoaded;
+    await loader.animate([{ opacity: 0 }], FADE_OUT_TIMING).finished;
+
+    return;
   }
 
-  await loader.animate([{ opacity: 0 }], FADE_OUT_TIMING).finished;
+  const { playLoaderSequence } = await import("./loader-sequence");
+
+  await playLoaderSequence({ loader, mark, profile, pageLoaded, signal });
 }
 
 export function PageLoader() {
   const isHydrating = useIsHydrating();
   const [isVisible, setIsVisible] = useState(isHydrating);
   const loaderRef = useRef<HTMLDivElement>(null);
+  const markRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const loader = loaderRef.current;
+    const mark = markRef.current;
     const profile = profileRef.current;
 
-    if (!loader || !profile) {
+    if (!loader || !mark || !profile) {
       markPageLoaded();
 
       return;
     }
 
-    playExit(loader, profile)
+    const controller = new AbortController();
+
+    playExit(loader, mark, profile, controller.signal)
       .catch(reportError)
       .finally(() => {
+        if (controller.signal.aborted) {
+          return;
+        }
+
         markPageLoaded();
         setIsVisible(false);
       });
+
+    return () => controller.abort();
   }, []);
 
   if (!isVisible) {
@@ -81,9 +95,14 @@ export function PageLoader() {
       ref={loaderRef}
       aria-hidden="true"
       className="fixed inset-0 z-60 flex animate-fallback-exit flex-col items-center justify-center gap-10 bg-shirt
-        text-fold not-dark:mark-graphite dark:bg-[#0a1216] dark:text-fold-light noscript:hidden"
+        text-fold dark:bg-[#0a1216] dark:text-fold-light noscript:hidden"
     >
-      <BrandMark className="h-auto w-[min(44vw,13rem)]" />
+      <div
+        ref={markRef}
+        className="relative z-10 w-[min(44vw,13rem)] opacity-20 not-dark:mark-graphite motion-reduce:opacity-100"
+      >
+        <BrandMark className="block h-auto w-full" />
+      </div>
       <svg
         ref={profileRef}
         viewBox={ELEVATION_PROFILE_VIEW_BOX}

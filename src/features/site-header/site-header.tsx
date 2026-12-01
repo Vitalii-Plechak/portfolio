@@ -15,7 +15,7 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-40">
       <div className="mx-auto flex min-h-19 w-content items-center gap-7.5">
-        <Link href="/#hero" aria-label="Vitalii Plechak, home">
+        <Link href="/#hero" aria-label="Vitalii Plechak, home" data-logo-mark>
           <BrandMark className="block h-auto w-11.5" />
         </Link>
         <nav aria-label="Primary" className="flex gap-6.5 text-base leading-none font-semibold max-[900px]:hidden">
