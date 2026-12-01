@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 
+import { StackTools } from "./payload/collections/stack-tools";
 import { Users } from "./payload/collections/users";
 import { HomePage } from "./payload/globals/home-page";
 
@@ -15,7 +16,7 @@ export default buildConfig({
       baseDir: sourceDirectory,
     },
   },
-  collections: [Users],
+  collections: [Users, StackTools],
   globals: [HomePage],
   secret: process.env.PAYLOAD_SECRET ?? "",
   db: postgresAdapter({

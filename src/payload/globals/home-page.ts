@@ -33,6 +33,40 @@ export const HomePage: GlobalConfig = {
             },
           ],
         },
+        {
+          name: "skills",
+          label: "Skills",
+          fields: [
+            { name: "titleLead", type: "text", required: true, admin: { description: "The light part of the title." } },
+            {
+              name: "titleEmphasis",
+              type: "text",
+              required: true,
+              admin: { description: "The heavy part of the title." },
+            },
+            {
+              name: "standards",
+              type: "array",
+              required: true,
+              minRows: 1,
+              fields: [
+                { name: "name", type: "text", required: true },
+                { name: "summary", type: "textarea", required: true },
+              ],
+            },
+            { name: "toolsIntro", type: "text", required: true },
+            {
+              name: "toolGroups",
+              type: "array",
+              required: true,
+              minRows: 1,
+              fields: [
+                { name: "name", type: "text", required: true },
+                { name: "stackTools", type: "relationship", relationTo: "stack-tools", hasMany: true, required: true },
+              ],
+            },
+          ],
+        },
       ],
     },
   ],

@@ -114,6 +114,42 @@
   animation-timeline: scroll(root);
 }
 
+@utility animate-title-pop {
+  color: var(--spark);
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: title-pop linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 30%;
+    }
+  }
+}
+
+@utility animate-leaf-grow {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: leaf-grow linear both;
+      animation-timeline: view();
+      animation-range: cover 3% cover 20%;
+    }
+  }
+}
+
+@keyframes title-pop {
+  from {
+    color: color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+}
+
+@keyframes leaf-grow {
+  from {
+    scale: 0.2;
+    rotate: -30deg;
+    opacity: 0;
+  }
+}
+
 @keyframes scroll-slide {
   from {
     transform: translateX(0);

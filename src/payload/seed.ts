@@ -41,7 +41,65 @@ function richTextLine(
   };
 }
 
+const STANDARDS = [
+  {
+    name: "Lorem ipsum",
+    summary: "Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+  },
+  { name: "Dolor sit", summary: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip." },
+  {
+    name: "Amet consectetur",
+    summary: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
+  },
+  {
+    name: "Adipiscing elit",
+    summary: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.",
+  },
+];
+
+const TOOL_GROUPS = [
+  { name: "Front end", tools: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
+  { name: "Back end", tools: ["Node.js", "PHP", "Adobe Commerce", "PostgreSQL"] },
+  { name: "Infrastructure", tools: ["Docker", "Kubernetes", "Terraform", "Azure"] },
+  { name: "Delivery", tools: ["GitHub Actions", "Argo CD", "Datadog"] },
+];
+
+async function seedStackToolId(payload: Payload, name: string) {
+  const { docs } = await payload.find({
+    collection: "stack-tools",
+    where: { name: { equals: name } },
+    limit: 1,
+    pagination: false,
+    context: SEED_CONTEXT,
+  });
+
+  if (docs[0]) {
+    return docs[0].id;
+  }
+
+  const created = await payload.create({ collection: "stack-tools", data: { name }, context: SEED_CONTEXT });
+  return created.id;
+}
+
+async function seedToolGroups(payload: Payload) {
+  const toolGroups = [];
+
+  for (const { name, tools } of TOOL_GROUPS) {
+    const stackTools = [];
+
+    for (const tool of tools) {
+      stackTools.push(await seedStackToolId(payload, tool));
+    }
+
+    toolGroups.push({ name, stackTools });
+  }
+
+  return toolGroups;
+}
+
 export async function seed(payload: Payload) {
+  const toolGroups = await seedToolGroups(payload);
+
   await payload.updateGlobal({
     slug: "home-page",
     context: SEED_CONTEXT,
@@ -65,6 +123,13 @@ export async function seed(payload: Payload) {
           ["labore", NodeFormat.IS_UNDERLINE],
           [".", 0],
         ),
+      },
+      skills: {
+        titleLead: "Lorem ipsum dolor sit",
+        titleEmphasis: "amet elit.",
+        standards: STANDARDS,
+        toolsIntro: "And this is what I pack for it.",
+        toolGroups,
       },
     },
   });
