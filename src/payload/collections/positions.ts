@@ -18,5 +18,6 @@ export const Positions: CollectionConfig = {
     { name: "role", type: "text", required: true },
     ...periodFields,
     { name: "summary", type: "textarea", required: true },
+    { name: "projects", type: "join", collection: "projects", on: "position" },
   ],
 };

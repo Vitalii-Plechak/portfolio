@@ -187,7 +187,12 @@
   --mark-fold-shadow: var(--color-fold);
 }
 
-:root:not([data-theme="dark"]):is([data-section="skills"], [data-section="experience"], [data-section="contact"]) {
+:root:not([data-theme="dark"]):is(
+    [data-section="skills"],
+    [data-section="experience"],
+    [data-section="contact"],
+    [data-subpage]
+  ) {
   @apply mark-graphite;
 }
 
@@ -220,6 +225,14 @@
   --line: rgb(28 35 33 / 0.18);
 }
 
+:root[data-subpage] {
+  --ground: var(--color-shirt);
+  --ink: var(--color-graphite);
+  --ink-soft: #545e5a;
+  --accent: var(--color-fold);
+  --line: rgb(28 35 33 / 0.14);
+}
+
 :root[data-theme="dark"] {
   --ground: #071a4a;
   --ink: var(--color-ice);
@@ -247,6 +260,11 @@
 
 :root[data-theme="dark"][data-section="contact"] {
   --ground: #072a31;
+}
+
+:root[data-theme="dark"][data-subpage] {
+  --ground: #0a1216;
+  --accent: var(--color-glacier);
 }
 
 @layer base {

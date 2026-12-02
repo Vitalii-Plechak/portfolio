@@ -2,8 +2,17 @@ import { describe, expect, it } from "vitest";
 
 import { toTimelineStops } from "./timeline-stops";
 
-function createPosition(id: number, startDate: string, endDate?: string | null) {
-  return { id, company: `Company ${id}`, role: `Role ${id}`, summary: `Summary ${id}`, startDate, endDate };
+function createPosition(id: number, startDate: string, endDate?: string | null, projectIds: number[] = []) {
+  return {
+    id,
+    company: `Company ${id}`,
+    slug: `company-${id}`,
+    role: `Role ${id}`,
+    summary: `Summary ${id}`,
+    startDate,
+    endDate,
+    projects: { docs: projectIds },
+  };
 }
 
 describe("toTimelineStops", () => {
@@ -34,5 +43,14 @@ describe("toTimelineStops", () => {
     ]);
 
     expect(stops.map(({ isCurrent }) => isCurrent)).toEqual([false, true, true]);
+  });
+
+  it("gives the company slug only for a position with a project", () => {
+    const stops = toTimelineStops([
+      createPosition(1, "2016-05-01T00:00:00.000Z", null, [7]),
+      createPosition(2, "2021-07-01T00:00:00.000Z"),
+    ]);
+
+    expect(stops.map(({ companySlug }) => companySlug)).toEqual(["company-1", undefined]);
   });
 });

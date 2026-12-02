@@ -78,7 +78,14 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    positions: {
+      projects: 'projects';
+    };
+    projects: {
+      caseStudy: 'case-studies';
+    };
+  };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -204,6 +211,11 @@ export interface Position {
    */
   endDate?: string | null;
   summary: string;
+  projects?: {
+    docs?: (number | Project)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -227,6 +239,11 @@ export interface Project {
     id?: string | null;
   }[];
   stackTools?: (number | StackTool)[] | null;
+  caseStudy?: {
+    docs?: (number | CaseStudy)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -434,6 +451,7 @@ export interface PositionsSelect<T extends boolean = true> {
   startDate?: T;
   endDate?: T;
   summary?: T;
+  projects?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -455,6 +473,7 @@ export interface ProjectsSelect<T extends boolean = true> {
         id?: T;
       };
   stackTools?: T;
+  caseStudy?: T;
   updatedAt?: T;
   createdAt?: T;
 }

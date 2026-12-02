@@ -101,6 +101,19 @@ describe("seed", () => {
     expect(new Set(projectIds).size).toBe(docs.length);
   });
 
+  it("leaves a position with no projects and a project with no case study", async () => {
+    await seed(payload);
+
+    const projects = await payload.find({ collection: "projects", pagination: false, depth: 0 });
+    const caseStudies = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
+    const { totalDocs: positionCount } = await payload.count({ collection: "positions" });
+    const positionsWithProject = new Set(projects.docs.map(({ position }) => position));
+    const projectsWithCaseStudy = new Set(caseStudies.docs.map(({ project }) => project));
+
+    expect(positionsWithProject.size).toBeLessThan(positionCount);
+    expect(projectsWithCaseStudy.size).toBeLessThan(projects.docs.length);
+  });
+
   it("fills the experience tab", async () => {
     await seed(payload);
 
