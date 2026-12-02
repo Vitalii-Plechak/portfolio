@@ -12,13 +12,17 @@ const THEME_REVEAL_ANIMATION: KeyframeAnimationOptions = {
   pseudoElement: "::view-transition-new(root)",
 };
 
+function isIosWebKit() {
+  return CSS.supports("-webkit-touch-callout", "none");
+}
+
 function revealTheme(applyTheme: () => void, origin: Element) {
   const root = document.documentElement;
   const endThemeSwitch = () => delete root.dataset.themeSwitching;
 
   root.dataset.themeSwitching = "";
 
-  if (!document.startViewTransition || isReducedMotion()) {
+  if (!document.startViewTransition || isReducedMotion() || isIosWebKit()) {
     applyTheme();
     requestAnimationFrame(() => requestAnimationFrame(endThemeSwitch));
     return;
