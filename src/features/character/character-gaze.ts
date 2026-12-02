@@ -5,6 +5,7 @@ const FOLLOW_EASING_RATE = 5;
 const RETURN_EASING_RATE = 1.8;
 const EYE_YAW_RANGE = 0.38;
 const EYE_PITCH_RANGE = 0.22;
+const EYE_DIVERGENCE_RADIANS = 0.12;
 const HEAD_TURN_RANGE = { yaw: 0.5, pitch: -0.22 };
 const NECK_SHARE = 0.55;
 const HEAD_SHARE = 0.35;
@@ -20,6 +21,7 @@ const IDENTITY = new Quaternion();
 const headTurn = new Quaternion();
 const neckTurn = new Quaternion();
 const eyeTurn = new Quaternion();
+const worldEyeTurn = new Quaternion();
 const parentRotation = new Quaternion();
 const eyeLocalTurn = new Quaternion();
 const turnAngles = new Euler();
@@ -54,6 +56,9 @@ export function createGaze(model: Object3D, canvas: HTMLCanvasElement) {
   const head = model.getObjectByName("head");
   const neck = model.getObjectByName("neck");
   const eyes = ["eyeL", "eyeR"].flatMap((name) => model.getObjectByName(name) ?? []);
+  const eyeDivergences = [EYE_DIVERGENCE_RADIANS, -EYE_DIVERGENCE_RADIANS].map((yaw) =>
+    new Quaternion().setFromEuler(new Euler(0, yaw, 0)),
+  );
   const faceMeshes: FaceMesh[] = [];
   model.traverse((node) => {
     const faceMesh = findFaceMesh(node);
@@ -109,12 +114,13 @@ export function createGaze(model: Object3D, canvas: HTMLCanvasElement) {
   function turnEyes() {
     eyeTurn.setFromEuler(turnAngles.set(look.y * EYE_PITCH_RANGE, look.x * EYE_YAW_RANGE, 0));
 
-    for (const eye of eyes) {
+    eyes.forEach((eye, index) => {
+      worldEyeTurn.copy(eyeTurn).multiply(eyeDivergences[index]);
       eye.parent?.updateWorldMatrix(true, false);
       eye.parent?.getWorldQuaternion(parentRotation);
-      eyeLocalTurn.copy(parentRotation).invert().multiply(eyeTurn).multiply(parentRotation);
+      eyeLocalTurn.copy(parentRotation).invert().multiply(worldEyeTurn).multiply(parentRotation);
       eye.quaternion.premultiply(eyeLocalTurn);
-    }
+    });
   }
 
   function measureBlink() {
@@ -173,8 +179,9 @@ export function createGaze(model: Object3D, canvas: HTMLCanvasElement) {
       if (isFollowing) {
         easeLook(deltaSeconds);
         turnHeadAndNeck();
-        turnEyes();
       }
+
+      turnEyes();
 
       closeLids();
     },
