@@ -30,29 +30,14 @@ export function SiteHeader() {
           </Link>
           <nav aria-label="Primary" className="flex gap-6.5 text-base leading-none font-semibold max-[900px]:hidden">
             {PRIMARY_LINKS.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className="bg-[linear-gradient(currentColor,currentColor)] bg-size-[0_1.5px] bg-position-[100%_100%]
-                  bg-no-repeat py-2 transition-[background-size] duration-300 hover:bg-size-[100%_1.5px]
-                  hover:bg-position-[0_100%]"
-              >
+              <Link key={href} href={href} className={buttonVariants({ variant: "link", className: "py-2" })}>
                 {label}
               </Link>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-4.5 max-[900px]:gap-1.5">
             <ThemeToggle />
-            <Link
-              href="/#contact"
-              className={cn(
-                buttonVariants(),
-                `h-auto min-h-13 gap-3 rounded-none border-0 bg-ink pr-6.5 pl-[calc(26px+var(--slant)/2)] text-[17px]
-                leading-none font-bold text-ground duration-180
-                [clip-path:polygon(var(--slant)_0,100%_0,100%_100%,0_100%)] hover:-translate-y-0.5 hover:bg-accent
-                hover:text-ground focus-visible:ring-0 focus-visible:[clip-path:none]`,
-              )}
-            >
+            <Link href="/#contact" className={buttonVariants()}>
               Book a call
             </Link>
           </div>

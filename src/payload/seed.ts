@@ -304,7 +304,17 @@ export async function seed(payload: Payload) {
   await payload.updateGlobal({
     slug: "site-settings",
     context: SEED_CONTEXT,
-    data: { email: "hello@example.com", bookingUrl: "https://example.com/book-a-call" },
+    data: {
+      email: "hello@example.com",
+      bookingUrl: "https://example.com/book-a-call",
+      footer: {
+        fullName: "Lorem Ipsum",
+        pitch: "Lorem ipsum dolor sit amet. Let's plan the next one.",
+        githubUrl: "https://example.com/github",
+        linkedinUrl: "https://example.com/linkedin",
+        sourceUrl: "https://example.com/source",
+      },
+    },
   });
 
   await payload.updateGlobal({

@@ -11,7 +11,11 @@ export async function Contact({ children }: { children?: React.ReactNode }) {
   const resumeUrl = typeof resume === "object" ? resume?.url : undefined;
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="min-h-[170svh] max-[900px]:min-h-svh">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="min-h-[170svh] in-data-footer-near:opacity-[calc(1_-_var(--footer-mix)_*_1.4)] max-[900px]:min-h-svh"
+    >
       <div
         className="mx-auto grid w-content content-center py-35 pb-37.5 max-[900px]:py-30 max-[900px]:pb-32.5
           min-[901px]:sticky min-[901px]:top-0 min-[901px]:min-h-svh min-[901px]:grid-cols-[1.15fr_0.85fr]"

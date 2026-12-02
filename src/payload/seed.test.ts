@@ -170,6 +170,20 @@ describe("seed", () => {
     expect(resume).toBeFalsy();
   });
 
+  it("fills the footer tab of the site settings", async () => {
+    await seed(payload);
+
+    const { footer } = await payload.findGlobal({ slug: "site-settings" });
+
+    expect(footer).toEqual({
+      fullName: expect.any(String),
+      pitch: expect.any(String),
+      githubUrl: "https://example.com/github",
+      linkedinUrl: "https://example.com/linkedin",
+      sourceUrl: "https://example.com/source",
+    });
+  });
+
   it("keeps the content counts on a second run", async () => {
     const collections = ["positions", "projects", "case-studies"] as const;
     const countAll = async () =>

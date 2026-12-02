@@ -85,12 +85,7 @@ export function ContactForm() {
           <FieldError id="contact-message-error">{errors.message}</FieldError>
         </Field>
         <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-        <Button
-          type="submit"
-          disabled={isPending}
-          className="h-auto justify-self-start rounded-full bg-ink px-6 py-3 text-base font-bold text-ground
-            hover:bg-ink/90"
-        >
+        <Button type="submit" variant="pill" disabled={isPending} className="justify-self-start">
           {isPending ? "Sending…" : "Send message"}
         </Button>
         <div role="status" aria-live="polite">

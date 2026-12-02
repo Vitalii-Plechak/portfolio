@@ -696,6 +696,13 @@ export interface SiteSetting {
   email: string;
   bookingUrl: string;
   resume?: (number | null) | Media;
+  footer: {
+    fullName: string;
+    pitch: string;
+    githubUrl: string;
+    linkedinUrl: string;
+    sourceUrl: string;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -769,6 +776,15 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   email?: T;
   bookingUrl?: T;
   resume?: T;
+  footer?:
+    | T
+    | {
+        fullName?: T;
+        pitch?: T;
+        githubUrl?: T;
+        linkedinUrl?: T;
+        sourceUrl?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
