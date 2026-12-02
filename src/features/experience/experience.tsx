@@ -1,4 +1,5 @@
 import { SectionTitle } from "@/components/ui/section-title";
+import { getBaseWeather } from "@/lib/get-base-weather";
 import { getHomePage } from "@/lib/get-home-page";
 
 import "./experience-scene.css";
@@ -8,6 +9,7 @@ import { TimelineScene } from "./timeline-scene";
 
 export async function Experience() {
   const [{ experience }, stops] = await Promise.all([getHomePage(), getPositions()]);
+  const forecast = getBaseWeather();
   const timelineEnd = { title: experience.endTitle, text: experience.endText };
 
   return (
@@ -17,9 +19,9 @@ export async function Experience() {
       style={{ "--stop-count": stops.length } as React.CSSProperties}
       className="h-[calc((var(--stop-count)+1)*60svh)]"
     >
-      <div className="experience-scene sticky top-0 h-dvh overflow-hidden">
+      <div className="experience-scene sticky top-0 z-6 h-dvh overflow-hidden">
         {stops.length > 0 && (
-          <TimelineScene stops={stops} timelineEnd={timelineEnd}>
+          <TimelineScene stops={stops} timelineEnd={timelineEnd} forecast={forecast}>
             <SceneLayers stops={stops} />
           </TimelineScene>
         )}
