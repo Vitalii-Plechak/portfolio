@@ -8,6 +8,7 @@ import { getHomePage } from "@/lib/get-home-page";
 import { cn } from "@/lib/utils";
 
 import { getCaseStudies } from "./get-case-studies";
+import { ReededGlass } from "./reeded-glass";
 
 const READABLE_WIDTH_CLASS = "max-w-[58%] max-[900px]:max-w-none";
 
@@ -19,7 +20,7 @@ export async function CaseStudies() {
     <section
       id="case-studies"
       aria-labelledby="case-studies-title"
-      className="relative min-h-svh overflow-clip pt-35 pb-[74svh] max-[900px]:flex max-[900px]:flex-col
+      className="relative min-h-svh overflow-clip pt-35 pb-[65svh] max-[900px]:flex max-[900px]:flex-col
         max-[900px]:pb-27.5"
     >
       <div className="relative z-4 mx-auto w-content">
@@ -71,16 +72,7 @@ export async function CaseStudies() {
         <span className="sr-only">{finishedProjectCount} </span>
         <RichText data={countNote} converters={INLINE_MARKS_CONVERTERS} disableContainer />
       </p>
-      <p
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-10svh] left-[calc(var(--glass-left)-0.3em)] z-1 m-0
-          font-display text-[min(100svh,58vw)]/[0.8] font-extrabold tracking-[-0.04em] whitespace-nowrap text-spark
-          [font-variation-settings:'wdth'_75,'opsz'_96] max-[900px]:relative max-[900px]:bottom-auto
-          max-[900px]:left-auto max-[900px]:order-2 max-[900px]:-mr-[2vw] max-[900px]:-mb-[6vw] max-[900px]:self-end
-          max-[900px]:text-[80vw] dark:[text-shadow:0_0_120px_rgb(95_211_243/0.25)]"
-      >
-        {finishedProjectCount}
-      </p>
+      <ReededGlass count={finishedProjectCount} />
     </section>
   );
 }

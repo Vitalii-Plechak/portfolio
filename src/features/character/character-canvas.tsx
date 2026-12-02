@@ -8,6 +8,7 @@ import { isReducedMotion } from "@/lib/reduced-motion";
 
 import { outfitForSection, PORTRAIT_ALT, smearTintFor } from "./character-config";
 import type { CharacterScene } from "./character-scene";
+import { useCharacterStop } from "./use-character-stop";
 
 const MAX_FRAME_SECONDS = 0.05;
 const FADED_OUT_SECTION_ID = "experience";
@@ -40,6 +41,8 @@ export function CharacterCanvas() {
   const { resolvedTheme } = useTheme();
   const activeSectionId = useActiveSection();
   const isFadedOut = activeSectionId === FADED_OUT_SECTION_ID;
+
+  useCharacterStop(canvasRef);
 
   useEffect(() => {
     const canvas = canvasRef.current;
