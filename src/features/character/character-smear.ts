@@ -75,6 +75,7 @@ export function createSmearPass(renderer: WebGLRenderer) {
   const bufferSize = new Vector2();
   let smear = 0;
   let outfitBurst = 0;
+  let isFlarePending = false;
   const readLeft = () => renderer.domElement.getBoundingClientRect().left;
   let previousLeft = readLeft();
 
@@ -95,6 +96,9 @@ export function createSmearPass(renderer: WebGLRenderer) {
     burst() {
       outfitBurst = 1;
     },
+    flareOnNextFrame() {
+      isFlarePending = true;
+    },
     tint(color: string) {
       material.uniforms.smearTint.value.set(color);
     },
@@ -104,6 +108,11 @@ export function createSmearPass(renderer: WebGLRenderer) {
       renderer.getSize(material.uniforms.canvasSize.value);
     },
     render(scene: Scene, camera: Camera, deltaSeconds: number) {
+      if (isFlarePending) {
+        isFlarePending = false;
+        outfitBurst = 1;
+      }
+
       outfitBurst = Math.max(outfitBurst - deltaSeconds / OUTFIT_BURST_SECONDS, 0);
       const outfitSmear = Math.sin(outfitBurst * Math.PI) * OUTFIT_SMEAR_PEAK_PIXELS;
       const wantedSmear = Math.max(measureMovementSmear(deltaSeconds), outfitSmear);

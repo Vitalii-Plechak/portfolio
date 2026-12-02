@@ -140,6 +140,18 @@ describe("seed", () => {
     });
   });
 
+  it("fills the contact tab of the home page", async () => {
+    await seed(payload);
+
+    const { contact } = await payload.findGlobal({ slug: "home-page" });
+
+    expect(contact).toEqual({
+      titleLead: expect.any(String),
+      titleEmphasis: expect.any(String),
+      statement: expect.any(String),
+    });
+  });
+
   it("seeds at least one current position", async () => {
     await seed(payload);
 

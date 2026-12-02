@@ -650,6 +650,17 @@ export interface HomePage {
       [k: string]: unknown;
     };
   };
+  contact: {
+    /**
+     * The light part of the title.
+     */
+    titleLead: string;
+    /**
+     * The heavy part of the title.
+     */
+    titleEmphasis: string;
+    statement: string;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -715,6 +726,13 @@ export interface HomePageSelect<T extends boolean = true> {
         lede?: T;
         finishedProjectCount?: T;
         countNote?: T;
+      };
+  contact?:
+    | T
+    | {
+        titleLead?: T;
+        titleEmphasis?: T;
+        statement?: T;
       };
   updatedAt?: T;
   createdAt?: T;

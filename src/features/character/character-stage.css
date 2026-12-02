@@ -91,6 +91,32 @@
   transform: translateX(0);
 }
 
+:root {
+  timeline-scope: --contact-entry;
+}
+
+#contact {
+  view-timeline: --contact-entry;
+}
+
+@keyframes character-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+:root[data-section="contact"] .character-canvas {
+  transform: none;
+}
+
+@supports (animation-timeline: view()) {
+  :root[data-section="contact"] .character-canvas[data-ready] {
+    animation: character-fade-in linear both;
+    animation-timeline: --contact-entry;
+    animation-range: entry 70svh entry 90svh;
+  }
+}
+
 .character-track {
   display: contents;
 }

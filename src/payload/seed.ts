@@ -354,6 +354,11 @@ export async function seed(payload: Payload) {
           ["behind the privacy wall.", NodeFormat.IS_BOLD],
         ),
       },
+      contact: {
+        titleLead: "Lorem ipsum dolor sit",
+        titleEmphasis: "amet elit?",
+        statement: "Dolor sit amet, consectetur adipiscing elit. A short call is the fastest way to see if we fit.",
+      },
     },
   });
 }
