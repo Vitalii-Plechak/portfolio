@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { TimelineEnd, TimelineStop } from "./timeline-stops";
 
 const TITLE_CLASS =
@@ -20,6 +22,15 @@ export function TimelineCard({ stop, timelineEnd }: { stop?: TimelineStop; timel
             {stop.company} · {stop.period}
           </p>
           <p className={NOTE_CLASS}>{stop.summary}</p>
+          {stop.companySlug && (
+            <Link
+              href={`/companies/${stop.companySlug}`}
+              tabIndex={-1}
+              className="mt-3.5 inline-block text-[15px]/none font-bold underline"
+            >
+              See the projects
+            </Link>
+          )}
         </>
       ) : (
         <>

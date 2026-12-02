@@ -6,9 +6,9 @@ import { getPayloadClient } from "@/lib/payload-client";
 
 const SEED_CONTEXT = { disableRevalidate: true };
 
-function richTextLine(
-  ...segments: [text: string, format: number, highlight?: HighlightColorKey][]
-): DefaultTypedEditorState {
+type Segment = [text: string, format: number, highlight?: HighlightColorKey];
+
+function richTextParagraphs(...paragraphs: Segment[][]): DefaultTypedEditorState {
   return {
     root: {
       type: "root",
@@ -16,29 +16,76 @@ function richTextLine(
       indent: 0,
       version: 1,
       direction: "ltr",
-      children: [
-        {
-          type: "paragraph",
-          format: "",
-          indent: 0,
+      children: paragraphs.map((segments) => ({
+        type: "paragraph",
+        format: "",
+        indent: 0,
+        version: 1,
+        direction: "ltr",
+        textFormat: 0,
+        textStyle: "",
+        children: segments.map(([text, format, highlight]) => ({
+          type: "text" as const,
+          text,
+          format,
+          detail: 0,
+          mode: "normal" as const,
+          style: "",
           version: 1,
-          direction: "ltr",
-          textFormat: 0,
-          textStyle: "",
-          children: segments.map(([text, format, highlight]) => ({
-            type: "text" as const,
-            text,
-            format,
-            detail: 0,
-            mode: "normal" as const,
-            style: "",
-            version: 1,
-            ...(highlight && { $: { highlight } }),
-          })),
-        },
-      ],
+          ...(highlight && { $: { highlight } }),
+        })),
+      })),
     },
   };
+}
+
+function richTextLine(...segments: Segment[]) {
+  return richTextParagraphs(segments);
+}
+
+function textNode(text: string) {
+  return { type: "text" as const, text, format: 0, detail: 0, mode: "normal" as const, style: "", version: 1 };
+}
+
+function blockNode<Type extends string>(type: Type, text: string, extra: object = {}) {
+  return {
+    type,
+    format: "" as const,
+    indent: 0,
+    version: 1,
+    direction: "ltr" as const,
+    children: [textNode(text)],
+    ...extra,
+  };
+}
+
+function caseStudyContent(sections: [heading: string, ...paragraphs: string[]][], listItems: string[]) {
+  const sectionNodes = sections.flatMap(([heading, ...paragraphs]) => [
+    blockNode("heading", heading, { tag: "h2" }),
+    ...paragraphs.map((paragraph) => blockNode("paragraph", paragraph, { textFormat: 0, textStyle: "" })),
+  ]);
+  const list = {
+    type: "list",
+    listType: "bullet",
+    tag: "ul",
+    start: 1,
+    format: "" as const,
+    indent: 0,
+    version: 1,
+    direction: "ltr" as const,
+    children: listItems.map((item, index) => blockNode("listitem", item, { value: index + 1 })),
+  };
+
+  return {
+    root: {
+      type: "root",
+      format: "" as const,
+      indent: 0,
+      version: 1,
+      direction: "ltr" as const,
+      children: [...sectionNodes, list],
+    },
+  } as DefaultTypedEditorState;
 }
 
 const STANDARDS = [
@@ -138,6 +185,14 @@ const POSITIONS = [
         workItems: ["Excepteur sint occaecat cupidatat.", "Non proident, sunt in culpa."],
         tools: ["TypeScript", "React", "Next.js"],
       },
+      {
+        name: "Project Gamma",
+        startDate: "2022-10-01T00:00:00.000Z",
+        industry: "Logistics",
+        role: "Lead developer",
+        workItems: ["Sunt in culpa qui officia.", "Deserunt mollit anim id est laborum."],
+        tools: ["Docker", "Kubernetes"],
+      },
     ],
   },
   {
@@ -149,11 +204,60 @@ const POSITIONS = [
   },
 ];
 
-const CASE_STUDY = {
-  title: "Lorem ipsum case study",
-  excerpt: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque.",
-  content: richTextLine(["Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.", 0]),
-};
+const CASE_STUDIES = [
+  {
+    projectName: "Project Alpha",
+    title: "Lorem ipsum case study",
+    titleHighlight: "without a minute of downtime",
+    excerpt: richTextParagraphs(
+      [
+        ["A retail group", NodeFormat.IS_BOLD],
+        [" sed ut perspiciatis unde omnis iste natus error sit voluptatem.", 0],
+      ],
+      [
+        ["The hard part", NodeFormat.IS_BOLD],
+        [" was accusantium doloremque laudantium, totam rem aperiam.", 0],
+      ],
+      [
+        ["Both systems run", NodeFormat.IS_BOLD],
+        [" today, eaque ipsa quae ab illo inventore veritatis.", 0],
+      ],
+    ),
+    content: caseStudyContent(
+      [
+        ["The starting point", "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."],
+        ["What went live", "Sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."],
+      ],
+      ["Neque porro quisquam est.", "Qui dolorem ipsum quia dolor sit amet.", "Consectetur, adipisci velit."],
+    ),
+  },
+  {
+    projectName: "Project Gamma",
+    title: "Dolor sit case study",
+    titleHighlight: "on a single release",
+    excerpt: richTextParagraphs(
+      [
+        ["A logistics firm", NodeFormat.IS_BOLD],
+        [" neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.", 0],
+      ],
+      [
+        ["The hard part", NodeFormat.IS_BOLD],
+        [" was consectetur, adipisci velit, sed quia non numquam eius modi.", 0],
+      ],
+      [
+        ["The release shipped", NodeFormat.IS_BOLD],
+        [" tempora incidunt ut labore et dolore magnam aliquam quaerat.", 0],
+      ],
+    ),
+    content: caseStudyContent(
+      [
+        ["The starting point", "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit."],
+        ["What went live", "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil."],
+      ],
+      ["Laboriosam, nisi ut aliquid.", "Ex ea commodi consequatur.", "Quo voluptas nulla pariatur."],
+    ),
+  },
+];
 
 async function deleteAll(payload: Payload, collection: "case-studies" | "projects" | "positions") {
   await payload.delete({ collection, where: { id: { exists: true } }, context: SEED_CONTEXT });
@@ -164,7 +268,7 @@ async function seedPositions(payload: Payload) {
   await deleteAll(payload, "projects");
   await deleteAll(payload, "positions");
 
-  let firstProjectId: number | undefined;
+  const projectIdsByName = new Map<string, number>();
 
   for (const { projects, ...positionData } of POSITIONS) {
     const position = await payload.create({ collection: "positions", data: positionData, context: SEED_CONTEXT });
@@ -180,15 +284,17 @@ async function seedPositions(payload: Payload) {
           stackTools: await Promise.all(tools.map((tool) => seedStackToolId(payload, tool))),
         },
       });
-      firstProjectId ??= project.id;
+      projectIdsByName.set(project.name, project.id);
     }
   }
 
-  await payload.create({
-    collection: "case-studies",
-    data: { ...CASE_STUDY, project: firstProjectId! },
-    context: SEED_CONTEXT,
-  });
+  for (const { projectName, ...caseStudyData } of CASE_STUDIES) {
+    await payload.create({
+      collection: "case-studies",
+      data: { ...caseStudyData, project: projectIdsByName.get(projectName)! },
+      context: SEED_CONTEXT,
+    });
+  }
 }
 
 export async function seed(payload: Payload) {
@@ -237,6 +343,16 @@ export async function seed(payload: Payload) {
         titleEmphasis: "dolor sit.",
         endTitle: "Consectetur adipiscing.",
         endText: "Sed do eiusmod tempor incididunt, ut labore et dolore magna aliqua.",
+      },
+      caseStudies: {
+        titleLead: "Lorem ipsum stays unnamed.",
+        titleEmphasis: "The work doesn't.",
+        lede: "Dolor sit amet, consectetur adipiscing elit. Each case study names the industry, the hard part, and the result.",
+        finishedProjectCount: "30+",
+        countNote: richTextLine(
+          ["Finished projects. The names stay ", 0],
+          ["behind the privacy wall.", NodeFormat.IS_BOLD],
+        ),
       },
     },
   });

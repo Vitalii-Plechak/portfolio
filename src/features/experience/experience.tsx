@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { SectionTitle } from "@/components/ui/section-title";
 import { getBaseWeather } from "@/lib/get-base-weather";
 import { getHomePage } from "@/lib/get-home-page";
@@ -34,9 +36,10 @@ export async function Experience() {
         />
       </div>
       <ol className="sr-only">
-        {stops.map(({ id, role, company, period, summary }) => (
+        {stops.map(({ id, role, company, period, summary, companySlug }) => (
           <li key={id}>
             {role}, {company}, {period}. {summary}
+            {companySlug && <Link href={`/companies/${companySlug}`}>Projects at {company}</Link>}
           </li>
         ))}
         <li>

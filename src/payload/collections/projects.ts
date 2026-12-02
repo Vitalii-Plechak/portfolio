@@ -25,5 +25,6 @@ export const Projects: CollectionConfig = {
       fields: [{ name: "text", type: "text", required: true }],
     },
     { name: "stackTools", type: "relationship", relationTo: "stack-tools", hasMany: true },
+    { name: "caseStudy", type: "join", collection: "case-studies", on: "project" },
   ],
 };

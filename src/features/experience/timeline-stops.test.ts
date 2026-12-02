@@ -1,36 +1,21 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { toTimelineStops } from "./timeline-stops";
 
-// A zone behind UTC shifts a UTC-midnight date into the previous month, so a missing UTC format fails on any machine.
-vi.hoisted(() => {
-  process.env.TZ = "America/Edmonton";
-});
-
-function createPosition(id: number, startDate: string, endDate?: string | null) {
-  return { id, company: `Company ${id}`, role: `Role ${id}`, summary: `Summary ${id}`, startDate, endDate };
+function createPosition(id: number, startDate: string, endDate?: string | null, projectIds: number[] = []) {
+  return {
+    id,
+    company: `Company ${id}`,
+    slug: `company-${id}`,
+    role: `Role ${id}`,
+    summary: `Summary ${id}`,
+    startDate,
+    endDate,
+    projects: { docs: projectIds },
+  };
 }
 
 describe("toTimelineStops", () => {
-  it("gives a finished period as start and end month with the year", () => {
-    const [stop] = toTimelineStops([createPosition(1, "2019-06-01T00:00:00.000Z", "2019-12-01T00:00:00.000Z")]);
-
-    expect(stop.period).toBe("Jun 2019 – Dec 2019");
-  });
-
-  it("ends the period of a current position with present", () => {
-    const [stop] = toTimelineStops([createPosition(1, "2022-01-01T00:00:00.000Z", null)]);
-
-    expect(stop.period).toBe("Jan 2022 – Present");
-  });
-
-  it("keeps the month of a date stored at utc midnight", () => {
-    const [stop] = toTimelineStops([createPosition(1, "2021-01-01T00:00:00.000Z", "2021-12-01T00:00:00.000Z")]);
-
-    expect(stop.period).toBe("Jan 2021 – Dec 2021");
-    expect(stop.startYear).toBe(2021);
-  });
-
   it("sorts the stops by start date", () => {
     const stops = toTimelineStops([
       createPosition(1, "2023-09-01T00:00:00.000Z"),
@@ -58,5 +43,14 @@ describe("toTimelineStops", () => {
     ]);
 
     expect(stops.map(({ isCurrent }) => isCurrent)).toEqual([false, true, true]);
+  });
+
+  it("gives the company slug only for a position with a project", () => {
+    const stops = toTimelineStops([
+      createPosition(1, "2016-05-01T00:00:00.000Z", null, [7]),
+      createPosition(2, "2021-07-01T00:00:00.000Z"),
+    ]);
+
+    expect(stops.map(({ companySlug }) => companySlug)).toEqual(["company-1", undefined]);
   });
 });

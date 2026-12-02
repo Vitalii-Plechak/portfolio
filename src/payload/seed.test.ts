@@ -77,6 +77,56 @@ describe("seed", () => {
     }
   });
 
+  it("fills the case studies tab", async () => {
+    await seed(payload);
+
+    const { caseStudies } = await payload.findGlobal({ slug: "home-page" });
+
+    expect(caseStudies).toEqual({
+      titleLead: expect.any(String),
+      titleEmphasis: expect.any(String),
+      lede: expect.any(String),
+      finishedProjectCount: "30+",
+      countNote: expect.objectContaining({ root: expect.any(Object) }),
+    });
+  });
+
+  it("relates each case study to a different project", async () => {
+    await seed(payload);
+
+    const { docs } = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
+    const projectIds = docs.map(({ project }) => project);
+
+    expect(docs).toHaveLength(2);
+    expect(new Set(projectIds).size).toBe(docs.length);
+  });
+
+  it("gives each case study two h2 headings and a list in its content", async () => {
+    await seed(payload);
+
+    const { docs } = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
+
+    for (const { content } of docs) {
+      const nodes = content.root.children as { type: string; tag?: string }[];
+
+      expect(nodes.filter(({ type, tag }) => type === "heading" && tag === "h2")).toHaveLength(2);
+      expect(nodes.filter(({ type }) => type === "list")).toHaveLength(1);
+    }
+  });
+
+  it("leaves a position with no projects and a project with no case study", async () => {
+    await seed(payload);
+
+    const projects = await payload.find({ collection: "projects", pagination: false, depth: 0 });
+    const caseStudies = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
+    const { totalDocs: positionCount } = await payload.count({ collection: "positions" });
+    const positionsWithProject = new Set(projects.docs.map(({ position }) => position));
+    const projectsWithCaseStudy = new Set(caseStudies.docs.map(({ project }) => project));
+
+    expect(positionsWithProject.size).toBeLessThan(positionCount);
+    expect(projectsWithCaseStudy.size).toBeLessThan(projects.docs.length);
+  });
+
   it("fills the experience tab", async () => {
     await seed(payload);
 

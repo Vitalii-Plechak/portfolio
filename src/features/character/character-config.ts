@@ -40,7 +40,7 @@ export const STAGE_LIGHTING = {
 
 export type StageTheme = keyof typeof STAGE_LIGHTING;
 
-const CASUAL_SECTION_IDS: ReadonlySet<SectionId> = new Set(["hero", "contact"]);
+const CASUAL_SECTION_IDS: ReadonlySet<SectionId> = new Set(["hero", "experience", "case-studies", "contact"]);
 
 export function outfitForSection(sectionId: SectionId): Outfit {
   return CASUAL_SECTION_IDS.has(sectionId) ? "casual" : "hiking";

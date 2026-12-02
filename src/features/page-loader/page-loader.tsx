@@ -8,6 +8,7 @@ import {
   ELEVATION_PROFILE_LINE_PATH,
   ELEVATION_PROFILE_VIEW_BOX,
 } from "@/lib/elevation-profile";
+import { markPageLoaded } from "@/lib/page-loaded";
 import { isReducedMotion } from "@/lib/reduced-motion";
 
 const FADE_OUT_TIMING: KeyframeAnimationOptions = { duration: 200, easing: "ease", fill: "forwards" };
@@ -32,10 +33,6 @@ function waitForWindowLoad() {
 
     window.addEventListener("load", () => resolve(), { once: true });
   });
-}
-
-function markPageLoaded() {
-  document.documentElement.dataset.loaded = "";
 }
 
 async function playExit(loader: HTMLElement, mark: HTMLElement, profile: SVGSVGElement, signal: AbortSignal) {
