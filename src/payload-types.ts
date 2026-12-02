@@ -236,13 +236,35 @@ export interface Project {
  */
 export interface CaseStudy {
   id: number;
+  _order?: string | null;
   title: string;
+  /**
+   * Shown after the title. The excerpt lights it up on scroll.
+   */
+  titleHighlight?: string | null;
   /**
    * Generated from title on first save.
    */
   slug?: string | null;
   project: number | Project;
-  excerpt: string;
+  /**
+   * Bold text at the start of a paragraph becomes its lead.
+   */
+  excerpt: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   content: {
     root: {
       type: string;
@@ -441,7 +463,9 @@ export interface ProjectsSelect<T extends boolean = true> {
  * via the `definition` "case-studies_select".
  */
 export interface CaseStudiesSelect<T extends boolean = true> {
+  _order?: T;
   title?: T;
+  titleHighlight?: T;
   slug?: T;
   project?: T;
   excerpt?: T;
@@ -574,6 +598,39 @@ export interface HomePage {
      */
     endText: string;
   };
+  caseStudies: {
+    /**
+     * The light part of the title.
+     */
+    titleLead: string;
+    /**
+     * The heavy part of the title.
+     */
+    titleEmphasis: string;
+    lede: string;
+    /**
+     * The large count behind the glassmorphism.
+     */
+    finishedProjectCount: string;
+    /**
+     * Bold text takes the crest colour.
+     */
+    countNote: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -630,6 +687,15 @@ export interface HomePageSelect<T extends boolean = true> {
         titleEmphasis?: T;
         endTitle?: T;
         endText?: T;
+      };
+  caseStudies?:
+    | T
+    | {
+        titleLead?: T;
+        titleEmphasis?: T;
+        lede?: T;
+        finishedProjectCount?: T;
+        countNote?: T;
       };
   updatedAt?: T;
   createdAt?: T;

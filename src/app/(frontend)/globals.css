@@ -116,7 +116,7 @@
 }
 
 @utility animate-title-pop {
-  color: var(--spark);
+  color: var(--pop-color, var(--spark));
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {

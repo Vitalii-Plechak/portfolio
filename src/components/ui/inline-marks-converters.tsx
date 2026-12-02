@@ -54,3 +54,8 @@ export const INLINE_MARKS_CONVERTERS: JSXConvertersFunction = ({ defaultConverte
     return content;
   },
 });
+
+export const PARAGRAPH_CONVERTERS: JSXConvertersFunction = (args) => ({
+  ...INLINE_MARKS_CONVERTERS(args),
+  paragraph: ({ node, nodesToJSX }) => <p>{nodesToJSX({ nodes: node.children })}</p>,
+});

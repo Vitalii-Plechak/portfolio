@@ -77,6 +77,30 @@ describe("seed", () => {
     }
   });
 
+  it("fills the case studies tab", async () => {
+    await seed(payload);
+
+    const { caseStudies } = await payload.findGlobal({ slug: "home-page" });
+
+    expect(caseStudies).toEqual({
+      titleLead: expect.any(String),
+      titleEmphasis: expect.any(String),
+      lede: expect.any(String),
+      finishedProjectCount: "30+",
+      countNote: expect.objectContaining({ root: expect.any(Object) }),
+    });
+  });
+
+  it("relates each case study to a different project", async () => {
+    await seed(payload);
+
+    const { docs } = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
+    const projectIds = docs.map(({ project }) => project);
+
+    expect(docs).toHaveLength(2);
+    expect(new Set(projectIds).size).toBe(docs.length);
+  });
+
   it("fills the experience tab", async () => {
     await seed(payload);
 
