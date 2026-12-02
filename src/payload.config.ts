@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 
+import { env } from "./lib/env";
 import { CaseStudies } from "./payload/collections/case-studies";
 import { Media } from "./payload/collections/media";
 import { Positions } from "./payload/collections/positions";
@@ -24,17 +25,17 @@ export default buildConfig({
   },
   collections: [Users, Media, StackTools, Positions, Projects, CaseStudies],
   globals: [HomePage, SiteSettings],
-  ...(process.env.RESEND_API_KEY && {
+  ...(env.resendApiKey && {
     email: resendAdapter({
-      apiKey: process.env.RESEND_API_KEY,
-      defaultFromAddress: process.env.CONTACT_FROM_EMAIL ?? "",
+      apiKey: env.resendApiKey,
+      defaultFromAddress: env.contactFromEmail ?? "",
       defaultFromName: "Portfolio",
     }),
   }),
-  secret: process.env.PAYLOAD_SECRET ?? "",
+  secret: env.payloadSecret,
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: env.databaseUrl,
     },
   }),
   typescript: {
