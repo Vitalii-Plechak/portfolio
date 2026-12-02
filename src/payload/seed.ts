@@ -43,6 +43,51 @@ function richTextLine(...segments: Segment[]) {
   return richTextParagraphs(segments);
 }
 
+function textNode(text: string) {
+  return { type: "text" as const, text, format: 0, detail: 0, mode: "normal" as const, style: "", version: 1 };
+}
+
+function blockNode<Type extends string>(type: Type, text: string, extra: object = {}) {
+  return {
+    type,
+    format: "" as const,
+    indent: 0,
+    version: 1,
+    direction: "ltr" as const,
+    children: [textNode(text)],
+    ...extra,
+  };
+}
+
+function caseStudyContent(sections: [heading: string, ...paragraphs: string[]][], listItems: string[]) {
+  const sectionNodes = sections.flatMap(([heading, ...paragraphs]) => [
+    blockNode("heading", heading, { tag: "h2" }),
+    ...paragraphs.map((paragraph) => blockNode("paragraph", paragraph, { textFormat: 0, textStyle: "" })),
+  ]);
+  const list = {
+    type: "list",
+    listType: "bullet",
+    tag: "ul",
+    start: 1,
+    format: "" as const,
+    indent: 0,
+    version: 1,
+    direction: "ltr" as const,
+    children: listItems.map((item, index) => blockNode("listitem", item, { value: index + 1 })),
+  };
+
+  return {
+    root: {
+      type: "root",
+      format: "" as const,
+      indent: 0,
+      version: 1,
+      direction: "ltr" as const,
+      children: [...sectionNodes, list],
+    },
+  } as DefaultTypedEditorState;
+}
+
 const STANDARDS = [
   {
     name: "Lorem ipsum",
@@ -178,7 +223,13 @@ const CASE_STUDIES = [
         [" today, eaque ipsa quae ab illo inventore veritatis.", 0],
       ],
     ),
-    content: richTextLine(["Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.", 0]),
+    content: caseStudyContent(
+      [
+        ["The starting point", "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit."],
+        ["What went live", "Sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."],
+      ],
+      ["Neque porro quisquam est.", "Qui dolorem ipsum quia dolor sit amet.", "Consectetur, adipisci velit."],
+    ),
   },
   {
     projectName: "Project Gamma",
@@ -198,7 +249,13 @@ const CASE_STUDIES = [
         [" tempora incidunt ut labore et dolore magnam aliquam quaerat.", 0],
       ],
     ),
-    content: richTextLine(["Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit.", 0]),
+    content: caseStudyContent(
+      [
+        ["The starting point", "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit."],
+        ["What went live", "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil."],
+      ],
+      ["Laboriosam, nisi ut aliquid.", "Ex ea commodi consequatur.", "Quo voluptas nulla pariatur."],
+    ),
   },
 ];
 

@@ -101,6 +101,19 @@ describe("seed", () => {
     expect(new Set(projectIds).size).toBe(docs.length);
   });
 
+  it("gives each case study two h2 headings and a list in its content", async () => {
+    await seed(payload);
+
+    const { docs } = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
+
+    for (const { content } of docs) {
+      const nodes = content.root.children as { type: string; tag?: string }[];
+
+      expect(nodes.filter(({ type, tag }) => type === "heading" && tag === "h2")).toHaveLength(2);
+      expect(nodes.filter(({ type }) => type === "list")).toHaveLength(1);
+    }
+  });
+
   it("leaves a position with no projects and a project with no case study", async () => {
     await seed(payload);
 

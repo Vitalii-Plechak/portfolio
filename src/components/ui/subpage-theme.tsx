@@ -10,7 +10,7 @@ function getTargetSectionId() {
   return SECTIONS.find(({ id }) => id === hashId)?.id ?? INITIAL_SECTION_ID;
 }
 
-function applyInstantly(change: (root: HTMLElement) => void) {
+function applySubpageTheme(change: (root: HTMLElement) => void) {
   const root = document.documentElement;
 
   root.dataset.themeSwitching = "";
@@ -20,10 +20,10 @@ function applyInstantly(change: (root: HTMLElement) => void) {
 
 export function SubpageTheme() {
   useEffect(() => {
-    applyInstantly((root) => root.setAttribute("data-subpage", ""));
+    applySubpageTheme((root) => root.setAttribute("data-subpage", ""));
 
     return () =>
-      applyInstantly((root) => {
+      applySubpageTheme((root) => {
         root.removeAttribute("data-subpage");
         root.dataset.section = getTargetSectionId();
       });

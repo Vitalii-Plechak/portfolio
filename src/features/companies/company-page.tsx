@@ -1,7 +1,8 @@
 import Link from "next/link";
 
+import { SubpageTheme } from "@/components/ui/subpage-theme";
+
 import type { CompanyPageModel } from "./company-page-model";
-import { SubpageTheme } from "./subpage-theme";
 
 const EYEBROW_CLASS = "text-base font-bold tracking-[0.12em] uppercase";
 const LINK_CLASS = "font-bold underline underline-offset-4 hover:text-accent";

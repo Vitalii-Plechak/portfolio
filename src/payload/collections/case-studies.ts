@@ -1,8 +1,8 @@
-import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import type { CollectionConfig } from "payload";
 
 import { createCollectionRevalidateHooks } from "@/lib/revalidate-cache-tag-hooks";
 
+import { caseStudyContentEditor } from "../case-study-content-editor";
 import { inlineMarksEditor } from "../inline-marks-editor";
 import { createSlugField } from "../slug-field";
 
@@ -29,6 +29,6 @@ export const CaseStudies: CollectionConfig = {
       editor: inlineMarksEditor,
       admin: { description: "Bold text at the start of a paragraph becomes its lead." },
     },
-    { name: "content", type: "richText", required: true, editor: lexicalEditor() },
+    { name: "content", type: "richText", required: true, editor: caseStudyContentEditor },
   ],
 };
