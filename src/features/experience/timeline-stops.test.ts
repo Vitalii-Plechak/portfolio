@@ -25,10 +25,10 @@ describe("toTimelineStops", () => {
   });
 
   it("keeps the month of a date stored at utc midnight", () => {
-    const [stop] = toTimelineStops([createPosition(1, "2020-03-01T00:00:00.000Z", "2021-01-01T00:00:00.000Z")]);
+    const [stop] = toTimelineStops([createPosition(1, "2021-01-01T00:00:00.000Z", "2021-12-01T00:00:00.000Z")]);
 
-    expect(stop.period).toBe("Mar 2020 – Jan 2021");
-    expect(stop.startYear).toBe(2020);
+    expect(stop.period).toBe("Jan 2021 – Dec 2021");
+    expect(stop.startYear).toBe(2021);
   });
 
   it("sorts the stops by start date", () => {

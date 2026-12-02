@@ -7,7 +7,7 @@ import type { TimelineStop } from "./timeline-stops";
 function PositionCard({ stop }: { stop: TimelineStop }) {
   return (
     <div
-      className="absolute top-27 right-0 z-6 w-[min(430px,100%)] bg-shirt py-6.5 pr-7 pl-9 text-graphite
+      className="absolute top-27 right-0 z-6 w-[min(430px,100%)] bg-shirt pt-6.5 pr-7 pb-7 pl-9 text-graphite
         [clip-path:polygon(22px_0,100%_0,100%_100%,0_100%)] max-[900px]:top-37.5 max-[900px]:w-full max-[900px]:pt-4.5
         max-[900px]:pr-5 max-[900px]:pb-5 max-[900px]:pl-7.5 dark:bg-[rgb(8_17_36/0.8)] dark:text-ice
         dark:shadow-[inset_0_1.5px_rgb(95_211_243/0.5)] dark:backdrop-blur-[14px]"

@@ -23,7 +23,7 @@ export function SectionTitle({
       )}
     >
       <span
-        className="mb-[0.12em] block text-[0.56em] leading-[1.08] font-light tracking-[0.01em]
+        className="mb-[0.12em] block text-[0.56em] leading-[1.08] font-[250] tracking-[0.01em]
           [font-variation-settings:'wdth'_100,'opsz'_48]"
       >
         {lead}

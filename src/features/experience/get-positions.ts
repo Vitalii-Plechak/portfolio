@@ -2,7 +2,7 @@ import { cacheTag } from "next/cache";
 
 import { getPayloadClient } from "@/lib/payload-client";
 
-import { toTimelineStops } from "./timeline-stops";
+import { TIMELINE_POSITION_FIELDS, toTimelineStops } from "./timeline-stops";
 
 export async function getPositions() {
   "use cache";
@@ -14,7 +14,7 @@ export async function getPositions() {
     sort: "startDate",
     depth: 0,
     pagination: false,
-    select: { company: true, role: true, summary: true, startDate: true, endDate: true },
+    select: TIMELINE_POSITION_FIELDS,
   });
 
   return toTimelineStops(docs);

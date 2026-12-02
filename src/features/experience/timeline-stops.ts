@@ -1,6 +1,14 @@
 import type { Position } from "@/payload-types";
 
-type TimelinePosition = Pick<Position, "id" | "company" | "role" | "summary" | "startDate" | "endDate">;
+export const TIMELINE_POSITION_FIELDS = {
+  company: true,
+  role: true,
+  summary: true,
+  startDate: true,
+  endDate: true,
+} as const;
+
+type TimelinePosition = Pick<Position, "id" | keyof typeof TIMELINE_POSITION_FIELDS>;
 
 export type TimelineStop = ReturnType<typeof toTimelineStops>[number];
 
