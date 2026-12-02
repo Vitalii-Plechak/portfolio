@@ -73,6 +73,7 @@ export interface Config {
     positions: Position;
     projects: Project;
     'case-studies': CaseStudy;
+    'visitor-marks': VisitorMark;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -93,6 +94,7 @@ export interface Config {
     positions: PositionsSelect<false> | PositionsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    'visitor-marks': VisitorMarksSelect<false> | VisitorMarksSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -302,6 +304,15 @@ export interface CaseStudy {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visitor-marks".
+ */
+export interface VisitorMark {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -347,6 +358,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'case-studies';
         value: number | CaseStudy;
+      } | null)
+    | ({
+        relationTo: 'visitor-marks';
+        value: number | VisitorMark;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -489,6 +504,14 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   project?: T;
   excerpt?: T;
   content?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visitor-marks_select".
+ */
+export interface VisitorMarksSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
 }

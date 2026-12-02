@@ -20,6 +20,7 @@
   --marker-stem: var(--color-shirt);
   --marker-passed-glow: none;
   --flag-pole: var(--color-graphite);
+  --flag-ink: var(--color-fold-deep);
   --celestial-ground: radial-gradient(circle closest-side, #fbf6ea 0 62%, #f9dcc2 80%, #f6b48c 100%);
   --celestial-glow: 0 0 50px 14px rgb(253 85 10 / 0.42), 0 0 120px 44px rgb(253 85 10 / 0.18);
 
@@ -48,6 +49,7 @@
   --marker-stem: rgb(228 238 241 / 0.55);
   --marker-passed-glow: 0 0 30px rgb(224 243 84 / 0.4);
   --flag-pole: var(--color-ice);
+  --flag-ink: #04202a;
   --celestial-ground:
     radial-gradient(circle at 32% 38%, rgb(120 128 140 / 0.55) 0 7%, transparent 8%),
     radial-gradient(circle at 58% 24%, rgb(120 128 140 / 0.4) 0 5%, transparent 6%),
@@ -200,13 +202,50 @@
 }
 
 .scene-flag-cloth {
+  display: grid;
+  padding: 7px 26px 9px 12px;
   background: var(--spark);
+  color: var(--flag-ink);
+  white-space: nowrap;
   clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
   transform-origin: 0 50%;
   animation: flag-wave 2.6s ease-in-out infinite alternate;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+  }
+}
+
+.scene-flag-label {
+  strong {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    font-variation-settings: "wdth" 80;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    transform-origin: 0 100%;
+    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  small {
+    margin-top: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &[data-popping] strong {
+    transform: scale(1.12);
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+    }
   }
 }
 

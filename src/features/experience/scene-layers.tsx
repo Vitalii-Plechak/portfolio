@@ -3,6 +3,7 @@ import { createLinePath, type ProfilePoint } from "@/lib/elevation-profile";
 import { Avatar } from "./avatar";
 import { sampleRidge } from "./ridge-profile";
 import type { TimelineStop } from "./timeline-stops";
+import { VisitorCountLabel } from "./visitor-count-label";
 import {
   createAreaPath,
   FLAG_WORLD,
@@ -42,16 +43,18 @@ function LayerSvg({ children }: { children: React.ReactNode }) {
   );
 }
 
-function FinishFlag() {
+function FinishFlag({ visitorCount }: { visitorCount?: number }) {
   return (
     <div className="absolute z-2 h-26 w-0 -translate-y-full" style={getTrailPlacement(FLAG_WORLD)}>
       <span className="absolute bottom-0 -left-px h-full w-0.75 rounded-xs bg-(--flag-pole)" />
-      <span className="scene-flag-cloth absolute top-0.5 left-0.5 h-9 w-16" />
+      <span className="scene-flag-cloth absolute top-0.5 left-0.5 min-h-9 min-w-16">
+        {visitorCount !== undefined && <VisitorCountLabel total={visitorCount} />}
+      </span>
     </div>
   );
 }
 
-export function SceneLayers({ stops }: { stops: TimelineStop[] }) {
+export function SceneLayers({ stops, visitorCount }: { stops: TimelineStop[]; visitorCount?: number }) {
   return (
     <>
       <span className="scene-celestial" />
@@ -93,7 +96,7 @@ export function SceneLayers({ stops }: { stops: TimelineStop[] }) {
             <span className="scene-marker-stem" />
           </div>
         ))}
-        <FinishFlag />
+        <FinishFlag visitorCount={visitorCount} />
         <Avatar />
       </div>
     </>

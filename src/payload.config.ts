@@ -11,6 +11,7 @@ import { Positions } from "./payload/collections/positions";
 import { Projects } from "./payload/collections/projects";
 import { StackTools } from "./payload/collections/stack-tools";
 import { Users } from "./payload/collections/users";
+import { VisitorMarks } from "./payload/collections/visitor-marks";
 import { HomePage } from "./payload/globals/home-page";
 import { SiteSettings } from "./payload/globals/site-settings";
 
@@ -23,7 +24,7 @@ export default buildConfig({
       baseDir: sourceDirectory,
     },
   },
-  collections: [Users, Media, StackTools, Positions, Projects, CaseStudies],
+  collections: [Users, Media, StackTools, Positions, Projects, CaseStudies, VisitorMarks],
   globals: [HomePage, SiteSettings],
   ...(env.resendApiKey && {
     email: resendAdapter({
