@@ -10,6 +10,8 @@ export const TIMELINE_POSITION_FIELDS = {
 
 type TimelinePosition = Pick<Position, "id" | keyof typeof TIMELINE_POSITION_FIELDS>;
 
+export type TimelineEnd = { title: string; text: string };
+
 export type TimelineStop = ReturnType<typeof toTimelineStops>[number];
 
 const MONTH_FORMAT = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });

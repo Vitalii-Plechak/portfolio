@@ -1,0 +1,86 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+import { isReducedMotion } from "@/lib/reduced-motion";
+import { subscribeToScrollFrame } from "@/lib/scroll-frame";
+
+import { TimelineCard } from "./timeline-card";
+import type { TimelineEnd, TimelineStop } from "./timeline-stops";
+import { getDriftTransform, getFollowTransform, getTimelineState, getTrailPlacement } from "./trail-geometry";
+
+const NEAR_VIEWPORT_MARGIN = "100% 0px";
+
+export function TimelineScene({
+  stops,
+  timelineEnd,
+  children,
+}: {
+  stops: TimelineStop[];
+  timelineEnd: TimelineEnd;
+  children: ReactNode;
+}) {
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const [stopIndex, setStopIndex] = useState(0);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    const section = scene?.closest("section");
+    const avatar = scene?.querySelector<HTMLElement>("[data-avatar]");
+
+    if (!scene || !section || !avatar) {
+      return;
+    }
+
+    const layers = [...scene.querySelectorAll<HTMLElement>("[data-layer]")];
+    const markers = [...scene.querySelectorAll<HTMLElement>("[data-marker]")];
+    const isFollowingAvatar = isReducedMotion();
+
+    function render() {
+      const bounds = section!.getBoundingClientRect();
+      const travel = bounds.height - window.innerHeight;
+      const progress = travel <= 0 ? 0 : Math.min(Math.max(-bounds.top / travel, 0), 1);
+      const state = getTimelineState(progress, stops.length);
+
+      layers.forEach((layer, index) => {
+        const isFrontLayer = index === layers.length - 1;
+        layer.style.transform =
+          isFollowingAvatar || isFrontLayer ? getFollowTransform(state.world) : getDriftTransform(progress);
+      });
+      Object.assign(avatar!.style, getTrailPlacement(state.world));
+      markers.forEach((marker, index) => marker.toggleAttribute("data-passed", index <= state.stopIndex));
+      setStopIndex(state.stopIndex);
+    }
+
+    let unsubscribeFromScroll: (() => void) | undefined;
+
+    function startListening() {
+      unsubscribeFromScroll ??= subscribeToScrollFrame(render);
+    }
+
+    function stopListening() {
+      unsubscribeFromScroll?.();
+      unsubscribeFromScroll = undefined;
+    }
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? startListening() : stopListening()),
+      { rootMargin: NEAR_VIEWPORT_MARGIN },
+    );
+    visibilityObserver.observe(section);
+
+    return () => {
+      visibilityObserver.disconnect();
+      stopListening();
+    };
+  }, [stops.length]);
+
+  return (
+    <div ref={sceneRef} aria-hidden="true" className="absolute inset-0">
+      {children}
+      <div className="relative mx-auto h-full w-content">
+        <TimelineCard stop={stops[stopIndex]} timelineEnd={timelineEnd} />
+      </div>
+    </div>
+  );
+}
