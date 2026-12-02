@@ -1,3 +1,4 @@
+import { formatPeriod } from "@/lib/format-period";
 import type { Position } from "@/payload-types";
 
 export const TIMELINE_POSITION_FIELDS = {
@@ -14,12 +15,6 @@ export type TimelineEnd = { title: string; text: string };
 
 export type TimelineStop = ReturnType<typeof toTimelineStops>[number];
 
-const MONTH_FORMAT = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
-
-function formatMonth(date: string) {
-  return MONTH_FORMAT.format(new Date(date));
-}
-
 export function toTimelineStops(positions: TimelinePosition[]) {
   return positions
     .toSorted((first, second) => Date.parse(first.startDate) - Date.parse(second.startDate))
@@ -28,7 +23,7 @@ export function toTimelineStops(positions: TimelinePosition[]) {
       company,
       role,
       summary,
-      period: `${formatMonth(startDate)} – ${endDate ? formatMonth(endDate) : "Present"}`,
+      period: formatPeriod(startDate, endDate),
       startYear: new Date(startDate).getUTCFullYear(),
       isCurrent: !endDate,
     }));
