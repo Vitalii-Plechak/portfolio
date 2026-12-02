@@ -1,5 +1,6 @@
 import { createLinePath, type ProfilePoint } from "@/lib/elevation-profile";
 
+import { Avatar } from "./avatar";
 import { sampleRidge } from "./ridge-profile";
 import type { TimelineStop } from "./timeline-stops";
 import {
@@ -38,22 +39,6 @@ function LayerSvg({ children }: { children: React.ReactNode }) {
     <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false" className="absolute inset-0 size-full">
       {children}
     </svg>
-  );
-}
-
-function Avatar() {
-  return (
-    <div data-avatar className="absolute z-3 size-0" style={getTrailPlacement(TRAIL_START)}>
-      <svg viewBox="0 0 40 70" className="absolute -top-17.5 -left-5 h-17.5 w-10">
-        <rect x="7" y="17" width="11" height="22" rx="3" fill="#4d6390" />
-        <circle cx="22" cy="8" r="6" fill="#f0d8c0" />
-        <path d="M16 6 a6 6 0 0 1 12 0 z" fill="#3a2a20" />
-        <path d="M15 17 h13 l2 24 h-17 z" fill="#7f9466" />
-        <path d="M15 41 l-4 26 h6 l5 -18 l4 18 h6 l-3 -26 z" fill="#3b3f3e" />
-        <path d="M10 66 h8 v3 h-8 z M24 66 h8 v3 h-8 z" fill="#8a5a32" />
-        <path d="M30 25 l7 43" stroke="#1c2321" strokeWidth="2.4" strokeLinecap="round" />
-      </svg>
-    </div>
   );
 }
 

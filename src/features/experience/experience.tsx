@@ -15,7 +15,7 @@ export async function Experience() {
       id="experience"
       aria-labelledby="experience-title"
       style={{ "--stop-count": stops.length } as React.CSSProperties}
-      className="h-[calc((var(--stop-count)+1)*100svh)]"
+      className="h-[calc((var(--stop-count)+1)*60svh)]"
     >
       <div className="experience-scene sticky top-0 h-dvh overflow-hidden">
         {stops.length > 0 && (
