@@ -9,15 +9,17 @@ import {
   ELEVATION_PROFILE_VIEW_BOX,
 } from "@/lib/elevation-profile";
 import { measureScrollableHeight, scrollToProgress } from "@/lib/scroll";
+import { subscribeToScrollFrame } from "@/lib/scroll-frame";
 import { SECTIONS } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
 const PROFILE_LAYER = "absolute inset-x-0 top-0 h-8.5 w-full overflow-visible";
-const HIDDEN_WITHOUT_SCROLL_TIMELINE = "not-supports-[animation-timeline:scroll()]:hidden";
 
 export function SectionNavigation() {
   const activeSectionId = useActiveSection();
   const navigationRef = useRef<HTMLElement>(null);
+  const walkedProfileRef = useRef<SVGSVGElement>(null);
+  const positionMarkerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const navigation = navigationRef.current;
@@ -40,7 +42,15 @@ export function SectionNavigation() {
 
     pageResizeObserver.observe(document.body);
 
-    return () => pageResizeObserver.disconnect();
+    const unsubscribeFromScroll = subscribeToScrollFrame(({ progress }) => {
+      walkedProfileRef.current?.style.setProperty("clip-path", `inset(0 ${(1 - progress) * 100}% 0 0)`);
+      positionMarkerRef.current?.style.setProperty("transform", `translateX(${progress * 100}%)`);
+    });
+
+    return () => {
+      pageResizeObserver.disconnect();
+      unsubscribeFromScroll();
+    };
   }, []);
 
   function scrollToPointer(event: MouseEvent<HTMLElement>) {
@@ -86,10 +96,11 @@ export function SectionNavigation() {
           />
         </svg>
         <svg
+          ref={walkedProfileRef}
           viewBox={ELEVATION_PROFILE_VIEW_BOX}
           preserveAspectRatio="none"
           aria-hidden="true"
-          className={cn(PROFILE_LAYER, "animate-scroll-reveal", HIDDEN_WITHOUT_SCROLL_TIMELINE)}
+          className={cn(PROFILE_LAYER, "[clip-path:inset(0_100%_0_0)]")}
         >
           <path
             d={ELEVATION_PROFILE_LINE_PATH}
@@ -99,11 +110,9 @@ export function SectionNavigation() {
         </svg>
         <span aria-hidden="true" className="absolute inset-x-0 bottom-4.5 h-[1.5px] bg-current opacity-55" />
         <div
+          ref={positionMarkerRef}
           aria-hidden="true"
-          className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-4.5 h-11.5 animate-scroll-slide",
-            HIDDEN_WITHOUT_SCROLL_TIMELINE,
-          )}
+          className="pointer-events-none absolute inset-x-0 bottom-4.5 h-11.5"
         >
           <span
             className="absolute inset-y-0 left-0 w-0.5 -translate-x-px bg-accent after:absolute after:-top-1.5
