@@ -54,6 +54,7 @@ function FinishFlag() {
 export function SceneLayers({ stops }: { stops: TimelineStop[] }) {
   return (
     <>
+      <span className="scene-celestial" />
       <div data-layer className={`${LAYER_CLASS} w-[150%] motion-reduce:w-[800%] max-[900px]:w-[240%]`}>
         <LayerSvg>
           <path className="scene-ridge-far" d={createAreaPath(FAR_RIDGE)} />

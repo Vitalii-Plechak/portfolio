@@ -1,7 +1,10 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { ShootingStarField } from "@/components/ui/shooting-star-field";
+import { useActiveSection } from "@/hooks/use-active-section";
 import { isReducedMotion } from "@/lib/reduced-motion";
 import { subscribeToScrollFrame } from "@/lib/scroll-frame";
 
@@ -24,6 +27,9 @@ export function TimelineScene({
 }) {
   const sceneRef = useRef<HTMLDivElement>(null);
   const [stopIndex, setStopIndex] = useState(0);
+  const { resolvedTheme } = useTheme();
+  const activeSectionId = useActiveSection();
+  const isNightSceneActive = resolvedTheme === "dark" && activeSectionId === "experience";
 
   useEffect(() => {
     const scene = sceneRef.current;
@@ -46,6 +52,8 @@ export function TimelineScene({
       const travel = bounds.height - window.innerHeight;
       const progress = travel <= 0 ? 0 : Math.min(Math.max(-bounds.top / travel, 0), 1);
       const state = getTimelineState(progress, stops.length);
+
+      scene!.style.setProperty("--scene-progress", progress.toFixed(3));
 
       layers.forEach((layer, index) => {
         const isFrontLayer = index === layers.length - 1;
@@ -87,6 +95,7 @@ export function TimelineScene({
 
   return (
     <div ref={sceneRef} aria-hidden="true" className="absolute inset-0">
+      <ShootingStarField active={isNightSceneActive} className="absolute inset-0 -z-1 hidden dark:block" />
       {children}
       <div className="relative mx-auto h-full w-content">
         <TimelineCard stop={stops[stopIndex]} timelineEnd={timelineEnd} />

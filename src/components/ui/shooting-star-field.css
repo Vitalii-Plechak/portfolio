@@ -48,3 +48,9 @@
     scale: 0.6 1;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .shooting-star {
+    display: none;
+  }
+}
