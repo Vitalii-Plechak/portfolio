@@ -1,0 +1,60 @@
+:root {
+  --stars-opacity: 0;
+  --aurora-opacity: 0;
+}
+
+:root[data-section="skills"] {
+  --stars-opacity: 0.28;
+}
+
+:root[data-section="case-studies"] {
+  --stars-opacity: 0.5;
+}
+
+:root[data-section="contact"] {
+  --stars-opacity: 0.95;
+  --aurora-opacity: 0.7;
+}
+
+.night-sky-stars {
+  background: url("/starfield.svg") 0 0 / 1400px 900px;
+  mask-image: linear-gradient(#000 20%, rgb(0 0 0 / 0.35) 80%, transparent);
+  opacity: var(--stars-opacity);
+}
+
+.night-sky-aurora {
+  inset: -20% -15% auto;
+  height: 76%;
+  filter: blur(52px);
+  background:
+    radial-gradient(38% 52% at 20% 52%, rgb(154 216 189 / 0.5), transparent 70%),
+    radial-gradient(30% 44% at 47% 34%, rgb(95 211 243 / 0.42), transparent 70%),
+    radial-gradient(26% 40% at 70% 58%, rgb(224 243 84 / 0.2), transparent 70%),
+    radial-gradient(42% 48% at 90% 30%, rgb(38 112 210 / 0.42), transparent 70%);
+  opacity: var(--aurora-opacity);
+  animation: aurora-drift 28s ease-in-out infinite alternate;
+}
+
+:root[data-theme-switching] :is(.night-sky-stars, .night-sky-aurora) {
+  transition: none;
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(-5%, 0, 0) skewX(-8deg);
+  }
+
+  to {
+    transform: translate3d(5%, 4%, 0) skewX(8deg) scaleY(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-sky-aurora {
+    animation: none;
+  }
+
+  :is(.night-sky-stars, .night-sky-aurora) {
+    transition: none;
+  }
+}

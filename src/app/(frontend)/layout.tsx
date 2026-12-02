@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 
 import { SkipToContent } from "@/components/ui/skip-to-content";
+import { NightSky } from "@/features/night-sky/night-sky";
 import { Scrollbar } from "@/features/scrollbar/scrollbar";
 import { SiteHeader } from "@/features/site-header/site-header";
 import { FONT_VARIABLES } from "@/lib/fonts";
@@ -25,6 +26,7 @@ export default function FrontendLayout({ children }: LayoutProps<"/">) {
       <body>
         <ThemeProvider attribute="data-theme" storageKey="theme">
           <SkipToContent href="#main" />
+          <NightSky />
           <SiteHeader />
           <main id="main">{children}</main>
           <Scrollbar />
