@@ -141,18 +141,19 @@ export function createGaze(model: Object3D, canvas: HTMLCanvasElement) {
     return 0;
   }
 
-  function closeLids() {
-    const blinkAmount = measureBlink();
-    const lookDownAmount = Math.max(look.y, 0) * LID_LOOK_DOWN_RATIO;
-
+  function blendLids(blinkAmount: number, lookDownAmount: number, blend: (current: number, amount: number) => number) {
     for (const { influences, blinkLeft, blinkRight, lidLookDown } of faceMeshes) {
-      influences[blinkLeft] = Math.max(influences[blinkLeft], blinkAmount);
-      influences[blinkRight] = Math.max(influences[blinkRight], blinkAmount);
+      influences[blinkLeft] = blend(influences[blinkLeft], blinkAmount);
+      influences[blinkRight] = blend(influences[blinkRight], blinkAmount);
 
       if (lidLookDown >= 0) {
-        influences[lidLookDown] = Math.max(influences[lidLookDown], lookDownAmount);
+        influences[lidLookDown] = blend(influences[lidLookDown], lookDownAmount);
       }
     }
+  }
+
+  function closeLids() {
+    blendLids(measureBlink(), Math.max(look.y, 0) * LID_LOOK_DOWN_RATIO, Math.max);
   }
 
   return {
@@ -164,14 +165,7 @@ export function createGaze(model: Object3D, canvas: HTMLCanvasElement) {
         node.quaternion.copy(rest);
       }
 
-      for (const { influences, blinkLeft, blinkRight, lidLookDown } of faceMeshes) {
-        influences[blinkLeft] = 0;
-        influences[blinkRight] = 0;
-
-        if (lidLookDown >= 0) {
-          influences[lidLookDown] = 0;
-        }
-      }
+      blendLids(0, 0, (_current, amount) => amount);
     },
     apply(deltaSeconds: number) {
       elapsedSeconds += deltaSeconds;
