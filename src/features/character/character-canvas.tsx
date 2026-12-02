@@ -28,5 +28,13 @@ export function CharacterCanvas() {
   useSceneViewport(scene, canvasRef);
   useSceneRenderLoop(scene, canvasRef, activeSectionId === FADED_OUT_SECTION_ID);
 
-  return <canvas ref={canvasRef} role="img" aria-label={PORTRAIT_ALT} className="character-canvas" />;
+  return (
+    <canvas
+      ref={canvasRef}
+      role="img"
+      aria-label={PORTRAIT_ALT}
+      data-ready={scene ? "" : undefined}
+      className="character-canvas"
+    />
+  );
 }

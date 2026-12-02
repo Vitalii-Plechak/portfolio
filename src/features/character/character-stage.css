@@ -15,6 +15,10 @@
   }
 }
 
+:root[data-theme-switching] .character-stage {
+  transition: none;
+}
+
 .character-skeleton {
   position: absolute;
   inset: 0;

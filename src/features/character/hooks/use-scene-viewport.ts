@@ -12,8 +12,6 @@ export function useSceneViewport(scene: CharacterScene | null, canvasRef: RefObj
 
     scene.resize();
     scene.render(0);
-    scene.wave();
-    canvas.dataset.ready = "";
 
     const resizeObserver = new ResizeObserver(() => {
       scene.resize();

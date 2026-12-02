@@ -5,6 +5,8 @@ import { isReducedMotion } from "@/lib/reduced-motion";
 
 import type { CharacterScene } from "../character-scene";
 
+const scenesByCanvas = new WeakMap<HTMLCanvasElement, CharacterScene>();
+
 export function useCharacterScene(canvasRef: RefObject<HTMLCanvasElement | null>) {
   const [scene, setScene] = useState<CharacterScene | null>(null);
 
@@ -16,12 +18,19 @@ export function useCharacterScene(canvasRef: RefObject<HTMLCanvasElement | null>
     }
 
     const controller = new AbortController();
-    let createdScene: CharacterScene | null = null;
 
     async function mountScene(target: HTMLCanvasElement) {
+      const existingScene = scenesByCanvas.get(target);
+
+      if (existingScene) {
+        setScene(existingScene);
+
+        return;
+      }
+
       await waitForPageLoaded(controller.signal);
       const { createCharacterScene } = await import("../character-scene");
-      createdScene = await createCharacterScene(target);
+      const createdScene = await createCharacterScene(target);
 
       if (controller.signal.aborted) {
         createdScene.dispose();
@@ -29,6 +38,8 @@ export function useCharacterScene(canvasRef: RefObject<HTMLCanvasElement | null>
         return;
       }
 
+      createdScene.wave();
+      scenesByCanvas.set(target, createdScene);
       setScene(createdScene);
     }
 
@@ -39,7 +50,11 @@ export function useCharacterScene(canvasRef: RefObject<HTMLCanvasElement | null>
 
     return () => {
       controller.abort();
-      createdScene?.dispose();
+
+      if (!canvas.isConnected) {
+        scenesByCanvas.get(canvas)?.dispose();
+        scenesByCanvas.delete(canvas);
+      }
     };
   }, [canvasRef]);
 
