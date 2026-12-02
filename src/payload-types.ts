@@ -556,6 +556,24 @@ export interface HomePage {
       id?: string | null;
     }[];
   };
+  experience: {
+    /**
+     * The light part of the title.
+     */
+    titleLead: string;
+    /**
+     * The heavy part of the title.
+     */
+    titleEmphasis: string;
+    /**
+     * The heading of the card at the end of the timeline.
+     */
+    endTitle: string;
+    /**
+     * The text of the card at the end of the timeline.
+     */
+    endText: string;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -604,6 +622,14 @@ export interface HomePageSelect<T extends boolean = true> {
               stackTools?: T;
               id?: T;
             };
+      };
+  experience?:
+    | T
+    | {
+        titleLead?: T;
+        titleEmphasis?: T;
+        endTitle?: T;
+        endText?: T;
       };
   updatedAt?: T;
   createdAt?: T;

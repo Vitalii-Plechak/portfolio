@@ -67,6 +67,32 @@ export const HomePage: GlobalConfig = {
             },
           ],
         },
+        {
+          name: "experience",
+          label: "Experience",
+          description: "The positions come from the Positions collection.",
+          fields: [
+            { name: "titleLead", type: "text", required: true, admin: { description: "The light part of the title." } },
+            {
+              name: "titleEmphasis",
+              type: "text",
+              required: true,
+              admin: { description: "The heavy part of the title." },
+            },
+            {
+              name: "endTitle",
+              type: "text",
+              required: true,
+              admin: { description: "The heading of the card at the end of the timeline." },
+            },
+            {
+              name: "endText",
+              type: "textarea",
+              required: true,
+              admin: { description: "The text of the card at the end of the timeline." },
+            },
+          ],
+        },
       ],
     },
   ],
