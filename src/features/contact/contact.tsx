@@ -3,6 +3,7 @@ import { getHomePage } from "@/lib/get-home-page";
 import { getSiteSettings } from "@/lib/get-site-settings";
 
 import { ContactLink } from "./contact-link";
+import { ContactForm } from "./contact-form";
 
 export async function Contact({ children }: { children?: React.ReactNode }) {
   const [{ contact }, { email, bookingUrl, resume }] = await Promise.all([getHomePage(), getSiteSettings()]);
@@ -47,6 +48,10 @@ export async function Contact({ children }: { children?: React.ReactNode }) {
               </li>
             )}
           </ul>
+          <div className="mt-6 max-w-130">
+            <h3 className="py-3 text-[17px]/none font-bold">Or send a message from here</h3>
+            <ContactForm />
+          </div>
           {children}
         </div>
       </div>

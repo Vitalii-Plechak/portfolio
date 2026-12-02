@@ -172,6 +172,9 @@ importers:
       '@payloadcms/db-postgres':
         specifier: 3.94.2
         version: 3.94.2(payload@3.94.2(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))(supports-color@7.2.0)
+      '@payloadcms/email-resend':
+        specifier: 3.94.2
+        version: 3.94.2(payload@3.94.2(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))
       '@payloadcms/next':
         specifier: 3.94.2
         version: 3.94.2(@types/react@19.3.3)(graphql@16.15.0)(monaco-editor@0.58.0)(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.94.2(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3)
@@ -211,6 +214,9 @@ importers:
       tw-animate-css:
         specifier: 1.4.0
         version: 1.4.0
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@commitlint/cli':
         specifier: ^21.3.0
@@ -1672,6 +1678,12 @@ packages:
 
   '@payloadcms/drizzle@3.94.2':
     resolution: {integrity: sha512-Jt1uiMVA34CLXeXFO37ZNBD+IdtGcnzVkwbz5eq/7u86Bs9i1MJRC/NEgsiWtW0c49XlC3BTe3orSsxWhxFi8Q==}
+    peerDependencies:
+      payload: 3.94.2
+
+  '@payloadcms/email-resend@3.94.2':
+    resolution: {integrity: sha512-/B3gtCa/ggh1xNYIAUPuMUyHIrz5ciIekPI0UPNj/SdcZdB5Ja+IodDReZTiYCmRSRmPyrGT58Ih4koUVNE4wA==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     peerDependencies:
       payload: 3.94.2
 
@@ -6657,6 +6669,10 @@ snapshots:
       - prisma
       - sql.js
       - sqlite3
+
+  '@payloadcms/email-resend@3.94.2(payload@3.94.2(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))':
+    dependencies:
+      payload: 3.94.2(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3)
 
   '@payloadcms/graphql@3.94.2(graphql@16.15.0)(payload@3.94.2(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:

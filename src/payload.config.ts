@@ -1,4 +1,5 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { resendAdapter } from "@payloadcms/email-resend";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
@@ -23,6 +24,13 @@ export default buildConfig({
   },
   collections: [Users, Media, StackTools, Positions, Projects, CaseStudies],
   globals: [HomePage, SiteSettings],
+  ...(process.env.RESEND_API_KEY && {
+    email: resendAdapter({
+      apiKey: process.env.RESEND_API_KEY,
+      defaultFromAddress: process.env.CONTACT_FROM_EMAIL ?? "",
+      defaultFromName: "Portfolio",
+    }),
+  }),
   secret: process.env.PAYLOAD_SECRET ?? "",
   db: postgresAdapter({
     pool: {
