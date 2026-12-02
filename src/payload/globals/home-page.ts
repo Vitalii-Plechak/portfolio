@@ -121,6 +121,20 @@ export const HomePage: GlobalConfig = {
             },
           ],
         },
+        {
+          name: "contact",
+          label: "Contact",
+          fields: [
+            { name: "titleLead", type: "text", required: true, admin: { description: "The light part of the title." } },
+            {
+              name: "titleEmphasis",
+              type: "text",
+              required: true,
+              admin: { description: "The heavy part of the title." },
+            },
+            { name: "statement", type: "textarea", required: true },
+          ],
+        },
       ],
     },
   ],

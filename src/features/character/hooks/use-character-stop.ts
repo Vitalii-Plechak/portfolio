@@ -14,16 +14,19 @@ export function useCharacterStop(canvasRef: RefObject<HTMLCanvasElement | null>)
       return;
     }
 
+    const stage = canvas.parentElement;
     const phoneViewport = window.matchMedia(PHONE_QUERY);
-    let lift = 0;
+
+    if (!stage) {
+      return;
+    }
 
     return subscribeToScrollFrame(() => {
       const stopElement = document.querySelector(STOP_SELECTOR);
-      const restingBottom = canvas.getBoundingClientRect().bottom - lift;
       const liftLimit =
         stopElement && !phoneViewport.matches ? stopElement.getBoundingClientRect().top - MIN_GAP_PX : Infinity;
+      const lift = Math.min(0, liftLimit - stage.getBoundingClientRect().bottom);
 
-      lift = Math.min(0, liftLimit - restingBottom);
       canvas.style.setProperty("--character-lift", `${lift.toFixed(1)}px`);
     });
   }, [canvasRef]);

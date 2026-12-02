@@ -35,6 +35,7 @@ export type CharacterScene = {
   wear: (outfit: Outfit) => void;
   light: (theme: StageTheme) => void;
   tint: (color: string) => void;
+  flare: () => void;
   settle: () => void;
   wave: () => void;
   resize: () => void;
@@ -139,6 +140,7 @@ export async function createCharacterScene(canvas: HTMLCanvasElement): Promise<C
       outfitSwapTimer = window.setTimeout(() => showOutfit(outfit), OUTFIT_SWAP_DELAY_MILLISECONDS);
     },
     tint: smearPass.tint,
+    flare: smearPass.flareOnNextFrame,
     settle: smearPass.settle,
     light: (theme) => {
       const lighting = STAGE_LIGHTING[theme];

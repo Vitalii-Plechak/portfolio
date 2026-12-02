@@ -17,3 +17,15 @@ export function validateEndMonthNotBeforeStart(endDate: DateValue, { siblingData
 
   return "The end month cannot be before the start month.";
 }
+
+export function validateHttpsUrl(value: string | null | undefined) {
+  if (!value) {
+    return true;
+  }
+
+  if (URL.canParse(value) && new URL(value).protocol === "https:") {
+    return true;
+  }
+
+  return "Enter a full URL that starts with https://.";
+}

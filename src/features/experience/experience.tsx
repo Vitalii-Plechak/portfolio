@@ -6,11 +6,12 @@ import { getHomePage } from "@/lib/get-home-page";
 
 import "./experience-scene.css";
 import { getPositions } from "./get-positions";
+import { getVisitorCount } from "./get-visitor-count";
 import { SceneLayers } from "./scene-layers";
 import { TimelineScene } from "./timeline-scene";
 
 export async function Experience() {
-  const [{ experience }, stops] = await Promise.all([getHomePage(), getPositions()]);
+  const [{ experience }, stops, visitorCount] = await Promise.all([getHomePage(), getPositions(), getVisitorCount()]);
   const forecast = getBaseWeather();
   const timelineEnd = { title: experience.endTitle, text: experience.endText };
 
@@ -24,7 +25,7 @@ export async function Experience() {
       <div className="experience-scene sticky top-0 z-6 h-dvh overflow-hidden">
         {stops.length > 0 && (
           <TimelineScene stops={stops} timelineEnd={timelineEnd} forecast={forecast}>
-            <SceneLayers stops={stops} />
+            <SceneLayers stops={stops} visitorCount={visitorCount} />
           </TimelineScene>
         )}
         <SectionTitle

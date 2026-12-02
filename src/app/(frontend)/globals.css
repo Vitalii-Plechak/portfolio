@@ -72,6 +72,86 @@
   }
 }
 
+@utility link-underline {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(
+      color-mix(in oklab, currentColor 35%, transparent),
+      color-mix(in oklab, currentColor 35%, transparent)
+    );
+  background-position:
+    100% 100%,
+    0% 100%;
+  background-repeat: no-repeat;
+  background-size:
+    0% 2px,
+    100% 1px;
+  transition: background-size 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-position:
+      0% 100%,
+      0% 100%;
+    background-size:
+      100% 2px,
+      100% 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility link-icon-motion {
+  & svg {
+    --icon-fly-x: 1;
+    --icon-fly-y: 0;
+  }
+
+  & svg[data-icon="inline-start"] {
+    --icon-fly-x: -1;
+  }
+
+  &[data-icon-fly="up"] svg {
+    --icon-fly-x: 0;
+    --icon-fly-y: -1;
+  }
+
+  &[data-icon-fly="down"] svg {
+    --icon-fly-x: 0;
+    --icon-fly-y: 1;
+  }
+
+  &[data-icon-fly="left"] svg {
+    --icon-fly-x: -1;
+    --icon-fly-y: 0;
+  }
+
+  &[data-icon-fly="right"] svg {
+    --icon-fly-x: 1;
+    --icon-fly-y: 0;
+  }
+
+  & svg > * {
+    transform-box: view-box;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[target="_blank"] svg {
+      transition: translate 150ms ease-out;
+    }
+
+    &[target="_blank"]:is(:hover, :focus-visible) svg {
+      translate: 0.125rem -0.125rem;
+    }
+
+    &:not([target="_blank"]):is(:hover, :focus-visible) svg > * {
+      animation: icon-fly-through 300ms;
+    }
+  }
+}
+
 @utility glass-band {
   background-color: color-mix(in srgb, var(--ground) 15%, transparent);
   backdrop-filter: blur(16px) saturate(1.5);
@@ -187,7 +267,7 @@
   --mark-fold-shadow: var(--color-fold);
 }
 
-:root:not([data-theme="dark"]):is(
+:root:not([data-theme="dark"], [data-header-on-footer]):is(
     [data-section="skills"],
     [data-section="experience"],
     [data-section="contact"],
@@ -267,6 +347,14 @@
   --accent: var(--color-glacier);
 }
 
+:root[data-theme][data-header-on-footer] {
+  --ground: var(--footer-ground);
+  --ink: var(--color-shirt);
+  --ink-soft: rgb(240 239 234 / 0.74);
+  --accent: var(--color-fold-light);
+  --line: rgb(240 239 234 / 0.2);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -293,6 +381,16 @@
     transition:
       background-color 0.7s ease,
       color 0.7s ease;
+  }
+
+  @supports (animation-timeline: view()) {
+    body {
+      background-color: color-mix(in oklab, var(--ground), var(--footer-ground) calc(var(--footer-mix) * 100%));
+    }
+  }
+
+  :root[data-footer-near] body {
+    transition: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -327,4 +425,21 @@
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
+}
+
+@keyframes icon-fly-through {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: ease-in;
+  }
+  45% {
+    transform: translate(calc(var(--icon-fly-x) * 100%), calc(var(--icon-fly-y) * 100%));
+  }
+  45.01% {
+    transform: translate(calc(var(--icon-fly-x) * -100%), calc(var(--icon-fly-y) * -100%));
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: translate(0, 0);
+  }
 }

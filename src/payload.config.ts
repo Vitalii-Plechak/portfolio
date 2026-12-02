@@ -1,14 +1,17 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { resendAdapter } from "@payloadcms/email-resend";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 
+import { env } from "./lib/env";
 import { CaseStudies } from "./payload/collections/case-studies";
 import { Media } from "./payload/collections/media";
 import { Positions } from "./payload/collections/positions";
 import { Projects } from "./payload/collections/projects";
 import { StackTools } from "./payload/collections/stack-tools";
 import { Users } from "./payload/collections/users";
+import { VisitorMarks } from "./payload/collections/visitor-marks";
 import { HomePage } from "./payload/globals/home-page";
 import { SiteSettings } from "./payload/globals/site-settings";
 
@@ -21,12 +24,19 @@ export default buildConfig({
       baseDir: sourceDirectory,
     },
   },
-  collections: [Users, Media, StackTools, Positions, Projects, CaseStudies],
+  collections: [Users, Media, StackTools, Positions, Projects, CaseStudies, VisitorMarks],
   globals: [HomePage, SiteSettings],
-  secret: process.env.PAYLOAD_SECRET ?? "",
+  ...(env.resendApiKey && {
+    email: resendAdapter({
+      apiKey: env.resendApiKey,
+      defaultFromAddress: env.contactFromEmail ?? "",
+      defaultFromName: "Portfolio",
+    }),
+  }),
+  secret: env.payloadSecret,
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: env.databaseUrl,
     },
   }),
   typescript: {

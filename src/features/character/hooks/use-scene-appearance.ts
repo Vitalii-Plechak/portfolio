@@ -15,6 +15,12 @@ export function useSceneAppearance(scene: CharacterScene | null, sectionId: Sect
   }, [scene, sectionId, stageTheme]);
 
   useEffect(() => {
+    if (sectionId === "contact") {
+      scene?.flare();
+    }
+  }, [scene, sectionId]);
+
+  useEffect(() => {
     scene?.wear(outfitForSection(sectionId));
   }, [scene, sectionId]);
 }

@@ -49,15 +49,7 @@ export async function CaseStudies() {
               >
                 <RichText data={excerpt} converters={PARAGRAPH_CONVERTERS} disableContainer />
               </div>
-              <Link
-                href={`/case-studies/${slug}`}
-                className={cn(
-                  buttonVariants(),
-                  `mt-7.5 h-auto min-h-13 gap-3 rounded-none bg-ink px-6.5 pl-[calc(26px+var(--slant)/2)] text-[17px]
-                  font-bold text-ground [clip-path:polygon(var(--slant)_0,100%_0,100%_100%,0_100%)]
-                  hover:-translate-y-0.5 hover:bg-accent hover:text-graphite`,
-                )}
-              >
+              <Link href={`/case-studies/${slug}`} className={buttonVariants({ className: "mt-7.5" })}>
                 Read the case study
               </Link>
             </article>
