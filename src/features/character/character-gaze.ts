@@ -6,6 +6,7 @@ const RETURN_EASING_RATE = 1.8;
 const EYE_YAW_RANGE = 0.38;
 const EYE_PITCH_RANGE = 0.22;
 const EYE_DIVERGENCE_RADIANS = 0.12;
+const EYE_RESTING_PITCH_RADIANS = 0.05;
 const HEAD_TURN_RANGE = { yaw: 0.5, pitch: -0.22 };
 const NECK_SHARE = 0.55;
 const HEAD_SHARE = 0.35;
@@ -57,7 +58,7 @@ export function createGaze(model: Object3D, canvas: HTMLCanvasElement) {
   const neck = model.getObjectByName("neck");
   const eyes = ["eyeL", "eyeR"].flatMap((name) => model.getObjectByName(name) ?? []);
   const eyeDivergences = [EYE_DIVERGENCE_RADIANS, -EYE_DIVERGENCE_RADIANS].map((yaw) =>
-    new Quaternion().setFromEuler(new Euler(0, yaw, 0)),
+    new Quaternion().setFromEuler(new Euler(EYE_RESTING_PITCH_RADIANS, yaw, 0)),
   );
   const faceMeshes: FaceMesh[] = [];
   model.traverse((node) => {
