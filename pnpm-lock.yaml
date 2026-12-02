@@ -181,6 +181,9 @@ importers:
       '@payloadcms/richtext-lexical':
         specifier: 3.94.2
         version: 3.94.2(@faceless-ui/modal@3.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@faceless-ui/scroll-info@2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@payloadcms/next@3.94.2(@types/react@19.3.3)(graphql@16.15.0)(monaco-editor@0.58.0)(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.94.2(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3))(@types/react@19.3.3)(monaco-editor@0.58.0)(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.94.2(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3)(yjs@13.6.33)
+      botid:
+        specifier: ^1.5.14
+        version: 1.5.14(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(react@19.3.1)
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -2461,6 +2464,17 @@ packages:
 
   body-scroll-lock@4.0.0-beta.0:
     resolution: {integrity: sha512-a7tP5+0Mw3YlUJcGAKUqIBkYYGlYxk2fnCasq/FUph1hadxlTRjF+gAcZksxANnaMnALjxEddmSi/H3OR8ugcQ==}
+
+  botid@1.5.14:
+    resolution: {integrity: sha512-pnT8xJ8U6mRV2EIrQGI7hxxA8P7J4xqa9Z1EdT7hDKKtWeZXYVKvDg/mg8A9uK8K9b/DtOFtAsHm52kXpe/lqA==}
+    peerDependencies:
+      next: '*'
+      react: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      next:
+        optional: true
+      react:
+        optional: true
 
   boundary@2.0.0:
     resolution: {integrity: sha512-rJKn5ooC9u8q13IMCrW0RSp31pxBCHE3y9V/tp3TdWSLf8Em3p6Di4NBpfzbJge9YjjFEsD0RtFEjtvHL5VyEA==}
@@ -7486,6 +7500,11 @@ snapshots:
       editions: 6.22.0
 
   body-scroll-lock@4.0.0-beta.0: {}
+
+  botid@1.5.14(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(react@19.3.1):
+    optionalDependencies:
+      next: 16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4)
+      react: 19.3.1
 
   boundary@2.0.0: {}
 

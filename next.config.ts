@@ -1,4 +1,5 @@
 import { withPayload } from "@payloadcms/next/withPayload";
+import { withBotId } from "botid/next/config";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -7,4 +8,4 @@ const nextConfig: NextConfig = {
   agentRules: false,
 };
 
-export default withPayload(nextConfig);
+export default withBotId(withPayload(nextConfig));

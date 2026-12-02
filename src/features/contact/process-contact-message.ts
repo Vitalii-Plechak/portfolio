@@ -35,7 +35,7 @@ const contactSchema = z.object({
   message: createTextSchema(5000),
 });
 
-function readValues(formData: FormData): ContactValues {
+export function readContactValues(formData: FormData): ContactValues {
   const read = (field: ContactField) =>
     String(formData.get(field) ?? "")
       .replace(/\r\n/g, "\n")
@@ -61,7 +61,7 @@ export async function processContactMessage(
     return { status: "sent" };
   }
 
-  const values = readValues(formData);
+  const values = readContactValues(formData);
   const errors = validate(values);
   if (Object.keys(errors).length > 0) {
     return { status: "invalid", errors, values };
