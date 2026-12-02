@@ -59,7 +59,6 @@ describe("seed", () => {
     const projects = await payload.find({ collection: "projects", pagination: false, depth: 0 });
     const caseStudies = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
 
-    expect(positions.docs.some(({ endDate }) => !endDate)).toBe(true);
     expect(positions.docs.map(({ slug }) => slug)).toContain("northwind-systems");
     expect(caseStudies.docs.map(({ slug }) => slug)).toContain("lorem-ipsum-case-study");
     expect(projects.docs.length).toBeGreaterThan(0);
@@ -76,6 +75,27 @@ describe("seed", () => {
     for (const { project } of caseStudies.docs) {
       expect(projectIds).toContain(project);
     }
+  });
+
+  it("fills the experience tab", async () => {
+    await seed(payload);
+
+    const { experience } = await payload.findGlobal({ slug: "home-page" });
+
+    expect(experience).toEqual({
+      titleLead: expect.any(String),
+      titleEmphasis: expect.any(String),
+      endTitle: expect.any(String),
+      endText: expect.any(String),
+    });
+  });
+
+  it("seeds at least one current position", async () => {
+    await seed(payload);
+
+    const { totalDocs } = await payload.count({ collection: "positions", where: { endDate: { exists: false } } });
+
+    expect(totalDocs).toBeGreaterThan(0);
   });
 
   it("fills site settings without a resume", async () => {

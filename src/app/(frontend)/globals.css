@@ -107,27 +107,12 @@
   }
 }
 
-@utility animate-scroll-slide {
-  animation: scroll-slide auto linear both;
-  animation-timeline: scroll(root);
-}
-
-@utility animate-scroll-reveal {
-  animation: clip-reveal auto linear both;
-  animation-timeline: scroll(root);
-}
-
 @utility animate-load-progress {
   animation: clip-reveal var(--load-progress-duration) cubic-bezier(0.1, 1, 0.2, 0.9) both;
 }
 
 @utility animate-fallback-exit {
   animation: fallback-exit 200ms ease var(--load-progress-duration) forwards;
-}
-
-@utility animate-scroll-slide-down {
-  animation: scroll-slide-down auto linear both;
-  animation-timeline: scroll(root);
 }
 
 @utility animate-title-pop {
@@ -163,26 +148,6 @@
     scale: 0.2;
     rotate: -30deg;
     opacity: 0;
-  }
-}
-
-@keyframes scroll-slide {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes scroll-slide-down {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(100%);
   }
 }
 
@@ -322,7 +287,7 @@
     transition: none;
   }
 
-  :root[data-theme="dark"] body::after {
+  body::after {
     content: "";
     position: fixed;
     inset: 0;

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 import { measureScrollableHeight, scrollToProgress } from "@/lib/scroll";
+import { readScrollFrame, subscribeToScrollFrame } from "@/lib/scroll-frame";
 import { cn } from "@/lib/utils";
 
 const MIN_THUMB_HEIGHT = 48;
@@ -17,19 +18,27 @@ function measureThumb(track: HTMLElement) {
   return { thumbHeight, travel: track.clientHeight - thumbHeight };
 }
 
+function placeThumbRail(thumbRail: HTMLElement, progress: number) {
+  thumbRail.style.transform = `translateY(${progress * 100}%)`;
+}
+
 export function Scrollbar() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const thumbRailRef = useRef<HTMLDivElement>(null);
   const [isScrolling, setIsScrolling] = useState(false);
   const [thumbDrag, setThumbDrag] = useState<ThumbDrag | null>(null);
 
   useEffect(() => {
     const track = trackRef.current;
+    const thumbRail = thumbRailRef.current;
 
-    if (!track) {
+    if (!track || !thumbRail) {
       return;
     }
 
     let idleTimer = 0;
+
+    let lastScrollY = window.scrollY;
 
     function revealDuringScroll() {
       setIsScrolling(true);
@@ -40,15 +49,23 @@ export function Scrollbar() {
     const sizeObserver = new ResizeObserver(() => {
       track.hidden = document.documentElement.scrollHeight <= window.innerHeight;
       track.style.setProperty("--thumb-height", `${measureThumb(track).thumbHeight.toFixed(1)}px`);
+      placeThumbRail(thumbRail!, readScrollFrame().progress);
     });
 
     sizeObserver.observe(document.body);
     sizeObserver.observe(track);
-    window.addEventListener("scroll", revealDuringScroll, { passive: true });
+    const unsubscribeFromScroll = subscribeToScrollFrame(({ scrollY, progress }) => {
+      placeThumbRail(thumbRail!, progress);
+
+      if (scrollY !== lastScrollY) {
+        lastScrollY = scrollY;
+        revealDuringScroll();
+      }
+    });
 
     return () => {
       sizeObserver.disconnect();
-      window.removeEventListener("scroll", revealDuringScroll);
+      unsubscribeFromScroll();
       window.clearTimeout(idleTimer);
     };
   }, []);
@@ -94,7 +111,7 @@ export function Scrollbar() {
         (isScrolling || thumbDrag) && "opacity-100",
       )}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 bottom-(--thumb-height) animate-scroll-slide-down">
+      <div ref={thumbRailRef} className="pointer-events-none absolute inset-x-0 top-0 bottom-(--thumb-height)">
         <span
           onPointerDown={startThumbDrag}
           onPointerMove={dragThumb}

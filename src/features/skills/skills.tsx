@@ -1,4 +1,5 @@
 import { FOLD_BOX, FOLD_PATH } from "@/components/ui/brand-mark";
+import { SectionTitle } from "@/components/ui/section-title";
 import { getHomePage } from "@/lib/get-home-page";
 
 import { LensWall } from "./lens-wall";
@@ -21,24 +22,12 @@ export async function Skills({ children }: { children?: React.ReactNode }) {
     >
       {children}
       <div className="md:col-start-2">
-        <h2
+        <SectionTitle
           id="skills-title"
-          className="font-display text-[clamp(44px,5vw,80px)] leading-[0.95] font-bold tracking-[-0.03em] uppercase
-            [font-variation-settings:'wdth'_80,'opsz'_72]"
-        >
-          <span
-            className="mb-[0.12em] block text-[0.56em] leading-[1.08] font-light tracking-[0.01em]
-              [font-variation-settings:'wdth'_100,'opsz'_48]"
-          >
-            {titleLead}
-          </span>
-          <span
-            className="block animate-title-pop text-[1.12em] leading-[0.86] font-extrabold tracking-[-0.02em]
-              [font-variation-settings:'wdth'_75,'opsz'_96]"
-          >
-            {titleEmphasis}
-          </span>
-        </h2>
+          lead={titleLead}
+          emphasis={titleEmphasis}
+          emphasisClassName="animate-title-pop"
+        />
         <ul className="mt-10">
           {standards.map(({ id, name, summary }) => (
             <li key={id} className="grid grid-cols-[34px_1fr] gap-4 border-t border-line py-4.5 last:border-b">

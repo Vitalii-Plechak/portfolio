@@ -99,6 +99,14 @@ async function seedToolGroups(payload: Payload) {
 
 const POSITIONS = [
   {
+    company: "Fabrikam Studio",
+    role: "Amet consectetur developer",
+    startDate: "2016-05-01T00:00:00.000Z",
+    endDate: "2018-02-01T00:00:00.000Z",
+    summary: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+    projects: [],
+  },
+  {
     company: "Northwind Systems",
     role: "Lorem ipsum developer",
     startDate: "2018-03-01T00:00:00.000Z",
@@ -131,6 +139,13 @@ const POSITIONS = [
         tools: ["TypeScript", "React", "Next.js"],
       },
     ],
+  },
+  {
+    company: "Tailspin Digital",
+    role: "Adipiscing elit architect",
+    startDate: "2023-09-01T00:00:00.000Z",
+    summary: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.",
+    projects: [],
   },
 ];
 
@@ -216,6 +231,12 @@ export async function seed(payload: Payload) {
         standards: STANDARDS,
         toolsIntro: "And this is what I pack for it.",
         toolGroups,
+      },
+      experience: {
+        titleLead: "Lorem ipsum,",
+        titleEmphasis: "dolor sit.",
+        endTitle: "Consectetur adipiscing.",
+        endText: "Sed do eiusmod tempor incididunt, ut labore et dolore magna aliqua.",
       },
     },
   });
