@@ -1,9 +1,12 @@
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
 
+import { JsonLd } from "@/components/ui/json-ld";
 import { SubpageTheme } from "@/components/ui/subpage-theme";
 
 import { formatPeriod } from "@/lib/format-period";
+import { getPersonStructuredData } from "@/lib/get-person-structured-data";
+import { toPlainLine } from "@/lib/to-plain-line";
 
 import type { getCaseStudy } from "./get-case-study";
 
@@ -12,9 +15,10 @@ type CaseStudy = NonNullable<Awaited<ReturnType<typeof getCaseStudy>>>;
 const EYEBROW_CLASS = "text-label uppercase";
 const LINK_CLASS = "font-bold underline underline-offset-4 hover:text-accent";
 
-export function CaseStudyPage({
+export async function CaseStudyPage({
   title,
   titleHighlight,
+  excerpt,
   content,
   company,
   companySlug,
@@ -22,12 +26,23 @@ export function CaseStudyPage({
   role,
   startDate,
   endDate,
+  createdAt,
+  updatedAt,
 }: CaseStudy) {
   const companyHref = `/companies/${companySlug}`;
+  const jsonLd = {
+    "@type": "Article",
+    headline: title,
+    description: toPlainLine(excerpt),
+    datePublished: createdAt,
+    dateModified: updatedAt,
+    author: await getPersonStructuredData(),
+  };
 
   return (
     <article className="mx-auto w-content pt-35 pb-27.5">
       <SubpageTheme />
+      <JsonLd data={jsonLd} />
       <header>
         <Link href={companyHref} className={LINK_CLASS}>
           Back to {company}

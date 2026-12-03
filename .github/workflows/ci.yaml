@@ -101,3 +101,6 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Lighthouse
+        run: pnpm lighthouse

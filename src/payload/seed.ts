@@ -2,6 +2,7 @@ import { NodeFormat, type DefaultTypedEditorState } from "@payloadcms/richtext-l
 import type { Payload } from "payload";
 
 import type { HighlightColorKey } from "@/lib/highlight-colors";
+import { env } from "@/lib/env";
 import { getPayloadClient } from "@/lib/payload-client";
 
 const SEED_CONTEXT = { disableRevalidate: true };
@@ -297,6 +298,15 @@ async function seedPositions(payload: Payload) {
   }
 }
 
+const LOCAL_DATABASE_HOSTS = ["localhost", "127.0.0.1", "[::1]"];
+
+function assertLocalDatabase() {
+  const { hostname } = new URL(env.databaseUrl);
+  if (!LOCAL_DATABASE_HOSTS.includes(hostname)) {
+    throw new Error(`Seed refused: DATABASE_URL points to "${hostname}", which is not a local database.`);
+  }
+}
+
 export async function seed(payload: Payload) {
   const toolGroups = await seedToolGroups(payload);
   await seedPositions(payload);
@@ -313,6 +323,9 @@ export async function seed(payload: Payload) {
         githubUrl: "https://example.com/github",
         linkedinUrl: "https://example.com/linkedin",
         sourceUrl: "https://example.com/source",
+      },
+      seo: {
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.",
       },
     },
   });
@@ -374,6 +387,7 @@ export async function seed(payload: Payload) {
 }
 
 if (process.env.npm_lifecycle_event === "seed") {
+  assertLocalDatabase();
   const payload = await getPayloadClient();
   await seed(payload);
   await payload.destroy();

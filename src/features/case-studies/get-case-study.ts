@@ -12,7 +12,15 @@ export async function getCaseStudy(slug: string) {
     where: { slug: { equals: slug } },
     limit: 1,
     depth: 2,
-    select: { title: true, titleHighlight: true, excerpt: true, content: true, project: true },
+    select: {
+      title: true,
+      titleHighlight: true,
+      excerpt: true,
+      content: true,
+      project: true,
+      createdAt: true,
+      updatedAt: true,
+    },
     populate: {
       projects: { industry: true, role: true, startDate: true, endDate: true, position: true },
       positions: { company: true, slug: true },
@@ -26,7 +34,7 @@ export async function getCaseStudy(slug: string) {
     return null;
   }
 
-  const { title, titleHighlight, excerpt, content } = caseStudy;
+  const { title, titleHighlight, excerpt, content, createdAt, updatedAt } = caseStudy;
   const { industry, role, startDate, endDate } = project;
 
   return {
@@ -38,6 +46,8 @@ export async function getCaseStudy(slug: string) {
     role,
     startDate,
     endDate,
+    createdAt,
+    updatedAt,
     company: position.company,
     companySlug: position.slug,
   };
@@ -56,4 +66,19 @@ export async function getCaseStudySlugs() {
   });
 
   return docs.map(({ slug }) => slug);
+}
+
+export async function getCaseStudySitemapEntries() {
+  "use cache";
+  cacheTag("case-studies");
+
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "case-studies",
+    depth: 0,
+    pagination: false,
+    select: { slug: true, updatedAt: true },
+  });
+
+  return docs.flatMap(({ slug, updatedAt }) => (slug ? [{ slug, lastModified: updatedAt }] : []));
 }

@@ -6,14 +6,25 @@ import { NightSky } from "@/features/night-sky/night-sky";
 import { Scrollbar } from "@/features/scrollbar/scrollbar";
 import { SiteFooter } from "@/features/site-footer/site-footer";
 import { SiteHeader } from "@/features/site-header/site-header";
+import { env } from "@/lib/env";
 import { FONT_VARIABLES } from "@/lib/fonts";
+import { getSiteIdentity } from "@/lib/get-site-identity";
+import { getSiteSettings } from "@/lib/get-site-settings";
 import { INITIAL_SECTION_ID } from "@/lib/sections";
 
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Vitalii Plechak",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [{ seo }, { fullName, role }] = await Promise.all([getSiteSettings(), getSiteIdentity()]);
+
+  return {
+    metadataBase: new URL(env.siteOrigin),
+    title: { default: `${fullName} | ${role}`, template: `%s | ${fullName}` },
+    description: seo.description,
+    openGraph: { siteName: fullName, type: "website" },
+    twitter: { card: "summary_large_image" },
+  };
+}
 
 export default function FrontendLayout({ children }: LayoutProps<"/">) {
   return (
@@ -24,6 +35,9 @@ export default function FrontendLayout({ children }: LayoutProps<"/">) {
       className={FONT_VARIABLES}
       suppressHydrationWarning
     >
+      <head>
+        {env.webMcpOriginTrialToken && <meta httpEquiv="origin-trial" content={env.webMcpOriginTrialToken} />}
+      </head>
       <body>
         <ThemeProvider attribute="data-theme" storageKey="theme">
           <SkipToContent href="#main" />

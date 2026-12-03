@@ -2,11 +2,12 @@ import { SectionTitle } from "@/components/ui/section-title";
 import { getHomePage } from "@/lib/get-home-page";
 import { getSiteSettings } from "@/lib/get-site-settings";
 
-import { ContactLink } from "./contact-link";
 import { ContactForm } from "./contact-form";
+import { ContactLink } from "./contact-link";
+import { ContactOptionsTool } from "./contact-options-tool";
 
 export async function Contact({ children }: { children?: React.ReactNode }) {
-  const [{ contact }, { email, bookingUrl, resume }] = await Promise.all([getHomePage(), getSiteSettings()]);
+  const [{ contact }, { email, bookingUrl, resume, footer }] = await Promise.all([getHomePage(), getSiteSettings()]);
   const { titleLead, titleEmphasis, statement } = contact;
   const resumeUrl = typeof resume === "object" ? resume?.url : undefined;
 
@@ -56,6 +57,7 @@ export async function Contact({ children }: { children?: React.ReactNode }) {
             <ContactForm />
           </div>
           {children}
+          <ContactOptionsTool bookingUrl={bookingUrl} email={email} linkedinUrl={footer.linkedinUrl} />
         </div>
       </div>
     </section>

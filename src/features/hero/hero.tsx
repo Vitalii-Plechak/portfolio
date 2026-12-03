@@ -3,8 +3,10 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { INLINE_MARKS_CONVERTERS } from "@/components/ui/inline-marks-converters";
+import { JsonLd } from "@/components/ui/json-ld";
 import { BASE_LOCATION } from "@/lib/base-location";
 import { getHomePage } from "@/lib/get-home-page";
+import { getPersonStructuredData } from "@/lib/get-person-structured-data";
 
 import { BookCallBadge } from "./book-call-badge";
 import { BaseClock } from "./base-clock";
@@ -32,7 +34,7 @@ function NameWord({ word, delay }: { word: string; delay: string }) {
 }
 
 export async function Hero({ children }: { children?: React.ReactNode }) {
-  const { hero } = await getHomePage();
+  const [{ hero }, person] = await Promise.all([getHomePage(), getPersonStructuredData()]);
   const { firstName, lastName, role, statement } = hero;
 
   return (
@@ -43,6 +45,7 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
         [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.165)] max-md:min-h-0 max-md:pt-33
         max-md:pb-8 max-md:[--name-size:27vw]"
     >
+      <JsonLd data={person} />
       <HeroBackdrop />
       <div className={`${CLOCK_CLASS} left-0`}>
         <span className="flex items-baseline gap-1.5">
@@ -76,10 +79,10 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
         <NameWord word={lastName} delay="0.1s" />
       </h1>
       <p
-        className="z-10 mt-4.5 animate-hero-entrance text-center font-serif text-[clamp(40px,5.6vw,96px)] leading-none
+        className="z-10 mt-14 animate-hero-entrance text-center font-serif text-[clamp(40px,5.6vw,96px)] leading-none
           font-medium text-shirt italic [--hero-entrance-delay:0.3s]
           [text-shadow:0_0_6px_var(--color-fold-deep),0_0_18px_var(--color-fold-deep),0_2px_28px_var(--color-fold-deep)]
-          max-md:mt-1.5 max-md:text-[40px]"
+          max-md:mt-5.5 max-md:text-[40px]"
       >
         <RichText data={role} converters={INLINE_MARKS_CONVERTERS} disableContainer />
       </p>

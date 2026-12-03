@@ -27,7 +27,10 @@ export const CaseStudies: CollectionConfig = {
       type: "richText",
       required: true,
       editor: inlineMarksEditor,
-      admin: { description: "Bold text at the start of a paragraph becomes its lead." },
+      admin: {
+        description:
+          "Bold text at the start of a paragraph becomes its lead. The plain text is also the page description in search results and share previews.",
+      },
     },
     { name: "content", type: "richText", required: true, editor: caseStudyContentEditor },
   ],
