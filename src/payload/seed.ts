@@ -324,6 +324,9 @@ export async function seed(payload: Payload) {
         linkedinUrl: "https://example.com/linkedin",
         sourceUrl: "https://example.com/source",
       },
+      seo: {
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.",
+      },
     },
   });
 

@@ -29,6 +29,19 @@ export const SiteSettings: GlobalConfig = {
             { name: "sourceUrl", type: "text", required: true, validate: validateHttpsUrl },
           ],
         },
+        {
+          name: "seo",
+          label: "SEO",
+          fields: [
+            {
+              name: "description",
+              type: "textarea",
+              required: true,
+              maxLength: 160,
+              admin: { description: "The text under the title in a search result." },
+            },
+          ],
+        },
       ],
     },
   ],

@@ -267,7 +267,7 @@ export interface CaseStudy {
   slug?: string | null;
   project: number | Project;
   /**
-   * Bold text at the start of a paragraph becomes its lead.
+   * Bold text at the start of a paragraph becomes its lead. The plain text is also the page description in search results and share previews.
    */
   excerpt: {
     root: {
@@ -703,6 +703,12 @@ export interface SiteSetting {
     linkedinUrl: string;
     sourceUrl: string;
   };
+  seo: {
+    /**
+     * The text under the title in a search result.
+     */
+    description: string;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -784,6 +790,11 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         githubUrl?: T;
         linkedinUrl?: T;
         sourceUrl?: T;
+      };
+  seo?:
+    | T
+    | {
+        description?: T;
       };
   updatedAt?: T;
   createdAt?: T;

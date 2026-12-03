@@ -1,5 +1,5 @@
 import { convertLexicalToPlaintext } from "@payloadcms/richtext-lexical/plaintext";
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 
 import { CaseStudyPage } from "@/features/case-studies/case-study-page";
@@ -14,12 +14,21 @@ export async function generateStaticParams() {
   return (slugs.length > 0 ? slugs : [PLACEHOLDER_SLUG]).map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/case-studies/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/case-studies/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const caseStudy = await getCaseStudy(slug);
+  const { openGraph } = await parent;
 
   return caseStudy
-    ? { title: caseStudy.title, description: convertLexicalToPlaintext({ data: caseStudy.excerpt }) }
+    ? {
+        title: caseStudy.title,
+        description: convertLexicalToPlaintext({ data: caseStudy.excerpt }),
+        alternates: { canonical: `/case-studies/${slug}` },
+        openGraph: { type: "article", siteName: openGraph?.siteName },
+      }
     : {};
 }
 

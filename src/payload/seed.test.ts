@@ -184,6 +184,15 @@ describe("seed", () => {
     });
   });
 
+  it("fills the SEO tab of the site settings with a short description", async () => {
+    await seed(payload);
+
+    const { seo } = await payload.findGlobal({ slug: "site-settings" });
+
+    expect(seo.description.length).toBeGreaterThan(0);
+    expect(seo.description.length).toBeLessThanOrEqual(160);
+  });
+
   it("keeps the content counts on a second run", async () => {
     const collections = ["positions", "projects", "case-studies"] as const;
     const countAll = async () =>

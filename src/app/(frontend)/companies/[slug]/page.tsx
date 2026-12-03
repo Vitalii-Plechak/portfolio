@@ -17,7 +17,13 @@ export async function generateMetadata({ params }: PageProps<"/companies/[slug]"
   const { slug } = await params;
   const company = await getCompany(slug);
 
-  return company ? { title: `${company.company} projects`, description: company.summary } : {};
+  return company
+    ? {
+        title: `${company.company} projects`,
+        description: company.summary,
+        alternates: { canonical: `/companies/${slug}` },
+      }
+    : {};
 }
 
 export default async function CompanyRoute({ params }: PageProps<"/companies/[slug]">) {
