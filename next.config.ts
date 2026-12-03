@@ -50,4 +50,19 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withBotId(withPayload(nextConfig));
+const payloadConfig = withPayload(nextConfig);
+const payloadHeaders = payloadConfig.headers;
+
+const withoutCriticalClientHints: NextConfig = {
+  ...payloadConfig,
+  async headers() {
+    const rules = (await payloadHeaders?.()) ?? [];
+    return rules.map((rule) => ({
+      ...rule,
+      headers: rule.headers.filter(({ key }) => key !== "Critical-CH"),
+    }));
+  },
+};
+
+// Payload sends Critical-CH for the admin theme. Chrome repeats the first request after it, and Lighthouse counts the repeat as a redirect.
+export default withBotId(withoutCriticalClientHints);
