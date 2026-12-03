@@ -151,12 +151,9 @@
 }
 
 @utility link-underline {
+  --underline-rest: color-mix(in oklab, currentColor 35%, transparent);
   background-image:
-    linear-gradient(currentColor, currentColor),
-    linear-gradient(
-      color-mix(in oklab, currentColor 35%, transparent),
-      color-mix(in oklab, currentColor 35%, transparent)
-    );
+    linear-gradient(currentColor, currentColor), linear-gradient(var(--underline-rest), var(--underline-rest));
   background-position:
     100% 100%,
     0% 100%;
@@ -327,7 +324,6 @@
 }
 
 :root {
-  --slant: 16px;
   --load-progress-duration: 15s;
 
   --ground: var(--color-fold);

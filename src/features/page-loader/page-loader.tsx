@@ -105,7 +105,7 @@ export function PageLoader() {
         ref={profileRef}
         viewBox={ELEVATION_PROFILE_VIEW_BOX}
         preserveAspectRatio="none"
-        className="aspect-100/13 min-h-11 w-[min(72vw,720px)] animate-load-progress overflow-visible
+        className="aspect-100/13 min-h-11 w-[min(72vw,45rem)] animate-load-progress overflow-visible
           motion-reduce:hidden"
       >
         <path d={ELEVATION_PROFILE_AREA_PATH} className="fill-current opacity-8" />

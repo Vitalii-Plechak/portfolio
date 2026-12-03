@@ -106,7 +106,7 @@ export function Scrollbar() {
       aria-hidden="true"
       onPointerDown={jumpToPointer}
       className={cn(
-        `group fixed top-2 right-0 bottom-2 z-50 w-4.5 touch-none opacity-0 transition-opacity duration-450 ease-[ease]
+        `group fixed top-2 right-0 bottom-2 z-50 w-4.5 touch-none opacity-0 transition-opacity duration-450
         not-supports-[animation-timeline:scroll()]:hidden hover:opacity-100 motion-reduce:transition-none`,
         (isScrolling || thumbDrag) && "opacity-100",
       )}

@@ -6,11 +6,13 @@ import { flushSync } from "react-dom";
 
 import { isReducedMotion } from "@/lib/reduced-motion";
 
-const THEME_REVEAL_ANIMATION: KeyframeAnimationOptions = {
-  duration: 760,
-  easing: "cubic-bezier(0.7, 0, 0.2, 1)",
-  pseudoElement: "::view-transition-new(root)",
-};
+function createThemeRevealAnimation(root: HTMLElement): KeyframeAnimationOptions {
+  return {
+    duration: 760,
+    easing: getComputedStyle(root).getPropertyValue("--ease-emphasized").trim(),
+    pseudoElement: "::view-transition-new(root)",
+  };
+}
 
 function isIosWebKit() {
   return CSS.supports("-webkit-touch-callout", "none");
@@ -39,7 +41,7 @@ function revealTheme(applyTheme: () => void, origin: Element) {
       {
         clipPath: [`circle(0 at ${centreX}px ${centreY}px)`, `circle(${radius}px at ${centreX}px ${centreY}px)`],
       },
-      THEME_REVEAL_ANIMATION,
+      createThemeRevealAnimation(root),
     ),
   );
   transition.finished.finally(endThemeSwitch);
@@ -59,14 +61,14 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="group inline-flex cursor-pointer items-center gap-2 px-1 py-2.5 text-[15px] leading-none font-semibold
-        max-[900px]:min-h-11 max-[900px]:min-w-11 max-[900px]:justify-center"
+      className="group inline-flex cursor-pointer items-center gap-2 px-1 py-2.5 text-small leading-none font-semibold
+        max-md:min-h-11 max-md:min-w-11 max-md:justify-center"
     >
       <svg
         viewBox="0 0 24 24"
         aria-hidden="true"
-        className="size-4.5 transition-[rotate] duration-450 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-hover:-rotate-24
-          group-active:scale-85 motion-reduce:transition-none dark:-rotate-18 dark:group-hover:-rotate-42"
+        className="size-4.5 transition-[rotate] duration-450 ease-overshoot group-hover:-rotate-24 group-active:scale-85
+          motion-reduce:transition-none dark:-rotate-18 dark:group-hover:-rotate-42"
       >
         <mask id={moonShadowMaskId}>
           <rect width="24" height="24" fill="white" />
@@ -97,7 +99,7 @@ export function ThemeToggle() {
             dark:opacity-0"
         />
       </svg>
-      <span className="max-[900px]:sr-only">
+      <span className="max-md:sr-only">
         <span className="dark:hidden">
           Light mode<span className="sr-only">, switch to dark mode</span>
         </span>
