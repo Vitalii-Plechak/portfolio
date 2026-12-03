@@ -26,7 +26,10 @@ export async function generateMetadata(
     ? {
         title: caseStudy.title,
         description: convertLexicalToPlaintext({ data: caseStudy.excerpt }),
-        alternates: { canonical: `/case-studies/${slug}` },
+        alternates: {
+          canonical: `/case-studies/${slug}`,
+          types: { "text/markdown": `/case-studies/${slug}.md` },
+        },
         openGraph: { type: "article", siteName: openGraph?.siteName, images: openGraph?.images },
         twitter: { card: twitter?.card, images: twitter?.images },
       }

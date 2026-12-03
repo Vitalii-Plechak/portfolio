@@ -5,10 +5,24 @@ import type { NextConfig } from "next";
 const ONE_WEEK_IN_SECONDS = 60 * 60 * 24 * 7;
 const ONE_DAY_IN_SECONDS = 60 * 60 * 24;
 
+const MARKDOWN_ACCEPT_HEADER = [{ type: "header" as const, key: "accept", value: ".*text/markdown.*" }];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   agentRules: false,
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/index.md", destination: "/markdown" },
+        { source: "/companies/:slug.md", destination: "/markdown/companies/:slug" },
+        { source: "/case-studies/:slug.md", destination: "/markdown/case-studies/:slug" },
+        { source: "/", has: MARKDOWN_ACCEPT_HEADER, destination: "/markdown" },
+        { source: "/companies/:slug", has: MARKDOWN_ACCEPT_HEADER, destination: "/markdown/companies/:slug" },
+        { source: "/case-studies/:slug", has: MARKDOWN_ACCEPT_HEADER, destination: "/markdown/case-studies/:slug" },
+      ],
+    };
+  },
   async headers() {
     return [
       {

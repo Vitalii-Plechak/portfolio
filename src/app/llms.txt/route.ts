@@ -1,13 +1,10 @@
-import { convertLexicalToPlaintext } from "@payloadcms/richtext-lexical/plaintext";
-
 import { getCaseStudies } from "@/features/case-studies/get-case-studies";
 import { getCompanyLinks } from "@/features/companies/get-company";
 import { env } from "@/lib/env";
 import { getHomePage } from "@/lib/get-home-page";
 import { getSiteSettings } from "@/lib/get-site-settings";
-
-const toPlainLine = (data: Parameters<typeof convertLexicalToPlaintext>[0]["data"]) =>
-  convertLexicalToPlaintext({ data }).replace(/\s+/g, " ").trim();
+import { toPlainLine } from "@/lib/to-plain-line";
+import { toResumeUrl } from "@/lib/to-resume-url";
 
 export async function GET() {
   const [{ hero }, { email, bookingUrl, resume, footer, seo }, companies, caseStudies] = await Promise.all([
@@ -18,7 +15,7 @@ export async function GET() {
   ]);
   const fullName = `${hero.firstName} ${hero.lastName}`;
   const role = toPlainLine(hero.role);
-  const resumeUrl = typeof resume === "object" && resume?.url ? new URL(resume.url, env.siteOrigin).href : undefined;
+  const resumeUrl = toResumeUrl(resume);
 
   const lines = [
     `# ${fullName}`,
@@ -30,6 +27,7 @@ export async function GET() {
     "## Pages",
     "",
     `- [Home](${env.siteOrigin}): ${fullName}, ${role}`,
+    `- [Home as markdown](${env.siteOrigin}/index.md)`,
     "",
     "## Companies",
     "",

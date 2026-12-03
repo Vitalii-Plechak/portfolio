@@ -11,7 +11,7 @@ import { SectionNavigation } from "@/features/section-navigation/section-navigat
 import { Skills } from "@/features/skills/skills";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
 };
 
 export default function HomePage() {
