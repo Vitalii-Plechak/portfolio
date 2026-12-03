@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { getCaseStudies } from "./get-case-studies";
 import { ReededGlass } from "./reeded-glass";
 
-const READABLE_WIDTH_CLASS = "max-w-[58%] max-[900px]:max-w-none";
+const READABLE_WIDTH_CLASS = "md:max-w-3/5";
 
 export async function CaseStudies() {
   const [{ caseStudies: tab }, caseStudies] = await Promise.all([getHomePage(), getCaseStudies()]);
@@ -20,8 +20,7 @@ export async function CaseStudies() {
     <section
       id="case-studies"
       aria-labelledby="case-studies-title"
-      className="relative min-h-svh overflow-clip pt-35 pb-[65svh] max-[900px]:flex max-[900px]:flex-col
-        max-[900px]:pb-27.5"
+      className="relative min-h-svh overflow-clip pt-35 pb-27.5 max-md:flex max-md:flex-col md:pb-[65svh]"
     >
       <div className="relative z-4 mx-auto w-content">
         <SectionTitle
@@ -31,21 +30,18 @@ export async function CaseStudies() {
           className={READABLE_WIDTH_CLASS}
         />
         <div className={cn("mt-12 grid gap-14", READABLE_WIDTH_CLASS)}>
-          <p className="max-w-[30ch] text-xl/normal text-ink-soft">{lede}</p>
+          <p className="max-w-[30ch] text-lead text-ink-soft">{lede}</p>
           {caseStudies.map(({ id, title, titleHighlight, slug, excerpt }) => (
-            <article key={id} className="border-t-[1.5px] border-ink pt-6.5">
-              <h3
-                className="font-display text-[clamp(34px,3.4vw,52px)] leading-none font-bold tracking-[-0.025em]
-                  [font-variation-settings:'wdth'_80]"
-              >
+            <article key={id} className="border-t-2 border-ink pt-6.5">
+              <h3 className="text-h2 leading-none [font-variation-settings:'wdth'_80]">
                 {title}{" "}
                 {titleHighlight && (
                   <span className="animate-title-pop [--pop-color:var(--accent)]">{titleHighlight}</span>
                 )}
               </h3>
               <div
-                className="mt-6.5 grid grid-cols-2 gap-6.5 text-[17px]/[1.55] text-ink-soft max-[900px]:grid-cols-1
-                  [&_span.font-bold]:font-semibold [&_span.font-bold]:text-ink"
+                className="mt-6.5 grid grid-cols-1 gap-6.5 text-ink-soft md:grid-cols-2 [&_span.font-bold]:font-semibold
+                  [&_span.font-bold]:text-ink"
               >
                 <RichText data={excerpt} converters={PARAGRAPH_CONVERTERS} disableContainer />
               </div>
@@ -57,9 +53,8 @@ export async function CaseStudies() {
         </div>
       </div>
       <p
-        className="absolute bottom-[15svh] left-[calc((100%-var(--container-content))/2)] z-4 max-w-[17ch] font-serif
-          text-[clamp(30px,2.7vw,46px)]/[1.02] font-semibold text-ink italic max-[900px]:static max-[900px]:order-1
-          max-[900px]:mx-4 max-[900px]:mt-12 max-[900px]:max-w-none"
+        className="absolute bottom-[15svh] left-content-edge z-4 max-w-[17ch] font-serif text-h3 font-semibold
+          tracking-normal text-ink italic max-md:static max-md:order-1 max-md:mx-4 max-md:mt-12 max-md:max-w-none"
       >
         <span className="sr-only">{finishedProjectCount} </span>
         <RichText data={countNote} converters={INLINE_MARKS_CONVERTERS} disableContainer />

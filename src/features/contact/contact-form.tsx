@@ -14,7 +14,7 @@ import { sendContactMessage } from "./send-contact-message";
 
 const INITIAL_STATE: ContactFormState = { status: "idle" };
 
-const CONTROL_CLASS = `h-auto rounded-none border-0 border-b-2 border-ink bg-ink/5 px-3.5 py-3 text-[17px]/[1.4]
+const CONTROL_CLASS = `h-auto rounded-none border-0 border-b-2 border-ink bg-ink/5 px-3.5 py-3 leading-snug md:text-body
   focus-visible:border-accent focus-visible:bg-ink/10 focus-visible:ring-0 aria-invalid:border-spark aria-invalid:ring-0
   dark:bg-ink/5 dark:focus-visible:bg-ink/10`;
 

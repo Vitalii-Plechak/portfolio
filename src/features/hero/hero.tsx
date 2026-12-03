@@ -9,16 +9,20 @@ import { getHomePage } from "@/lib/get-home-page";
 import { BookCallBadge } from "./book-call-badge";
 import { BaseClock } from "./base-clock";
 import { ClockSkeleton } from "./clock-skeleton";
+import { HeroBackdrop } from "./hero-backdrop";
 import { VisitorDifference, VisitorTime } from "./visitor-clock";
 import { WeatherLine } from "./weather-line";
+
+const CLOCK_CLASS =
+  "absolute top-[calc(var(--spacing-header-offset)+2svh)] flex animate-hero-entrance items-baseline gap-x-4 text-small text-ink-soft [--hero-entrance-delay:0.4s]";
 
 function NameWord({ word, delay }: { word: string; delay: string }) {
   return (
     <span
       aria-hidden="true"
       style={{ "--letters": word.length, "--hero-entrance-delay": delay } as React.CSSProperties}
-      className="flex origin-top animate-hero-entrance justify-between max-[900px]:justify-center
-        min-[901px]:flex-[var(--letters)_1_0] min-[901px]:scale-y-200"
+      className="flex origin-top animate-hero-entrance justify-between max-md:justify-center
+        md:flex-[var(--letters)_1_0] md:scale-y-200"
     >
       {[...word].map((letter, index) => (
         <span key={index}>{letter}</span>
@@ -35,14 +39,12 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative mx-auto flex min-h-svh w-content flex-col pt-[calc(76px+7svh)] pb-24
-        [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.165)] max-[900px]:min-h-0
-        max-[900px]:pt-33 max-[900px]:pb-8 max-[900px]:[--name-size:27vw]"
+      className="relative mx-auto flex min-h-svh w-content flex-col pt-[calc(var(--spacing-header-offset)+7svh)] pb-24
+        [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.165)] max-md:min-h-0 max-md:pt-33
+        max-md:pb-8 max-md:[--name-size:27vw]"
     >
-      <div
-        className="absolute top-[calc(76px+2svh)] left-0 flex animate-hero-entrance items-baseline gap-x-4 text-sm
-          text-ink-soft [--hero-entrance-delay:0.4s]"
-      >
+      <HeroBackdrop />
+      <div className={`${CLOCK_CLASS} left-0`}>
         <span className="flex items-baseline gap-1.5">
           {BASE_LOCATION.name}
           <BaseClock />
@@ -53,10 +55,7 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
           </Suspense>
         </div>
       </div>
-      <div
-        className="absolute top-[calc(76px+2svh)] right-0 flex animate-hero-entrance items-baseline gap-x-4 text-sm
-          text-ink-soft [--hero-entrance-delay:0.4s]"
-      >
+      <div className={`${CLOCK_CLASS} right-0`}>
         <span className="flex items-baseline gap-1.5">
           Your time
           <VisitorTime />
@@ -68,9 +67,9 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
       <h1
         id="hero-title"
         aria-label={`${firstName} ${lastName}`}
-        className="flex gap-[max(20vw,240px)] font-display text-(length:--name-size) leading-[0.74] font-extrabold
-          text-crest uppercase [font-variation-settings:'wdth'_75,'opsz'_96] max-[900px]:flex-col max-[900px]:gap-0
-          max-[900px]:leading-[0.8] min-[901px]:h-[calc(var(--name-size)*1.48)]
+        className="flex gap-[min(max(20vw,240px),var(--container-content)/4)] text-(length:--name-size) leading-[0.74]
+          font-extrabold tracking-normal text-crest uppercase [font-variation-settings:'wdth'_75,'opsz'_96]
+          max-md:flex-col max-md:gap-0 max-md:leading-[0.8] md:h-[calc(var(--name-size)*1.48)]
           dark:[text-shadow:0_0_60px_rgb(224_243_84/0.18)]"
       >
         <NameWord word={firstName} delay="0s" />
@@ -80,25 +79,22 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
         className="z-10 mt-4.5 animate-hero-entrance text-center font-serif text-[clamp(40px,5.6vw,96px)] leading-none
           font-medium text-shirt italic [--hero-entrance-delay:0.3s]
           [text-shadow:0_0_6px_var(--color-fold-deep),0_0_18px_var(--color-fold-deep),0_2px_28px_var(--color-fold-deep)]
-          max-[900px]:mt-1.5 max-[900px]:text-[40px]"
+          max-md:mt-1.5 max-md:text-[40px]"
       >
         <RichText data={role} converters={INLINE_MARKS_CONVERTERS} disableContainer />
       </p>
       <div
-        className="z-10 mt-auto grid grid-cols-[minmax(0,420px)_1fr_auto] items-end gap-8 max-[900px]:mt-5.5
-          max-[900px]:grid-cols-1"
+        className="z-10 mt-auto grid grid-cols-[minmax(0,420px)_1fr_auto] items-end gap-8 max-md:mt-5.5
+          max-md:grid-cols-1"
       >
         <div className="grid animate-hero-entrance [--hero-entrance-delay:0.3s]">
-          <p
-            className="text-[clamp(19px,1.45vw,23px)] leading-[1.38] font-medium
-              [font-variation-settings:'wdth'_90,'opsz'_32]"
-          >
+          <p className="text-lead [font-variation-settings:'wdth'_90,'opsz'_32]">
             <RichText data={statement} converters={INLINE_MARKS_CONVERTERS} disableContainer />
           </p>
           <Link
             href="#experience"
             className="mt-5 justify-self-start font-semibold shadow-[inset_0_-1.5px_0_var(--ink)] transition-shadow
-              hover:shadow-[inset_0_-3px_0_var(--accent)] max-[900px]:justify-self-stretch max-[900px]:text-center"
+              hover:shadow-[inset_0_-3px_0_var(--accent)] max-md:justify-self-stretch max-md:text-center"
           >
             See where I worked
           </Link>

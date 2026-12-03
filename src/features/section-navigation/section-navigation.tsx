@@ -70,7 +70,7 @@ export function SectionNavigation() {
         className={cn(
           `pointer-events-none fixed inset-x-0 bottom-0 z-44 h-24 glass-band
           mask-[linear-gradient(transparent,black_35%)]`,
-          "transition-[background-color,opacity] duration-700 ease-[ease] motion-reduce:transition-none",
+          "transition-[background-color,opacity] duration-700 motion-reduce:transition-none",
           "in-data-theme-switching:transition-none",
           activeSectionId === "experience" && "opacity-0",
         )}
@@ -128,7 +128,7 @@ export function SectionNavigation() {
               className="absolute bottom-0 -translate-x-1/2 text-xs/none font-semibold whitespace-nowrap opacity-70
                 transition-opacity duration-200 before:absolute before:bottom-4 before:left-1/2 before:h-1.75
                 before:w-[1.5px] before:bg-current hover:opacity-100 aria-current:opacity-100
-                max-[900px]:not-aria-current:text-[0px]"
+                max-md:not-aria-current:text-[0px]"
             >
               {label}
             </a>

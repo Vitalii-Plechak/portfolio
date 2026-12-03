@@ -18,24 +18,24 @@ export function SiteHeader() {
         aria-hidden="true"
         className={cn(
           "pointer-events-none fixed inset-x-0 top-0 z-39 h-24 glass-band mask-[linear-gradient(black_65%,transparent)]",
-          "transition-[background-color,opacity] duration-700 ease-[ease] motion-reduce:transition-none",
+          "transition-[background-color,opacity] duration-700 motion-reduce:transition-none",
           "in-data-theme-switching:transition-none",
           "in-data-[section=experience]:opacity-0",
         )}
       />
       <header className="fixed inset-x-0 top-0 z-40">
-        <div className="mx-auto flex min-h-19 w-content items-center gap-7.5">
+        <div className="mx-auto flex min-h-header-offset w-content items-center gap-7.5">
           <Link href="/#hero" aria-label="Vitalii Plechak, home" data-logo-mark>
             <BrandMark className="block h-auto w-11.5" />
           </Link>
-          <nav aria-label="Primary" className="flex gap-6.5 text-base leading-none font-semibold max-[900px]:hidden">
+          <nav aria-label="Primary" className="flex gap-6.5 text-base leading-none font-semibold max-md:hidden">
             {PRIMARY_LINKS.map(({ href, label }) => (
               <Link key={href} href={href} className={buttonVariants({ variant: "link", className: "py-2" })}>
                 {label}
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-4.5 max-[900px]:gap-1.5">
+          <div className="ml-auto flex items-center gap-4.5 max-md:gap-1.5">
             <ThemeToggle />
             <Link href="/#contact" className={buttonVariants()}>
               Book a call

@@ -36,7 +36,7 @@ export default function FrontendLayout({ children }: LayoutProps<"/">) {
           <div
             aria-hidden="true"
             className="pointer-events-none fixed inset-x-0 -top-6 z-38 h-6 bg-ground transition-colors duration-700
-              ease-[ease] not-supports-[-webkit-touch-callout:none]:hidden in-data-theme-switching:transition-none
+              ease-standard not-supports-[-webkit-touch-callout:none]:hidden in-data-theme-switching:transition-none
               motion-reduce:transition-none"
           />
         </ThemeProvider>

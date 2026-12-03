@@ -1,13 +1,11 @@
 :root {
   --glow-core: rgb(255 214 150 / 0.85);
-  --glow-mid: rgb(253 85 10 / 0.55);
-  --glow-edge: rgb(253 85 10 / 0);
+  --glow-mid: color-mix(in srgb, var(--color-mandarin) 55%, transparent);
 }
 
 :root[data-theme="dark"] {
   --glow-core: rgb(222 248 255 / 0.9);
-  --glow-mid: rgb(95 211 243 / 0.5);
-  --glow-edge: rgb(40 110 220 / 0);
+  --glow-mid: color-mix(in srgb, var(--color-glacier) 50%, transparent);
 }
 
 .reeded-glass-assembly {
@@ -42,7 +40,7 @@
 }
 
 :root[data-theme="dark"] .reeded-glass-plain-count {
-  text-shadow: 0 0 120px rgb(95 211 243 / 0.25);
+  text-shadow: 0 0 120px color-mix(in srgb, var(--color-glacier) 25%, transparent);
 }
 
 .reeded-glass-pane {
@@ -87,7 +85,7 @@
   height: 620px;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(circle closest-side, var(--glow-core), var(--glow-mid) 34%, var(--glow-edge) 100%);
+  background: radial-gradient(circle closest-side, var(--glow-core), var(--glow-mid) 34%, transparent);
 }
 
 .reeded-glass-sheen {
@@ -116,7 +114,7 @@
     inset 0 -2px rgb(255 255 255 / 0.28);
 }
 
-@media (max-width: 900px) {
+@media (width < 48rem) {
   .reeded-glass-assembly {
     --count-size: calc((100vw - 2rem) * 1.1);
     --strip: 32px;
