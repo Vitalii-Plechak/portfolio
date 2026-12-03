@@ -3,8 +3,10 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { INLINE_MARKS_CONVERTERS } from "@/components/ui/inline-marks-converters";
+import { JsonLd } from "@/components/ui/json-ld";
 import { BASE_LOCATION } from "@/lib/base-location";
 import { getHomePage } from "@/lib/get-home-page";
+import { getPersonStructuredData } from "@/lib/get-person-structured-data";
 
 import { BookCallBadge } from "./book-call-badge";
 import { BaseClock } from "./base-clock";
@@ -32,7 +34,7 @@ function NameWord({ word, delay }: { word: string; delay: string }) {
 }
 
 export async function Hero({ children }: { children?: React.ReactNode }) {
-  const { hero } = await getHomePage();
+  const [{ hero }, person] = await Promise.all([getHomePage(), getPersonStructuredData()]);
   const { firstName, lastName, role, statement } = hero;
 
   return (
@@ -43,6 +45,7 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
         [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.165)] max-md:min-h-0 max-md:pt-33
         max-md:pb-8 max-md:[--name-size:27vw]"
     >
+      <JsonLd data={person} />
       <HeroBackdrop />
       <div className={`${CLOCK_CLASS} left-0`}>
         <span className="flex items-baseline gap-1.5">
