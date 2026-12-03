@@ -9,7 +9,7 @@ import type { getCaseStudy } from "./get-case-study";
 
 type CaseStudy = NonNullable<Awaited<ReturnType<typeof getCaseStudy>>>;
 
-const EYEBROW_CLASS = "text-base font-bold tracking-[0.12em] uppercase";
+const EYEBROW_CLASS = "text-label uppercase";
 const LINK_CLASS = "font-bold underline underline-offset-4 hover:text-accent";
 
 export function CaseStudyPage({
@@ -33,18 +33,15 @@ export function CaseStudyPage({
           Back to {company}
         </Link>
         <p className={`${EYEBROW_CLASS} mt-10`}>Case study</p>
-        <h1
-          className="max-w-[58rem] font-display text-[clamp(44px,5vw,80px)] leading-[0.95] font-bold tracking-[-0.03em]
-            [font-variation-settings:'wdth'_80,'opsz'_72]"
-        >
+        <h1 className="max-w-232 [font-variation-settings:'wdth'_80,'opsz'_72]">
           {title} {titleHighlight && <span className="text-accent">{titleHighlight}</span>}
         </h1>
-        <p className="mt-4 text-xl/normal text-ink-soft">
+        <p className="mt-4 text-lead text-ink-soft">
           {company} · {industry} · {formatPeriod(startDate, endDate)} · {role}
         </p>
       </header>
-      <RichText data={content} className="rich-text mt-14 max-w-[44rem]" />
-      <footer className="mt-16 flex flex-wrap gap-x-10 gap-y-4 border-t-[1.5px] border-ink pt-6.5">
+      <RichText data={content} className="rich-text mt-14 max-w-176" />
+      <footer className="mt-16 flex flex-wrap gap-x-10 gap-y-4 border-t-2 border-ink pt-6.5">
         <Link href="/#contact" className={LINK_CLASS}>
           Book a call
         </Link>

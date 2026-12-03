@@ -62,6 +62,7 @@
   --text-label--font-weight: 700;
 
   --spacing-header-offset: 4.75rem;
+  --spacing-content-edge: calc((100% - var(--container-content)) / 2);
   --spacing-section: clamp(2.5rem, 5svh, 4.75rem);
 
   --ease-overshoot: cubic-bezier(0.3, 1.6, 0.5, 1);

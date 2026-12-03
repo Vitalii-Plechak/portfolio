@@ -32,7 +32,7 @@ export async function Experience() {
           id="experience-title"
           lead={experience.titleLead}
           emphasis={experience.titleEmphasis}
-          className="absolute top-27 left-[calc((100%-var(--container-content))/2)] z-6 max-w-140 max-md:top-20"
+          className="absolute top-27 left-content-edge z-6 max-w-140 max-md:top-20"
         />
       </div>
       <ol className="sr-only">
