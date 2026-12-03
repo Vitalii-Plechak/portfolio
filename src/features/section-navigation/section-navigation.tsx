@@ -79,8 +79,12 @@ export function SectionNavigation() {
         ref={navigationRef}
         aria-label="Page sections"
         onClick={scrollToPointer}
-        className="fixed inset-x-0 bottom-3.5 z-45 mx-auto h-13 w-content cursor-pointer text-ink
-          not-data-ready:pointer-events-none not-data-ready:animate-pulse"
+        className={cn(
+          `fixed inset-x-0 bottom-3.5 z-45 mx-auto h-13 w-content cursor-pointer text-ink
+          not-data-ready:pointer-events-none not-data-ready:animate-pulse`,
+          "transition-colors duration-700 in-data-theme-switching:transition-none motion-reduce:transition-none",
+          activeSectionId === "experience" && "text-shirt",
+        )}
       >
         <svg
           viewBox={ELEVATION_PROFILE_VIEW_BOX}
