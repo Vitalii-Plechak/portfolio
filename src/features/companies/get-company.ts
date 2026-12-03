@@ -1,5 +1,6 @@
 import { cacheTag } from "next/cache";
 
+import { formatPeriod } from "@/lib/format-period";
 import { latestDate } from "@/lib/latest-date";
 import { getPayloadClient } from "@/lib/payload-client";
 
@@ -74,4 +75,23 @@ export async function getCompanySitemapEntries() {
 
     return slug ? [{ slug, lastModified: latestDate([updatedAt, ...projectDates]) }] : [];
   });
+}
+
+export async function getCompanyLinks() {
+  "use cache";
+  cacheTag("positions", "projects");
+
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "positions",
+    where: { "projects.id": { exists: true } },
+    sort: "-startDate",
+    depth: 0,
+    pagination: false,
+    select: { slug: true, company: true, role: true, startDate: true, endDate: true },
+  });
+
+  return docs.flatMap(({ slug, company, role, startDate, endDate }) =>
+    slug ? [{ slug, company, role, period: formatPeriod(startDate, endDate) }] : [],
+  );
 }
