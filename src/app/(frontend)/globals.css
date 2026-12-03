@@ -343,7 +343,7 @@
   --mark-fold-shadow: var(--color-fold);
 }
 
-:root:not([data-theme="dark"], [data-header-on-footer]):is(
+:root:not([data-theme="dark"], :not([data-subpage])[data-header-on-footer]):is(
     [data-section="skills"],
     [data-section="experience"],
     [data-section="contact"],
@@ -413,16 +413,16 @@
   --ground: #0a1216;
 }
 
-/* Keep last: the header-on-footer selector ties in specificity with the dark section blocks. */
+/* Keep last: the header-on-footer rules must override the section blocks above. */
 :root,
-:root[data-theme][data-header-on-footer] {
+:root:not([data-subpage])[data-theme][data-header-on-footer] {
   --ink: var(--color-shirt);
   --ink-soft: rgb(240 239 234 / 0.74);
   --accent: var(--color-fold-light);
   --line: rgb(240 239 234 / 0.2);
 }
 
-:root[data-theme][data-header-on-footer] {
+:root:not([data-subpage])[data-theme][data-header-on-footer] {
   --ground: var(--footer-ground);
 }
 

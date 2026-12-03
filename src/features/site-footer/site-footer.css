@@ -25,3 +25,13 @@ body {
     animation-range: entry 0svh entry 55svh;
   }
 }
+
+:root[data-subpage] .site-footer {
+  background-color: var(--footer-ground);
+}
+
+@supports (animation-timeline: view()) {
+  :root[data-subpage] body {
+    animation: none;
+  }
+}
