@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: portfolio
+          POSTGRES_USER: portfolio
+          POSTGRES_PASSWORD: portfolio
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U portfolio -d portfolio"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+
+    env:
+      DATABASE_URL: postgres://portfolio:portfolio@localhost:5432/portfolio
+      TEST_DATABASE_URL: postgres://portfolio:portfolio@localhost:5432/portfolio
+      PAYLOAD_SECRET: ci-placeholder-secret
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          require-lockfile: true
+
+      - name: Commitlint
+        if: github.event_name == 'pull_request'
+        run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+
+      - name: Verify commit message rules are enforced
+        run: |
+          commitlint_output=$(echo "feat(ci): add a scoped message" | pnpm exec commitlint || true)
+          if ! grep -q scope-empty <<< "$commitlint_output"; then
+            echo "Commitlint did not reject a bad message."
+            exit 1
+          fi
+
+      - name: Secretlint
+        run: pnpm exec secretlint "**/*"
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Verify import boundaries are enforced
+        run: |
+          mkdir -p src/lib
+          printf 'import { Users } from "@/payload/collections/users";\n\nexport const probe = Users;\n' > src/lib/forbidden-import-probe.ts
+          lint_output=$(pnpm exec eslint src/lib/forbidden-import-probe.ts || true)
+          rm src/lib/forbidden-import-probe.ts
+          if ! grep -q import/no-restricted-paths <<< "$lint_output"; then
+            echo "Lint did not reject a forbidden import."
+            exit 1
+          fi
+
+      - name: Generated files unchanged
+        run: |
+          pnpm generate:types
+          pnpm generate:importmap
+          git diff --exit-code
+
+      - name: Verify generated type drift is detected
+        run: |
+          sed -i 's/fields: \[\],/fields: [{ name: "staleSchemaProbe", type: "text" }],/' src/payload/collections/users.ts
+          pnpm generate:types
+          if git diff --quiet -- src/payload-types.ts; then
+            echo "A schema change did not change the generated types."
+            exit 1
+          fi
+          git checkout -- src
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm vitest
+
+      - name: Seed
+        run: pnpm seed
+
+      - name: Build
+        run: pnpm build
+
+      - name: Lighthouse
+        run: pnpm lighthouse

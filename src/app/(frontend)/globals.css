@@ -1,0 +1,557 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme static {
+  --color-*: initial;
+  --color-graphite: #1c2321;
+  --color-graphite-soft: #4a5552;
+  --color-fold: #1f5f4a;
+  --color-fold-deep: #123b2e;
+  --color-fold-light: #9ad8bd;
+  --color-shirt: #f0efea;
+  --color-denim: #2f3352;
+  --color-sage: #7f9466;
+  --color-sage-light: #b9c7a3;
+  --color-leather: #c9844a;
+  --color-mandarin: #fd550a;
+  --color-crest: #e0f354;
+  --color-ice: #e4eef1;
+  --color-glacier: #5fd3f3;
+  --color-sun-core: #fbf6ea;
+  --color-sun-mid: #f9dcc2;
+  --color-sun-rim: #f6b48c;
+  --color-abyss: #04202a;
+  --color-cobalt: #2670e6;
+
+  --container-content: min(85rem, calc(100vw - clamp(2rem, 7vw, 7rem)));
+
+  --text-display: clamp(2.5rem, 0.5rem + 6vw, 7rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 700;
+  --text-h1: clamp(2.75rem, 0.25rem + 4.8vw, 5rem);
+  --text-h1--line-height: 0.95;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 700;
+  --text-h2: clamp(2.125rem, 0.25rem + 3.2vw, 3.25rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h2--font-weight: 700;
+  --text-h3: clamp(1.75rem, 0.25rem + 2.4vw, 2.5rem);
+  --text-h3--line-height: 1.05;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h3--font-weight: 700;
+  --text-h4: clamp(1.375rem, 0.25rem + 1.9vw, 2rem);
+  --text-h4--line-height: 1.1;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 700;
+  --text-h5: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);
+  --text-h5--line-height: 1.2;
+  --text-h5--font-weight: 600;
+  --text-h6: clamp(1.0625rem, 1rem + 0.1vw, 1.125rem);
+  --text-h6--line-height: 1.2;
+  --text-h6--font-weight: 600;
+  --text-lead: clamp(1.1875rem, 0.25rem + 1.35vw, 1.4375rem);
+  --text-lead--line-height: 1.38;
+  --text-lead--font-weight: 500;
+  --text-body: clamp(1rem, 0.875rem + 0.4vw, 1.125rem);
+  --text-body--line-height: 1.55;
+  --text-small: clamp(0.8125rem, 0.6875rem + 0.25vw, 0.9375rem);
+  --text-small--line-height: 1.4;
+  --text-label: clamp(0.875rem, 0.75rem + 0.3vw, 1rem);
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.12em;
+  --text-label--font-weight: 700;
+
+  --spacing-header-offset: 4.75rem;
+  --spacing-content-edge: calc((100% - var(--container-content)) / 2);
+  --spacing-section: clamp(2.5rem, 5svh, 4.75rem);
+
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-overshoot: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --ease-emphasized: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-spark: var(--spark);
+  --color-footer-ground: var(--footer-ground);
+
+  --color-background: var(--ground);
+  --color-foreground: var(--ink);
+  --color-primary: var(--accent);
+  --color-border: var(--line);
+  --color-ring: var(--accent);
+
+  --font-display: var(--font-bricolage-grotesque);
+  --font-serif: var(--font-cormorant-garamond);
+  --font-body: var(--font-hanken-grotesk);
+}
+
+@utility mark-graphite {
+  --mark-monogram-top: var(--color-graphite-soft);
+  --mark-monogram-bottom: var(--color-graphite);
+  --mark-fold-top: var(--color-fold);
+  --mark-fold-bottom: #5fa287;
+  --mark-fold-shadow: var(--color-fold-deep);
+}
+
+@utility scribble-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 1.2s ease 0.9s;
+
+  :root[data-loaded] & {
+    stroke-dashoffset: 0;
+  }
+
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
+@utility rich-text {
+  & p {
+    @apply mt-4 leading-relaxed;
+  }
+
+  & h2 {
+    @apply mt-12 mb-4 text-h3;
+  }
+
+  & h3 {
+    @apply mt-8 mb-3 text-h5 font-bold;
+  }
+
+  & :is(ul, ol) {
+    @apply my-5 pl-6;
+  }
+
+  & ul {
+    @apply list-disc;
+  }
+
+  & ol {
+    @apply list-decimal;
+  }
+
+  & li {
+    @apply mt-1.5;
+  }
+
+  & a {
+    @apply underline underline-offset-4 hover:text-accent;
+  }
+}
+
+@utility link-underline {
+  --underline-rest: color-mix(in oklab, currentColor 35%, transparent);
+  background-image:
+    linear-gradient(currentColor, currentColor), linear-gradient(var(--underline-rest), var(--underline-rest));
+  background-position:
+    100% 100%,
+    0% 100%;
+  background-repeat: no-repeat;
+  background-size:
+    0% 2px,
+    100% 1px;
+  transition: background-size 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-position:
+      0% 100%,
+      0% 100%;
+    background-size:
+      100% 2px,
+      100% 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility link-icon-motion {
+  & svg {
+    --icon-fly-x: 1;
+    --icon-fly-y: 0;
+  }
+
+  & svg[data-icon="inline-start"] {
+    --icon-fly-x: -1;
+  }
+
+  &[data-icon-fly="up"] svg {
+    --icon-fly-x: 0;
+    --icon-fly-y: -1;
+  }
+
+  &[data-icon-fly="down"] svg {
+    --icon-fly-x: 0;
+    --icon-fly-y: 1;
+  }
+
+  &[data-icon-fly="left"] svg {
+    --icon-fly-x: -1;
+    --icon-fly-y: 0;
+  }
+
+  &[data-icon-fly="right"] svg {
+    --icon-fly-x: 1;
+    --icon-fly-y: 0;
+  }
+
+  & svg > * {
+    transform-box: view-box;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[target="_blank"] svg {
+      transition: translate 150ms ease-out;
+    }
+
+    &[target="_blank"]:is(:hover, :focus-visible) svg {
+      translate: 0.125rem -0.125rem;
+    }
+
+    &:not([target="_blank"]):is(:hover, :focus-visible) svg > * {
+      animation: icon-fly-through 300ms;
+    }
+  }
+}
+
+@utility glass-band {
+  background-color: color-mix(in srgb, var(--ground) 15%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
+  opacity: 0;
+  transition: opacity 0.9s ease 0.4s;
+
+  :root[data-loaded] & {
+    opacity: 1;
+  }
+
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+@utility animate-hero-entrance {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.9s ease var(--hero-entrance-delay, 0s),
+    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--hero-entrance-delay, 0s);
+
+  :root[data-loaded] & {
+    opacity: 1;
+    translate: none;
+  }
+
+  @media (scripting: none), (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+@utility animate-load-progress {
+  animation: clip-reveal var(--load-progress-duration) cubic-bezier(0.1, 1, 0.2, 0.9) both;
+}
+
+@utility animate-fallback-exit {
+  animation: fallback-exit 200ms ease var(--load-progress-duration) forwards;
+}
+
+@utility animate-title-pop {
+  color: var(--pop-color, var(--spark));
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: title-pop linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 30%;
+    }
+  }
+}
+
+@utility animate-leaf-grow {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: leaf-grow linear both;
+      animation-timeline: view();
+      animation-range: cover 3% cover 20%;
+    }
+  }
+}
+
+@keyframes title-pop {
+  from {
+    color: color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+}
+
+@keyframes leaf-grow {
+  from {
+    scale: 0.2;
+    rotate: -30deg;
+    opacity: 0;
+  }
+}
+
+@keyframes clip-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes fallback-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+:root {
+  --load-progress-duration: 15s;
+
+  --ground: var(--color-fold);
+  --spark: var(--color-mandarin);
+  --footer-ground: var(--color-fold-deep);
+
+  --mark-monogram-top: #ecebe6;
+  --mark-monogram-bottom: #b5bcb8;
+  --mark-fold-top: #3f8a6c;
+  --mark-fold-bottom: var(--color-fold-light);
+  --mark-fold-shadow: var(--color-fold);
+}
+
+:root:not([data-theme="dark"], :not([data-subpage])[data-header-on-footer]):is(
+    [data-section="skills"],
+    [data-section="experience"],
+    [data-section="contact"],
+    [data-subpage]
+  ) {
+  @apply mark-graphite;
+}
+
+:root:is([data-section="skills"], [data-section="experience"], [data-section="contact"], [data-subpage]) {
+  --ink: var(--color-graphite);
+}
+
+:root[data-section="case-studies"] {
+  --ground: var(--color-denim);
+  --accent: var(--color-crest);
+}
+
+:root[data-section="contact"] {
+  --ground: var(--color-fold-light);
+  --ink-soft: #2f4a40;
+  --accent: var(--color-fold-deep);
+  --line: rgb(28 35 33 / 0.18);
+}
+
+:root[data-section="experience"] {
+  --ground: #e6eae4;
+}
+
+:root:is([data-section="skills"], [data-section="experience"], [data-subpage]) {
+  --ink-soft: #545e5a;
+  --accent: var(--color-fold);
+  --line: rgb(28 35 33 / 0.14);
+}
+
+:root:is([data-section="skills"], [data-subpage]) {
+  --ground: var(--color-shirt);
+}
+
+:root[data-theme="dark"] {
+  --ground: #071a4a;
+  --ink: var(--color-ice);
+  --ink-soft: rgb(228 238 241 / 0.72);
+  --accent: var(--color-fold-light);
+  --line: rgb(228 238 241 / 0.16);
+  --spark: var(--color-glacier);
+  --footer-ground: #03100f;
+}
+
+:root[data-theme="dark"][data-section="contact"] {
+  --ground: #072a31;
+}
+
+:root[data-theme="dark"][data-section="case-studies"] {
+  --ground: #0a1446;
+  --accent: var(--color-crest);
+}
+
+:root[data-theme="dark"][data-section="experience"] {
+  --ground: #050c1c;
+}
+
+:root[data-theme="dark"]:is([data-section="skills"], [data-section="experience"], [data-subpage]) {
+  --accent: var(--color-glacier);
+}
+
+:root[data-theme="dark"]:is([data-section="skills"], [data-subpage]) {
+  --ground: #0a1216;
+}
+
+/* Keep last: the header-on-footer rules must override the section blocks above. */
+:root,
+:root:not([data-subpage])[data-theme][data-header-on-footer] {
+  --ink: var(--color-shirt);
+  --ink-soft: rgb(240 239 234 / 0.74);
+  --accent: var(--color-fold-light);
+  --line: rgb(240 239 234 / 0.2);
+}
+
+:root:not([data-subpage])[data-theme][data-header-on-footer] {
+  --ground: var(--footer-ground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    html {
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+
+  h1 {
+    @apply text-h1;
+  }
+
+  h2 {
+    @apply text-h2;
+  }
+
+  h3 {
+    @apply text-h3;
+  }
+
+  h4 {
+    @apply text-h4;
+  }
+
+  h5 {
+    @apply text-h5;
+  }
+
+  h6 {
+    @apply text-h6;
+  }
+
+  p {
+    @apply text-body;
+  }
+
+  small {
+    @apply text-small;
+  }
+
+  body {
+    @apply bg-ground font-body text-body text-ink antialiased;
+    transition:
+      background-color 0.7s ease,
+      color 0.7s ease;
+  }
+
+  @supports (animation-timeline: view()) {
+    body {
+      background-color: color-mix(in oklab, var(--ground), var(--footer-ground) calc(var(--footer-mix) * 100%));
+    }
+  }
+
+  :root[data-footer-near] body {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      transition: none;
+    }
+  }
+
+  :root[data-theme-switching] body {
+    transition: none;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+/* Unlayered, so the focus outline also wins over component utilities such as `outline-none`. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@keyframes icon-fly-through {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: ease-in;
+  }
+  45% {
+    transform: translate(calc(var(--icon-fly-x) * 100%), calc(var(--icon-fly-y) * 100%));
+  }
+  45.01% {
+    transform: translate(calc(var(--icon-fly-x) * -100%), calc(var(--icon-fly-y) * -100%));
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}

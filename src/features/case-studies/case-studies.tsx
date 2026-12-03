@@ -1,0 +1,65 @@
+import { RichText } from "@payloadcms/richtext-lexical/react";
+import Link from "next/link";
+
+import { buttonVariants } from "@/components/ui/button";
+import { INLINE_MARKS_CONVERTERS, PARAGRAPH_CONVERTERS } from "@/components/ui/inline-marks-converters";
+import { SectionTitle } from "@/components/ui/section-title";
+import { getHomePage } from "@/lib/get-home-page";
+import { cn } from "@/lib/utils";
+
+import { getCaseStudies } from "./get-case-studies";
+import { ReededGlass } from "./reeded-glass";
+
+const READABLE_WIDTH_CLASS = "md:max-w-3/5";
+
+export async function CaseStudies() {
+  const [{ caseStudies: tab }, caseStudies] = await Promise.all([getHomePage(), getCaseStudies()]);
+  const { titleLead, titleEmphasis, lede, finishedProjectCount, countNote } = tab;
+
+  return (
+    <section
+      id="case-studies"
+      aria-labelledby="case-studies-title"
+      className="relative min-h-svh overflow-clip pt-35 pb-27.5 max-md:flex max-md:flex-col md:pb-[65svh]"
+    >
+      <div className="relative z-4 mx-auto w-content">
+        <SectionTitle
+          id="case-studies-title"
+          lead={titleLead}
+          emphasis={titleEmphasis}
+          className={READABLE_WIDTH_CLASS}
+        />
+        <div className={cn("mt-12 grid gap-14", READABLE_WIDTH_CLASS)}>
+          <p className="max-w-[30ch] text-lead text-ink-soft">{lede}</p>
+          {caseStudies.map(({ id, title, titleHighlight, slug, excerpt }) => (
+            <article key={id} className="border-t-2 border-ink pt-6.5">
+              <h3 className="text-h2 leading-none [font-variation-settings:'wdth'_80]">
+                {title}{" "}
+                {titleHighlight && (
+                  <span className="animate-title-pop [--pop-color:var(--accent)]">{titleHighlight}</span>
+                )}
+              </h3>
+              <div
+                className="mt-6.5 grid grid-cols-1 gap-6.5 text-ink-soft md:grid-cols-2 [&_span.font-bold]:font-semibold
+                  [&_span.font-bold]:text-ink"
+              >
+                <RichText data={excerpt} converters={PARAGRAPH_CONVERTERS} disableContainer />
+              </div>
+              <Link href={`/case-studies/${slug}`} className={buttonVariants({ className: "mt-7.5" })}>
+                Read the case study
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+      <p
+        className="absolute bottom-[15svh] left-content-edge z-4 max-w-[17ch] font-serif text-h3 font-semibold
+          tracking-normal text-ink italic max-md:static max-md:order-1 max-md:mx-4 max-md:mt-12 max-md:max-w-none"
+      >
+        <span className="sr-only">{finishedProjectCount} </span>
+        <RichText data={countNote} converters={INLINE_MARKS_CONVERTERS} disableContainer />
+      </p>
+      <ReededGlass count={finishedProjectCount} />
+    </section>
+  );
+}

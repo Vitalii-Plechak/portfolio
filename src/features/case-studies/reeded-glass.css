@@ -1,0 +1,144 @@
+:root {
+  --glow-core: rgb(255 214 150 / 0.85);
+  --glow-mid: color-mix(in srgb, var(--color-mandarin) 55%, transparent);
+}
+
+:root[data-theme="dark"] {
+  --glow-core: rgb(222 248 255 / 0.9);
+  --glow-mid: color-mix(in srgb, var(--color-glacier) 50%, transparent);
+}
+
+.reeded-glass-assembly {
+  --count-size: min(100svh, 58vw);
+  --digit-width: calc(var(--count-size) * 0.5);
+  --strip: 44px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.reeded-glass-count {
+  position: absolute;
+  bottom: -10svh;
+  left: calc(var(--glass-left) - var(--digit-width));
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--count-size);
+  font-weight: 800;
+  font-variation-settings:
+    "wdth" 75,
+    "opsz" 96;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--spark);
+}
+
+.reeded-glass-plain-count {
+  z-index: 1;
+  clip-path: inset(-20% calc(100% - var(--digit-width)) -20% -20%);
+}
+
+:root[data-theme="dark"] .reeded-glass-plain-count {
+  text-shadow: 0 0 120px color-mix(in srgb, var(--color-glacier) 25%, transparent);
+}
+
+.reeded-glass-pane {
+  --glass-x: 50%;
+  --glass-y: 60%;
+  position: absolute;
+  inset: 0 0 0 var(--glass-left);
+  z-index: 6;
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+}
+
+.reeded-glass-pane .reeded-glass-count {
+  left: calc(var(--digit-width) * -1);
+}
+
+.reeded-glass-strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--index) * var(--strip));
+  width: var(--strip);
+  overflow: hidden;
+}
+
+.reeded-glass-scene {
+  --strip-center: calc((var(--index) + 0.5) * var(--strip));
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--index) * var(--strip) * -1);
+  width: 100vw;
+  transform-origin: var(--strip-center) 50%;
+  transform: translateX(calc((var(--glass-x) - var(--strip-center)) * 0.16)) scaleX(0.42);
+}
+
+.reeded-glass-glow {
+  position: absolute;
+  top: var(--glass-y);
+  left: var(--glass-x);
+  width: 620px;
+  height: 620px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--glow-core), var(--glow-mid) 34%, transparent);
+}
+
+.reeded-glass-sheen {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+        90deg,
+        rgb(255 255 255 / 0.16),
+        rgb(255 255 255 / 0.03) 18%,
+        rgb(255 255 255 / 0) 55%,
+        rgb(8 10 30 / 0.22) 88%,
+        rgb(255 255 255 / 0.3) 96%,
+        rgb(8 10 30 / 0.3)
+      )
+      0 0 / var(--strip) 100%,
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.08),
+      rgb(255 255 255 / 0) 30%,
+      rgb(255 255 255 / 0) 70%,
+      rgb(255 255 255 / 0.06)
+    );
+  box-shadow:
+    inset 2px 0 rgb(255 255 255 / 0.35),
+    inset 0 -2px rgb(255 255 255 / 0.28);
+}
+
+@media (width < 48rem) {
+  .reeded-glass-assembly {
+    --count-size: calc((100vw - 2rem) * 1.1);
+    --strip: 32px;
+    position: relative;
+    inset: auto;
+    order: 2;
+    align-self: stretch;
+    margin: calc(28px + var(--count-size) * 0.1) 0 -6vw;
+    overflow-x: clip;
+  }
+
+  .reeded-glass-count {
+    position: relative;
+    bottom: auto;
+    left: 1rem;
+  }
+
+  .reeded-glass-pane {
+    inset: -28px 0 -28px calc(1rem + var(--digit-width));
+  }
+
+  .reeded-glass-pane .reeded-glass-count {
+    position: absolute;
+    top: 28px;
+    left: calc(var(--digit-width) * -1);
+  }
+}

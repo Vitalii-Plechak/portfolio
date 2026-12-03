@@ -1,0 +1,10 @@
+{
+  "printWidth": 120,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "plugins": ["prettier-plugin-tailwindcss", "prettier-plugin-classnames", "prettier-plugin-merge"],
+  "tailwindStylesheet": "./src/app/(frontend)/globals.css",
+  "tailwindFunctions": ["cn", "cva"],
+  "customFunctions": ["cn", "cva"]
+}
