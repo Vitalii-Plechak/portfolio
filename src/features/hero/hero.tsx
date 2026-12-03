@@ -9,6 +9,7 @@ import { getHomePage } from "@/lib/get-home-page";
 import { BookCallBadge } from "./book-call-badge";
 import { BaseClock } from "./base-clock";
 import { ClockSkeleton } from "./clock-skeleton";
+import { HeroBackdrop } from "./hero-backdrop";
 import { VisitorDifference, VisitorTime } from "./visitor-clock";
 import { WeatherLine } from "./weather-line";
 
@@ -42,6 +43,7 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
         [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.165)] max-md:min-h-0 max-md:pt-33
         max-md:pb-8 max-md:[--name-size:27vw]"
     >
+      <HeroBackdrop />
       <div className={`${CLOCK_CLASS} left-0`}>
         <span className="flex items-baseline gap-1.5">
           {BASE_LOCATION.name}
