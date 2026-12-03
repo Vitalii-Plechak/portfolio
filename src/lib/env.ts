@@ -50,6 +50,9 @@ export const env = {
   get isDevelopment() {
     return process.env.NODE_ENV === "development";
   },
+  get isProduction() {
+    return process.env.NODE_ENV === "production";
+  },
   get databaseUrl() {
     return readEnv().DATABASE_URL;
   },
@@ -61,6 +64,9 @@ export const env = {
   },
   get contactFromEmail() {
     return readEnv().CONTACT_FROM_EMAIL;
+  },
+  get blobReadWriteToken() {
+    return readEnv().BLOB_READ_WRITE_TOKEN;
   },
   get siteOrigin() {
     const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL } = readEnv();

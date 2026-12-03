@@ -23,6 +23,10 @@
     "generate:importmap": "payload generate:importmap",
     "render:character-portraits": "node scripts/character-portraits/render-character-portraits.mjs",
     "seed": "payload run src/payload/seed.ts",
+    "migrate": "payload migrate",
+    "migrate:create": "payload migrate:create",
+    "migrate:status": "payload migrate:status",
+    "vercel-build": "payload migrate && next build",
     "vitest": "vitest run"
   },
   "lint-staged": {
@@ -69,6 +73,7 @@
     "@payloadcms/email-resend": "3.94.2",
     "@payloadcms/next": "3.94.2",
     "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/storage-vercel-blob": "3.94.2",
     "botid": "^1.5.14",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
