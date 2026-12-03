@@ -22,7 +22,7 @@ export async function Experience() {
       style={{ "--stop-count": stops.length } as React.CSSProperties}
       className="h-[calc((var(--stop-count)+1)*60svh)]"
     >
-      <div className="experience-scene sticky top-0 z-6 h-dvh overflow-hidden">
+      <div className="experience-scene sticky top-0 z-6 h-dvh overflow-hidden bg-(image:--trail-sky)">
         {stops.length > 0 && (
           <TimelineScene stops={stops} timelineEnd={timelineEnd} forecast={forecast}>
             <SceneLayers stops={stops} visitorCount={visitorCount} />

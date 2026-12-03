@@ -15,7 +15,7 @@ const formMessageVariants = cva("rounded-none border-0 border-l-4 bg-ink/5 px-4 
 export function FormMessage({ tone, children }: { tone: "success" | "warning" | "error"; children: React.ReactNode }) {
   return (
     <Alert role="none" className={formMessageVariants({ tone })}>
-      <AlertDescription className="text-base text-ink">{children}</AlertDescription>
+      <AlertDescription className="text-body text-ink">{children}</AlertDescription>
     </Alert>
   );
 }

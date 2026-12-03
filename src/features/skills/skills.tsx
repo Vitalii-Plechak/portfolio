@@ -40,13 +40,13 @@ export async function Skills({ children }: { children?: React.ReactNode }) {
                 <path d={FOLD_PATH} />
               </svg>
               <div>
-                <strong className="font-display text-[21px] leading-tight font-bold [font-stretch:90%]">{name}</strong>
-                <p className="mt-1 text-[17px] leading-normal text-ink-soft">{summary}</p>
+                <strong className="font-display text-h5 font-bold [font-stretch:90%]">{name}</strong>
+                <p className="mt-1 text-ink-soft">{summary}</p>
               </div>
             </li>
           ))}
         </ul>
-        <p className="mt-11 font-display text-[22px] leading-tight font-semibold">{toolsIntro}</p>
+        <p className="mt-11 font-display text-h5">{toolsIntro}</p>
         <LensWall toolNames={allToolNames} />
         <ul className="sr-only">
           {namedToolGroups.map(({ id, name, toolNames }) => (

@@ -20,6 +20,10 @@
   --color-crest: #e0f354;
   --color-ice: #e4eef1;
   --color-glacier: #5fd3f3;
+  --color-sun-core: #fbf6ea;
+  --color-sun-mid: #f9dcc2;
+  --color-sun-rim: #f6b48c;
+  --color-abyss: #04202a;
 
   --container-content: min(85rem, calc(100vw - clamp(2rem, 7vw, 7rem)));
 

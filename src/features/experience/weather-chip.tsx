@@ -19,7 +19,7 @@ export function WeatherChip({
       aria-label={`${WEATHER_CHOICE_LABELS[choice]}, switch to ${nextLabel}`}
       onClick={() => onChange(nextChoice)}
       className="absolute right-content-edge bottom-24 z-6 cursor-pointer bg-(--card-ground) px-5 py-2.5 pl-6 text-small
-        leading-none font-bold text-(--card-ink) shadow-(--card-edge) [backdrop-filter:var(--card-backdrop)]
+        leading-none font-bold text-(--card-ink) shadow-(--card-edge) backdrop-blur-md
         [clip-path:polygon(10px_0,100%_0,100%_100%,0_100%)]"
     >
       {WEATHER_CHOICE_LABELS[choice]}

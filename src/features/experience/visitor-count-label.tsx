@@ -33,9 +33,15 @@ export function VisitorCountLabel({ total: serverTotal }: { total: number }) {
   const labelRef = useFlagBehavior(isPopping);
 
   return (
-    <span ref={labelRef} data-popping={isPopping || undefined} className="scene-flag-label grid">
-      <strong>{total.toLocaleString("en-CA")}</strong>
-      <small>hikers reached the end</small>
+    <span ref={labelRef} data-popping={isPopping || undefined} className="group grid">
+      <strong
+        className="origin-bottom-left font-display text-2xl leading-none font-extrabold tracking-tight tabular-nums
+          transition-transform duration-400 ease-overshoot [font-variation-settings:'wdth'_80]
+          group-data-popping:scale-112 motion-reduce:transition-none motion-reduce:group-data-popping:scale-100"
+      >
+        {total.toLocaleString("en-CA")}
+      </strong>
+      <small className="mt-0.75 text-small leading-tight font-semibold">hikers reached the end</small>
     </span>
   );
 }

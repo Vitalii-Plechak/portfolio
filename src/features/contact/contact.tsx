@@ -25,13 +25,10 @@ export async function Contact({ children }: { children?: React.ReactNode }) {
             id="contact-title"
             lead={titleLead}
             emphasis={titleEmphasis}
-            className="text-[clamp(56px,6.6vw,112px)]"
+            className="text-display"
             emphasisClassName="animate-title-pop"
           />
-          <p
-            className="mt-6.5 max-w-[30ch] font-display text-[clamp(19px,1.45vw,23px)]/[1.38] font-medium
-              tracking-[-0.005em] [font-variation-settings:'wdth'_90,'opsz'_32]"
-          >
+          <p className="mt-6.5 max-w-[30ch] font-display text-lead [font-variation-settings:'wdth'_90,'opsz'_32]">
             {statement}
           </p>
           <h3 className="sr-only">Contact links</h3>
@@ -53,7 +50,9 @@ export async function Contact({ children }: { children?: React.ReactNode }) {
             )}
           </ul>
           <div className="mt-6 max-w-130">
-            <h3 className="py-3 font-body text-[17px]/none font-bold tracking-normal">Or send a message from here</h3>
+            <h3 className="py-3 font-body text-h6 leading-none font-bold tracking-normal">
+              Or send a message from here
+            </h3>
             <ContactForm />
           </div>
           {children}

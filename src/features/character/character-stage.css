@@ -30,7 +30,12 @@
   aspect-ratio: 1;
   padding-inline: 7%;
   border-radius: 50%;
-  background: radial-gradient(circle closest-side, #fbf6ea 0 62%, #f9dcc2 80%, #f6b48c 100%);
+  background: radial-gradient(
+    circle closest-side,
+    var(--color-sun-core) 0 62%,
+    var(--color-sun-mid) 80%,
+    var(--color-sun-rim) 100%
+  );
   box-shadow:
     0 0 90px 30px rgb(253 85 10 / 0.42),
     0 0 220px 90px rgb(253 85 10 / 0.18);

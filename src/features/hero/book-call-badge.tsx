@@ -9,7 +9,7 @@ export function BookCallBadge() {
         aria-label="Book a call"
         className="relative grid size-37 place-items-center rounded-full bg-spark text-fold-deep transition-transform
           duration-300 ease-overshoot hover:scale-105 hover:-rotate-6 motion-reduce:hover:transform-none max-md:size-30
-          dark:text-[#04202a] dark:shadow-[0_0_48px_rgb(95_211_243/0.35)]"
+          dark:text-abyss dark:shadow-[0_0_48px_rgb(95_211_243/0.35)]"
       >
         <svg
           viewBox="0 0 148 148"

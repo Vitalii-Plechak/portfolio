@@ -11,8 +11,8 @@ export function TimelineCard({ stop, timelineEnd }: { stop?: TimelineStop; timel
   return (
     <div
       className="absolute top-27 right-0 z-6 w-full bg-(--card-ground) pt-6.5 pr-7 pb-7 pl-9 text-(--card-ink)
-        shadow-(--card-edge) [backdrop-filter:var(--card-backdrop)] [clip-path:polygon(22px_0,100%_0,100%_100%,0_100%)]
-        max-md:top-44 max-md:pt-4.5 max-md:pr-5 max-md:pb-5 max-md:pl-7.5 md:max-w-108"
+        shadow-(--card-edge) backdrop-blur-md [clip-path:polygon(22px_0,100%_0,100%_100%,0_100%)] max-md:top-44
+        max-md:pt-4.5 max-md:pr-5 max-md:pb-5 max-md:pl-7.5 md:max-w-108"
     >
       {stop ? (
         <>
