@@ -57,3 +57,18 @@ export async function getCaseStudySlugs() {
 
   return docs.map(({ slug }) => slug);
 }
+
+export async function getCaseStudySitemapEntries() {
+  "use cache";
+  cacheTag("case-studies");
+
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "case-studies",
+    depth: 0,
+    pagination: false,
+    select: { slug: true, updatedAt: true },
+  });
+
+  return docs.flatMap(({ slug, updatedAt }) => (slug ? [{ slug, lastModified: updatedAt }] : []));
+}
