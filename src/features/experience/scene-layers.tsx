@@ -33,7 +33,7 @@ const SLOPE_DEEP_POINTS = SLOPE_POINTS.map<ProfilePoint>(([x, y]) => [x, y + 120
 const TRAIL_LINE_POINTS = TRAIL_POINTS.map<ProfilePoint>(([x, y]) => [x, y - 2]);
 
 const LAYER_CLASS =
-  "scene-layer absolute bottom-0 left-0 h-full will-change-transform max-[900px]:top-[36%] max-[900px]:bottom-[12%] max-[900px]:h-auto";
+  "scene-layer absolute bottom-0 left-0 h-full will-change-transform max-md:top-[36%] max-md:bottom-[12%] max-md:h-auto";
 
 function LayerSvg({ children }: { children: React.ReactNode }) {
   return (
@@ -58,13 +58,13 @@ export function SceneLayers({ stops, visitorCount }: { stops: TimelineStop[]; vi
   return (
     <>
       <span className="scene-celestial" />
-      <div data-layer className={`${LAYER_CLASS} w-[150%] motion-reduce:w-[800%] max-[900px]:w-[240%]`}>
+      <div data-layer className={`${LAYER_CLASS} w-[150%] motion-reduce:w-[800%] max-md:w-[240%]`}>
         <LayerSvg>
           <path className="scene-ridge-far" d={createAreaPath(FAR_RIDGE)} />
           <path className="scene-ridge-snow" d={`${createLinePath(SNOW_CAP_POINTS)} Z`} />
         </LayerSvg>
       </div>
-      <div data-layer className={`${LAYER_CLASS} w-[230%] motion-reduce:w-[800%] max-[900px]:w-[380%]`}>
+      <div data-layer className={`${LAYER_CLASS} w-[230%] motion-reduce:w-[800%] max-md:w-[380%]`}>
         <LayerSvg>
           <path className="scene-ridge-near" d={createAreaPath(NEAR_RIDGE)} />
         </LayerSvg>
