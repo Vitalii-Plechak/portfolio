@@ -1,5 +1,6 @@
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
+import betterTailwindcss from "eslint-plugin-better-tailwindcss";
 import { defineConfig } from "eslint/config";
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -57,6 +58,16 @@ export default defineConfig([
   {
     rules: {
       "import/no-restricted-paths": ["error", { basePath: import.meta.dirname, zones: architectureZones }],
+    },
+  },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    plugins: { "better-tailwindcss": betterTailwindcss },
+    settings: {
+      "better-tailwindcss": { entryPoint: "src/app/(frontend)/globals.css" },
+    },
+    rules: {
+      "better-tailwindcss/enforce-canonical-classes": "warn",
     },
   },
   {

@@ -14,7 +14,7 @@ export async function Contact({ children }: { children?: React.ReactNode }) {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="min-h-[170svh] in-data-footer-near:opacity-[calc(1_-_var(--footer-mix)_*_1.4)] max-md:min-h-svh"
+      className="min-h-[170svh] in-data-footer-near:opacity-[calc(1-var(--footer-mix)*1.4)] max-md:min-h-svh"
     >
       <div
         className="mx-auto grid w-content content-center py-35 pb-37.5 max-md:py-30 max-md:pb-32.5 md:sticky md:top-0

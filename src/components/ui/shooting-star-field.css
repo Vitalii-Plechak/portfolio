@@ -22,7 +22,7 @@
     translate: 0 -50%;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 0 8px 2px rgb(95 211 243 / 0.85);
+    box-shadow: 0 0 8px 2px color-mix(in srgb, var(--color-glacier) 85%, transparent);
   }
 }
 

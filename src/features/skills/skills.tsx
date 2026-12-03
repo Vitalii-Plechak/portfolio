@@ -40,7 +40,7 @@ export async function Skills({ children }: { children?: React.ReactNode }) {
                 <path d={FOLD_PATH} />
               </svg>
               <div>
-                <strong className="font-display text-h5 font-bold [font-stretch:90%]">{name}</strong>
+                <strong className="font-display text-h5 font-bold font-stretch-90%">{name}</strong>
                 <p className="mt-1 text-ink-soft">{summary}</p>
               </div>
             </li>

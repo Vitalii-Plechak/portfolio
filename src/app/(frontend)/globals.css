@@ -69,6 +69,7 @@
   --spacing-content-edge: calc((100% - var(--container-content)) / 2);
   --spacing-section: clamp(2.5rem, 5svh, 4.75rem);
 
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-overshoot: cubic-bezier(0.3, 1.6, 0.5, 1);
   --ease-emphasized: cubic-bezier(0.7, 0, 0.2, 1);
 }
@@ -85,7 +86,6 @@
   --color-background: var(--ground);
   --color-foreground: var(--ink);
   --color-primary: var(--accent);
-  --color-primary-foreground: var(--ground);
   --color-border: var(--line);
   --color-ring: var(--accent);
 

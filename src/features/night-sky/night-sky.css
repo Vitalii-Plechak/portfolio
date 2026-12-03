@@ -27,9 +27,9 @@
   height: 76%;
   filter: blur(52px);
   background:
-    radial-gradient(38% 52% at 20% 52%, rgb(154 216 189 / 0.5), transparent 70%),
-    radial-gradient(30% 44% at 47% 34%, rgb(95 211 243 / 0.42), transparent 70%),
-    radial-gradient(26% 40% at 70% 58%, rgb(224 243 84 / 0.2), transparent 70%),
+    radial-gradient(38% 52% at 20% 52%, color-mix(in srgb, var(--color-fold-light) 50%, transparent), transparent 70%),
+    radial-gradient(30% 44% at 47% 34%, color-mix(in srgb, var(--color-glacier) 42%, transparent), transparent 70%),
+    radial-gradient(26% 40% at 70% 58%, color-mix(in srgb, var(--color-crest) 20%, transparent), transparent 70%),
     radial-gradient(42% 48% at 90% 30%, rgb(38 112 210 / 0.42), transparent 70%);
   opacity: var(--aurora-opacity);
   animation: aurora-drift 28s ease-in-out infinite alternate;

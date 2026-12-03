@@ -9,7 +9,7 @@ import type { SectionId } from "@/lib/sections";
 import "./night-sky.css";
 
 const SECTIONS_WITH_SHOOTING_STARS: readonly SectionId[] = ["skills", "case-studies", "contact"];
-const LAYER = "absolute transition-opacity duration-900 ease-[ease]";
+const LAYER = "absolute transition-opacity duration-900 ease-standard";
 
 export function NightSky() {
   const { resolvedTheme } = useTheme();

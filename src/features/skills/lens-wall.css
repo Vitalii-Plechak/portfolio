@@ -42,7 +42,7 @@
 }
 
 :root[data-theme="dark"] .lens-sharp {
-  text-shadow: 0 0 24px rgb(95 211 243 / 0.45);
+  text-shadow: 0 0 24px color-mix(in srgb, var(--color-glacier) 45%, transparent);
 }
 
 .lens-ring {
