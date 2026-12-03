@@ -12,17 +12,23 @@ function activate(sectionId: SectionId) {
   listeners.forEach((listener) => listener());
 }
 
-function startObserver() {
-  observer = new IntersectionObserver(
-    (entries) => {
-      const crossingEntry = entries.find((entry) => entry.isIntersecting);
+const BAND_TOP_RATIO = 0.3;
 
-      if (crossingEntry) {
-        activate(crossingEntry.target.id as SectionId);
-      }
-    },
-    { rootMargin: "-30% 0px -70% 0px" },
-  );
+function findSectionIdAtBand(): SectionId {
+  const bandTop = window.innerHeight * BAND_TOP_RATIO;
+  const passedSection = SECTIONS.findLast(({ id }) => {
+    const section = document.getElementById(id);
+
+    return section !== null && section.getBoundingClientRect().top <= bandTop;
+  });
+
+  return passedSection?.id ?? INITIAL_SECTION_ID;
+}
+
+function startObserver() {
+  observer = new IntersectionObserver(() => activate(findSectionIdAtBand()), {
+    rootMargin: `-${BAND_TOP_RATIO * 100}% 0px -${100 - BAND_TOP_RATIO * 100}% 0px`,
+  });
 
   SECTIONS.forEach(({ id }) => {
     const section = document.getElementById(id);
