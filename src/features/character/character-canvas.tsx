@@ -34,7 +34,8 @@ export function CharacterCanvas() {
       role="img"
       aria-label={PORTRAIT_ALT}
       data-ready={scene ? "" : undefined}
-      className="character-canvas"
+      className="character-canvas absolute inset-0 size-full [transform:translateY(var(--character-lift,0px))] opacity-0
+        transition-opacity duration-400 data-ready:opacity-100"
     />
   );
 }
