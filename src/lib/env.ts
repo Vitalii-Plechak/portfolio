@@ -68,6 +68,9 @@ export const env = {
   get blobReadWriteToken() {
     return readEnv().BLOB_READ_WRITE_TOKEN;
   },
+  get webMcpOriginTrialToken() {
+    return readEnv().WEBMCP_ORIGIN_TRIAL_TOKEN;
+  },
   get siteOrigin() {
     const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL } = readEnv();
     const origin = SITE_URL ?? (VERCEL_PROJECT_PRODUCTION_URL && `https://${VERCEL_PROJECT_PRODUCTION_URL}`);

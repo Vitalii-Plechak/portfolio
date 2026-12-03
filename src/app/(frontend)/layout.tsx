@@ -35,6 +35,9 @@ export default function FrontendLayout({ children }: LayoutProps<"/">) {
       className={FONT_VARIABLES}
       suppressHydrationWarning
     >
+      <head>
+        {env.webMcpOriginTrialToken && <meta httpEquiv="origin-trial" content={env.webMcpOriginTrialToken} />}
+      </head>
       <body>
         <ThemeProvider attribute="data-theme" storageKey="theme">
           <SkipToContent href="#main" />
