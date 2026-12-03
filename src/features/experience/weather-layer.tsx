@@ -10,10 +10,6 @@ import { WEATHER_EFFECTS, type WeatherChoice } from "./weather-effects";
 const CLOUD_COUNTS = { scattered: 5, overcast: 12 } as const;
 const SHEET_SIZE = 480;
 const SHEET_MARK_COUNTS = { rain: 46, snow: 38 } as const;
-const CLOUD_CLASS = `absolute left-(--cloud-x) rounded-full bg-(--cloud-ink) blur-md
-  motion-safe:animate-[scene-cloud-drift_var(--drift-duration)_linear_var(--drift-delay)_infinite]`;
-const FOG_CLASS =
-  "pointer-events-none absolute inset-x-0 bottom-0 z-3 h-[36%] bg-[linear-gradient(transparent,var(--fog-ink)_60%)]";
 
 function createClouds(count: number) {
   const random = createRandom(count * 97);
@@ -63,12 +59,9 @@ function WeatherEffects({ kind }: { kind: WeatherKind }) {
   return (
     <>
       {clouds !== "none" && (
-        <div
-          className="pointer-events-none absolute top-[6%] left-0 -z-1 h-[42%] w-[170%]
-            translate-x-[calc(var(--scene-progress,0)*-35%)]"
-        >
+        <div className="scene-clouds">
           {CLOUDS[clouds].map((cloud, index) => (
-            <span key={index} className={CLOUD_CLASS} style={cloud} />
+            <span key={index} className="scene-cloud" style={cloud} />
           ))}
         </div>
       )}
@@ -79,7 +72,7 @@ function WeatherEffects({ kind }: { kind: WeatherKind }) {
           style={{ "--sheet": SHEETS[precipitation], "--sheet-size": `${SHEET_SIZE}px` } as React.CSSProperties}
         />
       )}
-      {hasFog && <div className={FOG_CLASS} />}
+      {hasFog && <div className="scene-fog" />}
     </>
   );
 }

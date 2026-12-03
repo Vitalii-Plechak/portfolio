@@ -29,9 +29,8 @@
   --celestial-glow:
     0 0 50px 14px color-mix(in srgb, var(--color-mandarin) 42%, transparent),
     0 0 120px 44px color-mix(in srgb, var(--color-mandarin) 18%, transparent);
-  --cloud-ink: rgb(150 166 194 / 0.62);
-  --fog-ink: rgb(228 234 234 / 0.5);
-  --precipitation-ink: rgb(93 103 134 / 0.7);
+
+  background: var(--trail-sky);
 }
 
 :root[data-theme="dark"] .experience-scene {
@@ -65,9 +64,6 @@
   --celestial-glow:
     0 0 40px 6px rgb(235 240 255 / 0.35), 0 0 140px 50px rgb(180 205 255 / 0.18),
     inset -14px -10px 26px rgb(40 50 70 / 0.45);
-  --cloud-ink: rgb(120 140 178 / 0.34);
-  --fog-ink: rgb(120 142 176 / 0.38);
-  --precipitation-ink: rgb(214 228 245 / 0.75);
 }
 
 :root[data-theme="dark"] .experience-scene::before,
@@ -109,6 +105,153 @@
   }
 }
 
+.scene-celestial {
+  position: absolute;
+  z-index: -1;
+  top: 14svh;
+  left: 50%;
+  width: clamp(80px, min(9vw, 14svh), 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--celestial-ground);
+  box-shadow: var(--celestial-glow);
+  transform: translateX(calc(var(--scene-progress, 0) * -4vw));
+
+  @media (width < 48rem) {
+    top: 42svh;
+    left: 12%;
+    width: 18vw;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+.scene-layer path {
+  transition: fill 0.7s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.scene-ridge-far {
+  fill: var(--ridge-far);
+}
+
+.scene-ridge-snow {
+  fill: var(--ridge-snow);
+}
+
+.scene-ridge-near {
+  fill: var(--ridge-mid);
+}
+
+.scene-slope {
+  fill: var(--slope);
+}
+
+.scene-slope-shade {
+  fill: var(--slope-shade);
+}
+
+.scene-slope-deep {
+  fill: var(--slope-deep);
+}
+
+.scene-trail-line {
+  fill: none;
+  stroke: var(--trail-line);
+  stroke-width: 3;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: var(--trail-line-glow);
+}
+
+.scene-marker-name {
+  padding: 8px 12px 9px 18px;
+  background: var(--marker-ground);
+  color: var(--marker-ink);
+  font: 700 18px/1.1 var(--font-display);
+  font-variation-settings: "wdth" 85;
+  text-align: center;
+  white-space: nowrap;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.scene-marker-name small {
+  display: block;
+  margin-top: 2px;
+  color: var(--marker-note);
+  font: 600 13px/1.2 var(--font-body);
+}
+
+.scene-marker-stem {
+  width: 2px;
+  height: 40px;
+  background: var(--marker-stem);
+}
+
+.scene-marker[data-passed] .scene-marker-name {
+  background: var(--color-crest);
+  color: var(--color-fold-deep);
+  box-shadow: var(--marker-passed-glow);
+}
+
+.scene-marker[data-passed] .scene-marker-name small {
+  color: var(--color-fold);
+}
+
+.scene-flag-cloth {
+  display: grid;
+  padding: 7px 26px 9px 12px;
+  background: var(--spark);
+  color: var(--flag-ink);
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+  transform-origin: 0 50%;
+  animation: flag-wave 2.6s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.scene-flag-label {
+  strong {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    font-variation-settings: "wdth" 80;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    transform-origin: 0 100%;
+    transition: transform 0.4s var(--ease-overshoot);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  small {
+    margin-top: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &[data-popping] strong {
+    transform: scale(1.12);
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+    }
+  }
+}
+
 @keyframes flag-wave {
   from {
     transform: skewY(0deg) scaleX(1);
@@ -116,6 +259,42 @@
 
   to {
     transform: skewY(-3deg) scaleX(0.96);
+  }
+}
+
+.experience-scene {
+  --cloud-ink: rgb(150 166 194 / 0.62);
+  --fog-ink: rgb(228 234 234 / 0.5);
+  --precipitation-ink: rgb(93 103 134 / 0.7);
+}
+
+:root[data-theme="dark"] .experience-scene {
+  --cloud-ink: rgb(120 140 178 / 0.34);
+  --fog-ink: rgb(120 142 176 / 0.38);
+  --precipitation-ink: rgb(214 228 245 / 0.75);
+}
+
+.scene-clouds {
+  position: absolute;
+  z-index: -1;
+  top: 6%;
+  left: 0;
+  width: 170%;
+  height: 42%;
+  transform: translateX(calc(var(--scene-progress, 0) * -35%));
+  pointer-events: none;
+}
+
+.scene-cloud {
+  position: absolute;
+  left: var(--cloud-x);
+  border-radius: 50%;
+  background: var(--cloud-ink);
+  filter: blur(14px);
+  animation: scene-cloud-drift var(--drift-duration) linear var(--drift-delay) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }
 
@@ -152,4 +331,13 @@
   to {
     transform: translateY(var(--sheet-size));
   }
+}
+
+.scene-fog {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  height: 36%;
+  background: linear-gradient(transparent, var(--fog-ink) 60%);
+  pointer-events: none;
 }
