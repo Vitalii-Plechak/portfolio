@@ -21,7 +21,51 @@
   --color-ice: #e4eef1;
   --color-glacier: #5fd3f3;
 
-  --container-content: min(1360px, calc(100vw - clamp(32px, 7vw, 112px)));
+  --container-content: min(85rem, calc(100vw - clamp(2rem, 7vw, 7rem)));
+
+  --text-display: clamp(2.5rem, 0.5rem + 6vw, 7rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 700;
+  --text-h1: clamp(2.75rem, 0.25rem + 4.8vw, 5rem);
+  --text-h1--line-height: 0.95;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 700;
+  --text-h2: clamp(2.125rem, 0.25rem + 3.2vw, 3.25rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h2--font-weight: 700;
+  --text-h3: clamp(1.75rem, 0.25rem + 2.4vw, 2.5rem);
+  --text-h3--line-height: 1.05;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h3--font-weight: 700;
+  --text-h4: clamp(1.375rem, 0.25rem + 1.9vw, 2rem);
+  --text-h4--line-height: 1.1;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 700;
+  --text-h5: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);
+  --text-h5--line-height: 1.2;
+  --text-h5--font-weight: 600;
+  --text-h6: clamp(1.0625rem, 1rem + 0.1vw, 1.125rem);
+  --text-h6--line-height: 1.2;
+  --text-h6--font-weight: 600;
+  --text-lead: clamp(1.1875rem, 0.25rem + 1.35vw, 1.4375rem);
+  --text-lead--line-height: 1.38;
+  --text-lead--font-weight: 500;
+  --text-body: clamp(1rem, 0.875rem + 0.4vw, 1.125rem);
+  --text-body--line-height: 1.55;
+  --text-small: clamp(0.8125rem, 0.6875rem + 0.25vw, 0.9375rem);
+  --text-small--line-height: 1.4;
+  --text-label: clamp(0.875rem, 0.75rem + 0.3vw, 1rem);
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.12em;
+  --text-label--font-weight: 700;
+
+  --spacing-header-offset: 4.75rem;
+  --spacing-section: clamp(2.5rem, 5svh, 4.75rem);
+
+  --ease-overshoot: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --ease-emphasized: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 @theme inline {
@@ -69,6 +113,40 @@
   @media (scripting: none), (prefers-reduced-motion: reduce) {
     stroke-dashoffset: 0;
     transition: none;
+  }
+}
+
+@utility rich-text {
+  & p {
+    @apply mt-4 leading-relaxed;
+  }
+
+  & h2 {
+    @apply mt-12 mb-4 text-h3;
+  }
+
+  & h3 {
+    @apply mt-8 mb-3 text-h5 font-bold;
+  }
+
+  & :is(ul, ol) {
+    @apply my-5 pl-6;
+  }
+
+  & ul {
+    @apply list-disc;
+  }
+
+  & ol {
+    @apply list-decimal;
+  }
+
+  & li {
+    @apply mt-1.5;
+  }
+
+  & a {
+    @apply underline underline-offset-4 hover:text-accent;
   }
 }
 
@@ -253,10 +331,6 @@
   --load-progress-duration: 15s;
 
   --ground: var(--color-fold);
-  --ink: var(--color-shirt);
-  --ink-soft: rgb(240 239 234 / 0.74);
-  --accent: var(--color-fold-light);
-  --line: rgb(240 239 234 / 0.2);
   --spark: var(--color-mandarin);
   --footer-ground: var(--color-fold-deep);
 
@@ -276,20 +350,8 @@
   @apply mark-graphite;
 }
 
-:root[data-section="skills"] {
-  --ground: var(--color-shirt);
+:root:is([data-section="skills"], [data-section="experience"], [data-section="contact"], [data-subpage]) {
   --ink: var(--color-graphite);
-  --ink-soft: #545e5a;
-  --accent: var(--color-fold);
-  --line: rgb(28 35 33 / 0.14);
-}
-
-:root[data-section="experience"] {
-  --ground: #e6eae4;
-  --ink: var(--color-graphite);
-  --ink-soft: #545e5a;
-  --accent: var(--color-fold);
-  --line: rgb(28 35 33 / 0.14);
 }
 
 :root[data-section="case-studies"] {
@@ -299,18 +361,23 @@
 
 :root[data-section="contact"] {
   --ground: var(--color-fold-light);
-  --ink: var(--color-graphite);
   --ink-soft: #2f4a40;
   --accent: var(--color-fold-deep);
   --line: rgb(28 35 33 / 0.18);
 }
 
-:root[data-subpage] {
-  --ground: var(--color-shirt);
-  --ink: var(--color-graphite);
+:root[data-section="experience"] {
+  --ground: #e6eae4;
+}
+
+:root:is([data-section="skills"], [data-section="experience"], [data-subpage]) {
   --ink-soft: #545e5a;
   --accent: var(--color-fold);
   --line: rgb(28 35 33 / 0.14);
+}
+
+:root:is([data-section="skills"], [data-subpage]) {
+  --ground: var(--color-shirt);
 }
 
 :root[data-theme="dark"] {
@@ -323,14 +390,8 @@
   --footer-ground: #03100f;
 }
 
-:root[data-theme="dark"][data-section="skills"] {
-  --ground: #0a1216;
-  --accent: var(--color-glacier);
-}
-
-:root[data-theme="dark"][data-section="experience"] {
-  --ground: #050c1c;
-  --accent: var(--color-glacier);
+:root[data-theme="dark"][data-section="contact"] {
+  --ground: #072a31;
 }
 
 :root[data-theme="dark"][data-section="case-studies"] {
@@ -338,21 +399,29 @@
   --accent: var(--color-crest);
 }
 
-:root[data-theme="dark"][data-section="contact"] {
-  --ground: #072a31;
+:root[data-theme="dark"][data-section="experience"] {
+  --ground: #050c1c;
 }
 
-:root[data-theme="dark"][data-subpage] {
-  --ground: #0a1216;
+:root[data-theme="dark"]:is([data-section="skills"], [data-section="experience"], [data-subpage]) {
   --accent: var(--color-glacier);
 }
 
+:root[data-theme="dark"]:is([data-section="skills"], [data-subpage]) {
+  --ground: #0a1216;
+}
+
+/* Keep last: the header-on-footer selector ties in specificity with the dark section blocks. */
+:root,
 :root[data-theme][data-header-on-footer] {
-  --ground: var(--footer-ground);
   --ink: var(--color-shirt);
   --ink-soft: rgb(240 239 234 / 0.74);
   --accent: var(--color-fold-light);
   --line: rgb(240 239 234 / 0.2);
+}
+
+:root[data-theme][data-header-on-footer] {
+  --ground: var(--footer-ground);
 }
 
 @layer base {
@@ -376,8 +445,49 @@
     }
   }
 
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+
+  h1 {
+    @apply text-h1;
+  }
+
+  h2 {
+    @apply text-h2;
+  }
+
+  h3 {
+    @apply text-h3;
+  }
+
+  h4 {
+    @apply text-h4;
+  }
+
+  h5 {
+    @apply text-h5;
+  }
+
+  h6 {
+    @apply text-h6;
+  }
+
+  p {
+    @apply text-body;
+  }
+
+  small {
+    @apply text-small;
+  }
+
   body {
-    @apply bg-ground font-body text-[18px]/[1.55] text-ink antialiased;
+    @apply bg-ground font-body text-body text-ink antialiased;
     transition:
       background-color 0.7s ease,
       color 0.7s ease;

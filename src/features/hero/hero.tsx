@@ -69,8 +69,8 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
         id="hero-title"
         aria-label={`${firstName} ${lastName}`}
         className="flex gap-[max(20vw,240px)] font-display text-(length:--name-size) leading-[0.74] font-extrabold
-          text-crest uppercase [font-variation-settings:'wdth'_75,'opsz'_96] max-[900px]:flex-col max-[900px]:gap-0
-          max-[900px]:leading-[0.8] min-[901px]:h-[calc(var(--name-size)*1.48)]
+          tracking-normal text-crest uppercase [font-variation-settings:'wdth'_75,'opsz'_96] max-[900px]:flex-col
+          max-[900px]:gap-0 max-[900px]:leading-[0.8] min-[901px]:h-[calc(var(--name-size)*1.48)]
           dark:[text-shadow:0_0_60px_rgb(224_243_84/0.18)]"
       >
         <NameWord word={firstName} delay="0s" />

@@ -127,7 +127,10 @@ export async function SiteFooter() {
 function FooterColumn({ heading, children }: { heading: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="mb-[clamp(14px,1.6svh,24px)] font-body text-[clamp(15px,1.15vw,18px)]/[1.2] font-semibold text-ink">
+      <h2
+        className="mb-[clamp(14px,1.6svh,24px)] font-body text-[clamp(15px,1.15vw,18px)]/[1.2] font-semibold
+          tracking-normal text-ink"
+      >
         {heading}
       </h2>
       <ul

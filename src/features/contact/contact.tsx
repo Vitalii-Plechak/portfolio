@@ -53,7 +53,7 @@ export async function Contact({ children }: { children?: React.ReactNode }) {
             )}
           </ul>
           <div className="mt-6 max-w-130">
-            <h3 className="py-3 text-[17px]/none font-bold">Or send a message from here</h3>
+            <h3 className="py-3 font-body text-[17px]/none font-bold tracking-normal">Or send a message from here</h3>
             <ContactForm />
           </div>
           {children}

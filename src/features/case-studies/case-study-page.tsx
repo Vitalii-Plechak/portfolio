@@ -43,13 +43,7 @@ export function CaseStudyPage({
           {company} · {industry} · {formatPeriod(startDate, endDate)} · {role}
         </p>
       </header>
-      <RichText
-        data={content}
-        className="mt-14 max-w-[44rem] text-[19px]/[1.65] [&_a]:underline [&_a]:underline-offset-4
-          [&_a:hover]:text-accent [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:font-display [&_h2]:text-[clamp(28px,2.6vw,40px)]
-          [&_h2]:leading-[1.05] [&_h2]:font-bold [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-2xl [&_h3]:font-bold [&_li]:mt-1.5
-          [&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_ul]:my-5 [&_ul]:list-disc [&_ul]:pl-6"
-      />
+      <RichText data={content} className="rich-text mt-14 max-w-[44rem]" />
       <footer className="mt-16 flex flex-wrap gap-x-10 gap-y-4 border-t-[1.5px] border-ink pt-6.5">
         <Link href="/#contact" className={LINK_CLASS}>
           Book a call
