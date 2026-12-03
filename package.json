@@ -27,7 +27,8 @@
     "migrate:create": "payload migrate:create",
     "migrate:status": "payload migrate:status",
     "vercel-build": "payload migrate && next build",
-    "vitest": "vitest run"
+    "vitest": "vitest run",
+    "lighthouse": "lhci collect && node scripts/lighthouse/summarize-lighthouse.mjs && lhci assert && node scripts/lighthouse/assert-first-load-budget.mjs"
   },
   "lint-staged": {
     "*": [
@@ -92,6 +93,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@lhci/cli": "^0.16.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",

@@ -1,7 +1,7 @@
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
 import betterTailwindcss from "eslint-plugin-better-tailwindcss";
-import { defineConfig } from "eslint/config";
+import { defineConfig, globalIgnores } from "eslint/config";
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 
@@ -53,6 +53,7 @@ const architectureZones = [
 ];
 
 export default defineConfig([
+  globalIgnores([".lighthouseci/**"]),
   ...nextCoreWebVitals,
   ...nextTypescript,
   {
