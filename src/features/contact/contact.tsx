@@ -14,13 +14,13 @@ export async function Contact({ children }: { children?: React.ReactNode }) {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="min-h-[170svh] in-data-footer-near:opacity-[calc(1_-_var(--footer-mix)_*_1.4)] max-[900px]:min-h-svh"
+      className="min-h-[170svh] in-data-footer-near:opacity-[calc(1_-_var(--footer-mix)_*_1.4)] max-md:min-h-svh"
     >
       <div
-        className="mx-auto grid w-content content-center py-35 pb-37.5 max-[900px]:py-30 max-[900px]:pb-32.5
-          min-[901px]:sticky min-[901px]:top-0 min-[901px]:min-h-svh min-[901px]:grid-cols-[1.15fr_0.85fr]"
+        className="mx-auto grid w-content content-center py-35 pb-37.5 max-md:py-30 max-md:pb-32.5 md:sticky md:top-0
+          md:min-h-svh md:grid-cols-2 lg:grid-cols-[1.15fr_0.85fr]"
       >
-        <div>
+        <div className="md:pr-6 lg:pr-0">
           <SectionTitle
             id="contact-title"
             lead={titleLead}

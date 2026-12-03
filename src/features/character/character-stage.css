@@ -74,7 +74,7 @@
   transition: none;
 }
 
-@media (max-width: 900px) {
+@media (width < 48rem) {
   .character-orb {
     display: none;
   }
@@ -193,7 +193,7 @@
   display: contents;
 }
 
-@media (max-width: 900px) {
+@media (width < 48rem) {
   .character-track {
     display: block;
     height: 86svh;

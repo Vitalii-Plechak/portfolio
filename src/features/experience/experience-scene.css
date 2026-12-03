@@ -114,7 +114,7 @@
   box-shadow: var(--celestial-glow);
   transform: translateX(calc(var(--scene-progress, 0) * -4vw));
 
-  @media (width <= 900px) {
+  @media (width < 48rem) {
     top: 42svh;
     left: 12%;
     width: 18vw;

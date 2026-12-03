@@ -12,9 +12,9 @@ type LightPosition = {
   y: number;
 };
 
-const DRIFT_CENTER = { x: 0.5, y: 0.62 };
-const DRIFT_REACH = { x: 0.42, y: 0.16 };
-const DRIFT_FREQUENCY = { x: 0.45, y: 0.7 };
+const DRIFT_CENTER = { x: 0.5, y: 0.5 };
+const DRIFT_REACH = { x: 0.42, y: 0.5 };
+const DRIFT_FREQUENCY = { x: 0.45, y: 0.22 };
 const DRIFT_PHASE_Y = 0.8;
 
 function driftTarget(seconds: number): LightPosition {
