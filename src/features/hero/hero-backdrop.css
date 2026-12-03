@@ -48,6 +48,9 @@
   --beam-strength: 0.6;
   --pool-y: calc(100svh - 3rem);
   --pool-width: 38%;
+  --beam-edge: 251 246 234;
+  --beam-core: 255 250 240;
+  --pool-color: 249 220 194;
 
   position: fixed;
   inset: 0;
@@ -58,15 +61,15 @@
   background:
     radial-gradient(
       ellipse var(--pool-width) 5% at 50% var(--pool-y),
-      rgb(200 238 255 / calc(0.55 * var(--beam-strength))),
+      rgb(var(--pool-color) / calc(0.55 * var(--beam-strength))),
       transparent 70%
     ),
     conic-gradient(
       from calc(180deg - var(--beam-half-angle)) at 50% -14%,
       transparent 0deg,
-      rgb(170 225 255 / calc(0.24 * var(--beam-strength))) calc(var(--beam-half-angle) * 0.45),
-      rgb(214 244 255 / calc(0.42 * var(--beam-strength))) var(--beam-half-angle),
-      rgb(170 225 255 / calc(0.24 * var(--beam-strength))) calc(var(--beam-half-angle) * 1.55),
+      rgb(var(--beam-edge) / calc(0.24 * var(--beam-strength))) calc(var(--beam-half-angle) * 0.45),
+      rgb(var(--beam-core) / calc(0.42 * var(--beam-strength))) var(--beam-half-angle),
+      rgb(var(--beam-edge) / calc(0.24 * var(--beam-strength))) calc(var(--beam-half-angle) * 1.55),
       transparent calc(var(--beam-half-angle) * 2)
     );
   mask-image: linear-gradient(#000 35%, rgb(0 0 0 / 0.75));
@@ -87,7 +90,13 @@
   }
 }
 
-:root[data-theme="dark"][data-loaded][data-section="hero"] .hero-stage-light {
+:root[data-theme="dark"] .hero-stage-light {
+  --beam-edge: 170 225 255;
+  --beam-core: 214 244 255;
+  --pool-color: 200 238 255;
+}
+
+:root[data-loaded][data-section="hero"] .hero-stage-light {
   opacity: 1;
 }
 
