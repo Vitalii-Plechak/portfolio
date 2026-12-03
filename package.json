@@ -26,7 +26,7 @@
     "migrate": "payload migrate",
     "migrate:create": "payload migrate:create",
     "migrate:status": "payload migrate:status",
-    "vercel-build": "payload migrate && next build",
+    "vercel-build": "DATABASE_URL=$DATABASE_URL_UNPOOLED payload migrate && next build",
     "vitest": "vitest run",
     "lighthouse": "lhci collect && node scripts/lighthouse/summarize-lighthouse.mjs && lhci assert && node scripts/lighthouse/assert-first-load-budget.mjs"
   },
