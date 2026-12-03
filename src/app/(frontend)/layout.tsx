@@ -1,4 +1,3 @@
-import { convertLexicalToPlaintext } from "@payloadcms/richtext-lexical/plaintext";
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 
@@ -9,16 +8,14 @@ import { SiteFooter } from "@/features/site-footer/site-footer";
 import { SiteHeader } from "@/features/site-header/site-header";
 import { env } from "@/lib/env";
 import { FONT_VARIABLES } from "@/lib/fonts";
-import { getHomePage } from "@/lib/get-home-page";
+import { getSiteIdentity } from "@/lib/get-site-identity";
 import { getSiteSettings } from "@/lib/get-site-settings";
 import { INITIAL_SECTION_ID } from "@/lib/sections";
 
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [{ seo }, { hero }] = await Promise.all([getSiteSettings(), getHomePage()]);
-  const fullName = `${hero.firstName} ${hero.lastName}`;
-  const role = convertLexicalToPlaintext({ data: hero.role });
+  const [{ seo }, { fullName, role }] = await Promise.all([getSiteSettings(), getSiteIdentity()]);
 
   return {
     metadataBase: new URL(env.siteOrigin),

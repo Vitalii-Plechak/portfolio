@@ -20,14 +20,15 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { slug } = await params;
   const caseStudy = await getCaseStudy(slug);
-  const { openGraph } = await parent;
+  const { openGraph, twitter } = await parent;
 
   return caseStudy
     ? {
         title: caseStudy.title,
         description: convertLexicalToPlaintext({ data: caseStudy.excerpt }),
         alternates: { canonical: `/case-studies/${slug}` },
-        openGraph: { type: "article", siteName: openGraph?.siteName },
+        openGraph: { type: "article", siteName: openGraph?.siteName, images: openGraph?.images },
+        twitter: { card: twitter?.card, images: twitter?.images },
       }
     : {};
 }
