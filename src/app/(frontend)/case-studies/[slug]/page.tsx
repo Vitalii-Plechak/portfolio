@@ -33,7 +33,7 @@ export async function generateMetadata(
         openGraph: { type: "article", siteName: openGraph?.siteName, images: openGraph?.images },
         twitter: { card: twitter?.card, images: twitter?.images },
       }
-    : {};
+    : { title: "Page not found" };
 }
 
 export default async function CaseStudyRoute({ params }: PageProps<"/case-studies/[slug]">) {

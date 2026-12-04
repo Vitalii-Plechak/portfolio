@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/companies/[slug]"
           types: { "text/markdown": `/companies/${slug}.md` },
         },
       }
-    : {};
+    : { title: "Page not found" };
 }
 
 export default async function CompanyRoute({ params }: PageProps<"/companies/[slug]">) {
