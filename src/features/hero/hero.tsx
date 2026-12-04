@@ -42,7 +42,7 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
       id="hero"
       aria-labelledby="hero-title"
       className="relative mx-auto flex min-h-svh w-content flex-col pt-[calc(var(--spacing-header-offset)+7svh)] pb-24
-        [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.165)] max-md:min-h-0 max-md:pt-33
+        [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.148)] max-md:min-h-0 max-md:pt-33
         max-md:pb-8 max-md:[--name-size:27vw]"
     >
       <JsonLd data={person} />
@@ -70,7 +70,7 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
       <h1
         id="hero-title"
         aria-label={`${firstName} ${lastName}`}
-        className="flex gap-[min(max(20vw,240px),var(--container-content)/4)] text-(length:--name-size) leading-[0.74]
+        className="flex gap-[calc(var(--container-content)*0.168)] text-(length:--name-size) leading-[0.74]
           font-extrabold tracking-normal text-crest uppercase [font-variation-settings:'wdth'_75,'opsz'_96]
           max-md:flex-col max-md:gap-0 max-md:leading-[0.8] md:h-[calc(var(--name-size)*1.48)]
           dark:[text-shadow:0_0_60px_rgb(224_243_84/0.18)]"
