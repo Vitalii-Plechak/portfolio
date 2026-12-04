@@ -9,7 +9,12 @@ type TextNodeWithState = { $?: { highlight?: string } };
 
 export const INLINE_MARKS_CONVERTERS: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
-  paragraph: ({ node, nodesToJSX }) => <>{nodesToJSX({ nodes: node.children })}</>,
+  paragraph: ({ node, nodesToJSX, childIndex }) => (
+    <>
+      {childIndex > 0 && <br />}
+      {nodesToJSX({ nodes: node.children })}
+    </>
+  ),
   text: ({ node }) => {
     let content: ReactNode = node.text;
 
