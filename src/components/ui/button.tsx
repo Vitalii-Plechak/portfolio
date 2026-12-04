@@ -15,7 +15,7 @@ const buttonStyles = cva(
         focus-visible:[clip-path:none] motion-reduce:transition-none`,
         pill: `rounded-full bg-ink px-6 py-3 text-base font-bold text-ground transition-colors duration-180
         hover:bg-ink/90 motion-reduce:transition-none`,
-        link: `inline link-underline whitespace-normal [&_svg]:ml-1.5 [&_svg]:inline [&_svg]:align-text-bottom
+        link: `inline link-underline whitespace-normal [&_svg]:ml-1.5 [&_svg]:inline [&_svg]:align-[calc(0.5cap-0.5rem)]
         [&_svg[data-icon=inline-start]]:mr-1.5 [&_svg[data-icon=inline-start]]:ml-0`,
       },
     },
