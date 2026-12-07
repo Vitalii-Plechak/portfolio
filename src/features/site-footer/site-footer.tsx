@@ -32,7 +32,7 @@ export async function SiteFooter() {
   return (
     <footer
       className="site-footer relative z-6 bg-footer-ground pt-section text-shirt [--accent:var(--color-shirt)]
-        [--ground:var(--color-fold-deep)] [--ink-soft:rgb(240_239_234/0.7)] [--ink:var(--color-fold-light)]
+        [--ground:var(--color-fold-deep)] [--ink-soft:rgb(240_239_234/0.76)] [--ink:var(--color-fold-light)]
         [--line:rgb(154_216_189/0.22)] [--wordmark-hot:224_243_84] [--wordmark-rest:154_216_189]
         supports-[animation-timeline:view()]:bg-transparent max-md:pt-16 dark:[--wordmark-hot:110_214_255]"
     >

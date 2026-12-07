@@ -378,6 +378,10 @@
   --line: rgb(28 35 33 / 0.14);
 }
 
+:root:is([data-section="skills"], [data-section="contact"]) {
+  --spark: #a63c00;
+}
+
 :root:is([data-section="skills"], [data-subpage]) {
   --ground: var(--color-shirt);
 }
@@ -417,7 +421,7 @@
 :root,
 :root:not([data-subpage])[data-theme][data-header-on-footer] {
   --ink: var(--color-shirt);
-  --ink-soft: rgb(240 239 234 / 0.74);
+  --ink-soft: rgb(240 239 234 / 0.78);
   --accent: var(--color-fold-light);
   --line: rgb(240 239 234 / 0.2);
 }
