@@ -80,7 +80,7 @@
   }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    &:not([data-loaded]) .glass-band {
+    &:not([data-loaded]):has(#hero) .glass-band {
       opacity: 0;
     }
   }
