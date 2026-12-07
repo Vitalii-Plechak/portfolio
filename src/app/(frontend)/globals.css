@@ -462,12 +462,6 @@
     @apply bg-ground font-body text-body text-ink antialiased;
   }
 
-  @supports (animation-timeline: view()) {
-    body {
-      background-color: color-mix(in oklab, var(--ground), var(--footer-ground) calc(var(--footer-mix) * 100%));
-    }
-  }
-
   body::after {
     content: "";
     position: fixed;

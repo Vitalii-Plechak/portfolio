@@ -1,3 +1,15 @@
+@property --footer-mix {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes footer-mix {
+  to {
+    --footer-mix: 1;
+  }
+}
+
 :root:has([data-home-palette]) {
   &:not([data-theme="dark"]) {
     --ground: var(--color-fold);
@@ -79,5 +91,20 @@
 
   &:is([data-theme-switching], [data-footer-near]) body {
     transition: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    & body {
+      timeline-scope: --footer-entry;
+      background-color: color-mix(in oklab, var(--ground), var(--footer-ground) calc(var(--footer-mix) * 100%));
+      animation: footer-mix linear both;
+      animation-timeline: --footer-entry;
+      animation-range: entry 0svh entry 55svh;
+    }
+
+    & #site-footer {
+      view-timeline: --footer-entry;
+      background-color: transparent;
+    }
   }
 }
