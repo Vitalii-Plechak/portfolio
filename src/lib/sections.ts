@@ -9,3 +9,7 @@ export const SECTIONS = [
 export type SectionId = (typeof SECTIONS)[number]["id"];
 
 export const INITIAL_SECTION_ID = SECTIONS[0].id;
+
+export function getExperienceStopId(companySlug: string) {
+  return `experience-${companySlug}`;
+}

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { FLAG_WORLD, getStopWorld, getTimelineState, getTrailY, TRAIL_END, TRAIL_START } from "./trail-geometry";
+import {
+  FLAG_WORLD,
+  getStopProgress,
+  getStopWorld,
+  getTimelineState,
+  getTrailY,
+  TRAIL_END,
+  TRAIL_START,
+} from "./trail-geometry";
 
 describe("getTrailY", () => {
   it("puts the trail start on the ground line", () => {
@@ -48,5 +56,13 @@ describe("getTimelineState", () => {
 
   it("keeps the avatar at the trail end during the dwell segment", () => {
     expect(getTimelineState(1, 5)).toEqual({ world: TRAIL_END, stopIndex: 5 });
+  });
+});
+
+describe("getStopProgress", () => {
+  it("returns the progress where each stop starts", () => {
+    const stopIndexes = [0, 1, 2, 3, 4, 5];
+
+    expect(stopIndexes.map((index) => getTimelineState(getStopProgress(index, 5), 5).stopIndex)).toEqual(stopIndexes);
   });
 });
