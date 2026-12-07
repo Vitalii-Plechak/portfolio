@@ -18,13 +18,12 @@ import { WeatherLine } from "./weather-line";
 const CLOCK_CLASS =
   "absolute top-[calc(var(--spacing-header-offset)+2svh)] flex animate-hero-entrance items-baseline gap-x-4 text-small text-ink-soft [--hero-entrance-delay:0.4s]";
 
-function NameWord({ word, delay }: { word: string; delay: string }) {
+function NameWord({ word, delay, className }: { word: string; delay: string; className: string }) {
   return (
     <span
       aria-hidden="true"
-      style={{ "--letters": word.length, "--hero-entrance-delay": delay } as React.CSSProperties}
-      className="flex origin-top animate-hero-entrance justify-between max-md:justify-center
-        md:flex-[var(--letters)_1_0] md:scale-y-200"
+      style={{ "--hero-entrance-delay": delay } as React.CSSProperties}
+      className={`flex origin-top animate-hero-entrance gap-[0.04em] max-md:justify-center md:scale-y-200 ${className}`}
     >
       {[...word].map((letter, index) => (
         <span key={index}>{letter}</span>
@@ -42,7 +41,7 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
       id="hero"
       aria-labelledby="hero-title"
       className="relative mx-auto flex min-h-svh w-content flex-col pt-[calc(var(--spacing-header-offset)+7svh)] pb-24
-        [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.148)] max-md:min-h-0 max-md:pt-33
+        [--accent:var(--color-crest)] [--name-size:calc(var(--container-content)*0.1365)] max-md:min-h-0 max-md:pt-33
         max-md:pb-8 max-md:[--name-size:27vw]"
     >
       <JsonLd data={person} />
@@ -70,13 +69,18 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
       <h1
         id="hero-title"
         aria-label={`${firstName} ${lastName}`}
-        className="flex gap-[calc(var(--container-content)*0.168)] text-(length:--name-size) leading-[0.74]
-          font-extrabold tracking-normal text-crest uppercase [font-variation-settings:'wdth'_75,'opsz'_96]
-          max-md:flex-col max-md:gap-0 max-md:leading-[0.8] md:h-[calc(var(--name-size)*1.48)]
+        className="flex text-(length:--name-size) leading-[0.74] font-extrabold tracking-normal text-crest uppercase
+          [font-variation-settings:'wdth'_75,'opsz'_96] max-md:flex-col max-md:gap-0 max-md:leading-[0.8] md:grid
+          md:h-[calc(var(--name-size)*1.48)]
+          md:grid-cols-[minmax(0,1fr)_calc(var(--container-content)*0.168)_minmax(0,1fr)]
           dark:[text-shadow:0_0_60px_rgb(224_243_84/0.18)]"
       >
-        <NameWord word={firstName} delay="0s" />
-        <NameWord word={lastName} delay="0.1s" />
+        <NameWord
+          word={firstName}
+          delay="0s"
+          className="md:col-start-1 md:justify-self-end md:[font-variation-settings:'wdth'_94,'opsz'_96]"
+        />
+        <NameWord word={lastName} delay="0.1s" className="md:col-start-3 md:justify-self-start" />
       </h1>
       <p
         className="z-10 mt-14 animate-hero-entrance text-center font-serif text-[clamp(40px,5.6vw,96px)] leading-none
