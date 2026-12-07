@@ -20,7 +20,8 @@ export async function CaseStudies() {
     <section
       id="case-studies"
       aria-labelledby="case-studies-title"
-      className="relative min-h-svh overflow-clip pt-35 pb-27.5 max-md:flex max-md:flex-col md:pb-[65svh]"
+      className="relative min-h-svh overflow-clip pt-35 pb-27.5 max-md:flex max-md:flex-col
+        md:min-h-[calc(90svh+min(80svh,46.4vw)-3.5rem)] md:pb-[65svh]"
     >
       <div className="relative z-4 mx-auto w-content">
         <SectionTitle
