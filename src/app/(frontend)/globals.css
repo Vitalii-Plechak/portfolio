@@ -271,15 +271,9 @@
 @utility glass-band {
   background-color: color-mix(in srgb, var(--ground) 15%, transparent);
   backdrop-filter: blur(16px) saturate(1.5);
-  opacity: 0;
   transition: opacity 0.9s ease 0.4s;
 
-  :root[data-loaded] & {
-    opacity: 1;
-  }
-
   @media (scripting: none), (prefers-reduced-motion: reduce) {
-    opacity: 1;
     transition: none;
   }
 }

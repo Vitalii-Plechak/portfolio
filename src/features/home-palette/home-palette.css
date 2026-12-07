@@ -79,6 +79,12 @@
     --ground: var(--footer-ground);
   }
 
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    &:not([data-loaded]) .glass-band {
+      opacity: 0;
+    }
+  }
+
   & body {
     transition:
       background-color 0.7s ease,
