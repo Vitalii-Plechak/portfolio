@@ -96,7 +96,7 @@
   --pool-color: 200 238 255;
 }
 
-:root[data-loaded][data-section="hero"] .hero-stage-light {
+:root[data-loaded]:is(:not([data-section]), [data-section="hero"]) .hero-stage-light {
   opacity: 1;
 }
 

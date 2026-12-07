@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 
 import { SkipToContent } from "@/components/ui/skip-to-content";
-import { NightSky } from "@/features/night-sky/night-sky";
 import { Scrollbar } from "@/features/scrollbar/scrollbar";
 import { SectionNavigation } from "@/features/section-navigation/section-navigation";
 import { SiteFooter } from "@/features/site-footer/site-footer";
@@ -11,7 +10,6 @@ import { env } from "@/lib/env";
 import { FONT_VARIABLES } from "@/lib/fonts";
 import { getSiteIdentity } from "@/lib/get-site-identity";
 import { getSiteSettings } from "@/lib/get-site-settings";
-import { INITIAL_SECTION_ID } from "@/lib/sections";
 
 import "./globals.css";
 
@@ -29,20 +27,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function FrontendLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-section={INITIAL_SECTION_ID}
-      data-scroll-behavior="smooth"
-      className={FONT_VARIABLES}
-      suppressHydrationWarning
-    >
+    <html lang="en" data-scroll-behavior="smooth" className={FONT_VARIABLES} suppressHydrationWarning>
       <head>
         {env.webMcpOriginTrialToken && <meta httpEquiv="origin-trial" content={env.webMcpOriginTrialToken} />}
       </head>
       <body>
         <ThemeProvider attribute="data-theme" storageKey="theme">
           <SkipToContent href="#main" />
-          <NightSky />
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />

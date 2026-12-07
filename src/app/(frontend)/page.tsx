@@ -7,6 +7,7 @@ import { Contact } from "@/features/contact/contact";
 import { Experience } from "@/features/experience/experience";
 import { Hero } from "@/features/hero/hero";
 import { HomePalette } from "@/features/home-palette/home-palette";
+import { NightSky } from "@/features/night-sky/night-sky";
 import { PageLoader } from "@/features/page-loader/page-loader";
 import { Skills } from "@/features/skills/skills";
 
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       <HomePalette />
+      <NightSky />
       <PageLoader />
       <Hero>
         <CharacterPortrait outfit="casual" />
