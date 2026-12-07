@@ -2,7 +2,6 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
 
 import { JsonLd } from "@/components/ui/json-ld";
-import { SubpageTheme } from "@/components/ui/subpage-theme";
 
 import { formatPeriod } from "@/lib/format-period";
 import { getPersonStructuredData } from "@/lib/get-person-structured-data";
@@ -41,7 +40,6 @@ export async function CaseStudyPage({
 
   return (
     <article className="mx-auto w-content pt-35 pb-27.5">
-      <SubpageTheme />
       <JsonLd data={jsonLd} />
       <header>
         <Link href={companyHref} className={LINK_CLASS}>
