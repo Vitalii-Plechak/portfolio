@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, type MouseEvent } from "react";
 
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -16,6 +17,10 @@ import { cn } from "@/lib/utils";
 const PROFILE_LAYER = "absolute inset-x-0 top-0 h-8.5 w-full overflow-visible";
 
 export function SectionNavigation() {
+  return usePathname() === "/" ? <SectionNavigationBar /> : null;
+}
+
+function SectionNavigationBar() {
   const activeSectionId = useActiveSection();
   const navigationRef = useRef<HTMLElement>(null);
   const walkedProfileRef = useRef<SVGSVGElement>(null);

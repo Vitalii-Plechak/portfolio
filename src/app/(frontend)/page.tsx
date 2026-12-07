@@ -7,7 +7,6 @@ import { Contact } from "@/features/contact/contact";
 import { Experience } from "@/features/experience/experience";
 import { Hero } from "@/features/hero/hero";
 import { PageLoader } from "@/features/page-loader/page-loader";
-import { SectionNavigation } from "@/features/section-navigation/section-navigation";
 import { Skills } from "@/features/skills/skills";
 
 export const metadata: Metadata = {
@@ -28,7 +27,6 @@ export default function HomePage() {
       <Experience />
       <CaseStudies />
       <Contact />
-      <SectionNavigation />
     </>
   );
 }

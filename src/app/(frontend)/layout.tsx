@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import { SkipToContent } from "@/components/ui/skip-to-content";
 import { NightSky } from "@/features/night-sky/night-sky";
 import { Scrollbar } from "@/features/scrollbar/scrollbar";
+import { SectionNavigation } from "@/features/section-navigation/section-navigation";
 import { SiteFooter } from "@/features/site-footer/site-footer";
 import { SiteHeader } from "@/features/site-header/site-header";
 import { env } from "@/lib/env";
@@ -45,6 +46,7 @@ export default function FrontendLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />
+          <SectionNavigation />
           <Scrollbar />
           {/* Fills the band above the layout viewport, where iOS Safari shows scrolled content. */}
           <div
