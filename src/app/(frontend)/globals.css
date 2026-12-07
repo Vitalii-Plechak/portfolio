@@ -184,6 +184,41 @@
   }
 }
 
+@utility slanted {
+  isolation: isolate;
+
+  &::before,
+  &:is(:focus-visible, [data-focused])::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+  }
+
+  &::before {
+    inset: 0;
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+    transition: inherit;
+  }
+
+  &:is(:focus-visible, [data-focused])::after {
+    inset: -6px;
+    background: var(--focus-color, var(--accent));
+    clip-path: polygon(
+      evenodd,
+      calc(var(--slant) + 1.5px) 0,
+      100% 0,
+      100% 100%,
+      -2px 100%,
+      calc(var(--slant) + 1.5px) 0,
+      calc(var(--slant) + 3px) 2px,
+      1px calc(100% - 2px),
+      calc(100% - 2px) calc(100% - 2px),
+      calc(100% - 2px) 2px,
+      calc(var(--slant) + 3px) 2px
+    );
+  }
+}
+
 @utility link-icon-motion {
   & svg {
     --icon-fly-x: 1;
@@ -539,8 +574,12 @@
 
 /* Unlayered, so the focus outline also wins over component utilities such as `outline-none`. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-color, var(--accent));
   outline-offset: 4px;
+}
+
+.slanted:focus-visible {
+  outline: none;
 }
 
 @keyframes icon-fly-through {
