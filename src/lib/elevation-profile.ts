@@ -1,9 +1,9 @@
 export type ProfilePoint = readonly [x: number, y: number];
 
-const BOX_WIDTH = 1000;
-const BOX_HEIGHT = 100;
+export const ELEVATION_PROFILE_BOX_WIDTH = 1000;
+const ELEVATION_PROFILE_BOX_HEIGHT = 100;
 
-export const ELEVATION_PROFILE_VIEW_BOX = `0 0 ${BOX_WIDTH} ${BOX_HEIGHT}`;
+export const ELEVATION_PROFILE_VIEW_BOX = `0 0 ${ELEVATION_PROFILE_BOX_WIDTH} ${ELEVATION_PROFILE_BOX_HEIGHT}`;
 
 const TRAIL_Y_POSITIONS = [
   96.2, 96.1, 96.1, 96.1, 96.1, 96.1, 96, 95.8, 95.8, 95.4, 94.9, 94.7, 94.5, 94.1, 93.9, 93.9, 93.7, 93.7, 93.5, 93.3,
@@ -25,7 +25,7 @@ const TRAIL_Y_POSITIONS = [
 ];
 
 export const ELEVATION_PROFILE: ProfilePoint[] = TRAIL_Y_POSITIONS.map((y, index) => [
-  (index / (TRAIL_Y_POSITIONS.length - 1)) * BOX_WIDTH,
+  (index / (TRAIL_Y_POSITIONS.length - 1)) * ELEVATION_PROFILE_BOX_WIDTH,
   y,
 ]);
 
@@ -35,4 +35,8 @@ export function createLinePath(points: readonly ProfilePoint[]) {
 
 export const ELEVATION_PROFILE_LINE_PATH = createLinePath(ELEVATION_PROFILE);
 
-export const ELEVATION_PROFILE_AREA_PATH = `${ELEVATION_PROFILE_LINE_PATH} L${BOX_WIDTH} ${BOX_HEIGHT} L0 ${BOX_HEIGHT} Z`;
+export function createAreaPath(linePath: string) {
+  return `${linePath} L${ELEVATION_PROFILE_BOX_WIDTH} ${ELEVATION_PROFILE_BOX_HEIGHT} L0 ${ELEVATION_PROFILE_BOX_HEIGHT} Z`;
+}
+
+export const ELEVATION_PROFILE_AREA_PATH = createAreaPath(ELEVATION_PROFILE_LINE_PATH);
