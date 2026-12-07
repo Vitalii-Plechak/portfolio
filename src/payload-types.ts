@@ -603,13 +603,23 @@ export interface HomePage {
   };
   skills: {
     /**
-     * The light part of the title.
+     * Plain text is the light part of the title. Bold text is the heavy part.
      */
-    titleLead: string;
-    /**
-     * The heavy part of the title.
-     */
-    titleEmphasis: string;
+    title: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     standards: {
       name: string;
       summary: string;
@@ -624,13 +634,23 @@ export interface HomePage {
   };
   experience: {
     /**
-     * The light part of the title.
+     * Plain text is the light part of the title. Bold text is the heavy part.
      */
-    titleLead: string;
-    /**
-     * The heavy part of the title.
-     */
-    titleEmphasis: string;
+    title: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     /**
      * The heading of the card at the end of the timeline.
      */
@@ -642,13 +662,23 @@ export interface HomePage {
   };
   caseStudies: {
     /**
-     * The light part of the title.
+     * Plain text is the light part of the title. Bold text is the heavy part.
      */
-    titleLead: string;
-    /**
-     * The heavy part of the title.
-     */
-    titleEmphasis: string;
+    title: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     lede: string;
     /**
      * The large count behind the glassmorphism.
@@ -675,13 +705,23 @@ export interface HomePage {
   };
   contact: {
     /**
-     * The light part of the title.
+     * Plain text is the light part of the title. Bold text is the heavy part.
      */
-    titleLead: string;
-    /**
-     * The heavy part of the title.
-     */
-    titleEmphasis: string;
+    title: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     statement: string;
   };
   updatedAt?: string | null;
@@ -728,8 +768,7 @@ export interface HomePageSelect<T extends boolean = true> {
   skills?:
     | T
     | {
-        titleLead?: T;
-        titleEmphasis?: T;
+        title?: T;
         standards?:
           | T
           | {
@@ -749,16 +788,14 @@ export interface HomePageSelect<T extends boolean = true> {
   experience?:
     | T
     | {
-        titleLead?: T;
-        titleEmphasis?: T;
+        title?: T;
         endTitle?: T;
         endText?: T;
       };
   caseStudies?:
     | T
     | {
-        titleLead?: T;
-        titleEmphasis?: T;
+        title?: T;
         lede?: T;
         finishedProjectCount?: T;
         countNote?: T;
@@ -766,8 +803,7 @@ export interface HomePageSelect<T extends boolean = true> {
   contact?:
     | T
     | {
-        titleLead?: T;
-        titleEmphasis?: T;
+        title?: T;
         statement?: T;
       };
   updatedAt?: T;

@@ -355,21 +355,18 @@ export async function seed(payload: Payload) {
         ),
       },
       skills: {
-        titleLead: "Lorem ipsum dolor sit",
-        titleEmphasis: "amet elit.",
+        title: richTextLine(["Lorem ipsum dolor sit", 0], ["amet elit.", NodeFormat.IS_BOLD]),
         standards: STANDARDS,
         toolsIntro: "And this is what I pack for it.",
         toolGroups,
       },
       experience: {
-        titleLead: "Lorem ipsum,",
-        titleEmphasis: "dolor sit.",
+        title: richTextLine(["Lorem ipsum,", 0], ["dolor sit.", NodeFormat.IS_BOLD]),
         endTitle: "Consectetur adipiscing.",
         endText: "Sed do eiusmod tempor incididunt, ut labore et dolore magna aliqua.",
       },
       caseStudies: {
-        titleLead: "Lorem ipsum stays unnamed.",
-        titleEmphasis: "The work doesn't.",
+        title: richTextLine(["Lorem ipsum stays unnamed.", 0], ["The work doesn't.", NodeFormat.IS_BOLD]),
         lede: "Dolor sit amet, consectetur adipiscing elit. Each case study names the industry, the hard part, and the result.",
         finishedProjectCount: "30+",
         countNote: richTextLine(
@@ -378,8 +375,7 @@ export async function seed(payload: Payload) {
         ),
       },
       contact: {
-        titleLead: "Lorem ipsum dolor sit",
-        titleEmphasis: "amet elit?",
+        title: richTextLine(["Lorem ipsum dolor sit", 0], ["amet elit?", NodeFormat.IS_BOLD]),
         statement: "Dolor sit amet, consectetur adipiscing elit. A short call is the fastest way to see if we fit.",
       },
     },

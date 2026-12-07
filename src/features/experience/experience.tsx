@@ -23,8 +23,7 @@ export async function Experience() {
       <div className="experience-scene sticky top-0 z-6 h-dvh overflow-clip">
         <SectionTitle
           id="experience-title"
-          lead={experience.titleLead}
-          emphasis={experience.titleEmphasis}
+          title={experience.title}
           className="absolute top-27 left-content-edge z-7 max-w-140 max-md:top-20"
         />
         {stops.length > 0 && (

@@ -6,7 +6,7 @@ import { LensWall } from "./lens-wall";
 
 export async function Skills({ children }: { children?: React.ReactNode }) {
   const { skills } = await getHomePage();
-  const { titleLead, titleEmphasis, standards, toolsIntro, toolGroups } = skills;
+  const { title, standards, toolsIntro, toolGroups } = skills;
   const namedToolGroups = toolGroups.map(({ id, name, stackTools }) => ({
     id,
     name,
@@ -22,12 +22,7 @@ export async function Skills({ children }: { children?: React.ReactNode }) {
     >
       {children}
       <div className="md:col-start-2">
-        <SectionTitle
-          id="skills-title"
-          lead={titleLead}
-          emphasis={titleEmphasis}
-          emphasisClassName="animate-title-pop"
-        />
+        <SectionTitle id="skills-title" title={title} emphasisClassName="animate-title-pop" />
         <ul className="mt-10">
           {standards.map(({ id, name, summary }) => (
             <li key={id} className="grid grid-cols-[34px_1fr] gap-4 border-t border-line py-4.5 last:border-b">

@@ -8,7 +8,7 @@ import { ContactOptionsTool } from "./contact-options-tool";
 
 export async function Contact({ children }: { children?: React.ReactNode }) {
   const [{ contact }, { email, bookingUrl, resume, footer }] = await Promise.all([getHomePage(), getSiteSettings()]);
-  const { titleLead, titleEmphasis, statement } = contact;
+  const { title, statement } = contact;
   const resumeUrl = typeof resume === "object" ? resume?.url : undefined;
 
   return (
@@ -24,8 +24,7 @@ export async function Contact({ children }: { children?: React.ReactNode }) {
         <div className="md:pr-6 lg:pr-0">
           <SectionTitle
             id="contact-title"
-            lead={titleLead}
-            emphasis={titleEmphasis}
+            title={title}
             className="text-display"
             emphasisClassName="animate-title-pop"
           />

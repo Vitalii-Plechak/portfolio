@@ -14,7 +14,7 @@ const READABLE_WIDTH_CLASS = "md:max-w-3/5";
 
 export async function CaseStudies() {
   const [{ caseStudies: tab }, caseStudies] = await Promise.all([getHomePage(), getCaseStudies()]);
-  const { titleLead, titleEmphasis, lede, finishedProjectCount, countNote } = tab;
+  const { title: sectionTitle, lede, finishedProjectCount, countNote } = tab;
 
   return (
     <section
@@ -24,12 +24,7 @@ export async function CaseStudies() {
         md:min-h-[calc(90svh+min(80svh,46.4vw)-3.5rem)] md:pb-[65svh]"
     >
       <div className="relative z-4 mx-auto w-content">
-        <SectionTitle
-          id="case-studies-title"
-          lead={titleLead}
-          emphasis={titleEmphasis}
-          className={READABLE_WIDTH_CLASS}
-        />
+        <SectionTitle id="case-studies-title" title={sectionTitle} className={READABLE_WIDTH_CLASS} />
         <div className={cn("mt-12 grid gap-14", READABLE_WIDTH_CLASS)}>
           <p className="max-w-[30ch] text-lead text-ink-soft">{lede}</p>
           {caseStudies.map(({ id, title, titleHighlight, slug, excerpt }) => (

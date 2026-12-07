@@ -83,8 +83,7 @@ describe("seed", () => {
     const { caseStudies } = await payload.findGlobal({ slug: "home-page" });
 
     expect(caseStudies).toEqual({
-      titleLead: expect.any(String),
-      titleEmphasis: expect.any(String),
+      title: expect.objectContaining({ root: expect.any(Object) }),
       lede: expect.any(String),
       finishedProjectCount: "30+",
       countNote: expect.objectContaining({ root: expect.any(Object) }),
@@ -133,8 +132,7 @@ describe("seed", () => {
     const { experience } = await payload.findGlobal({ slug: "home-page" });
 
     expect(experience).toEqual({
-      titleLead: expect.any(String),
-      titleEmphasis: expect.any(String),
+      title: expect.objectContaining({ root: expect.any(Object) }),
       endTitle: expect.any(String),
       endText: expect.any(String),
     });
@@ -146,8 +144,7 @@ describe("seed", () => {
     const { contact } = await payload.findGlobal({ slug: "home-page" });
 
     expect(contact).toEqual({
-      titleLead: expect.any(String),
-      titleEmphasis: expect.any(String),
+      title: expect.objectContaining({ root: expect.any(Object) }),
       statement: expect.any(String),
     });
   });
