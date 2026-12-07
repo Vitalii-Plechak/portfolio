@@ -1,18 +1,19 @@
 import Link from "next/link";
 
 import { SubpageTheme } from "@/components/ui/subpage-theme";
+import { getExperienceStopId } from "@/lib/sections";
 
 import type { CompanyPageModel } from "./company-page-model";
 
 const EYEBROW_CLASS = "text-label uppercase";
 const LINK_CLASS = "font-bold underline underline-offset-4 hover:text-accent";
 
-export function CompanyPage({ company, role, period, projects }: CompanyPageModel) {
+export function CompanyPage({ slug, company, role, period, projects }: CompanyPageModel & { slug: string }) {
   return (
     <article className="mx-auto w-content pt-35 pb-27.5">
       <SubpageTheme />
       <header>
-        <Link href="/#experience" className={LINK_CLASS}>
+        <Link href={`/#${getExperienceStopId(slug)}`} className={LINK_CLASS}>
           Back to experience
         </Link>
         <p className={`${EYEBROW_CLASS} mt-10`}>Company</p>

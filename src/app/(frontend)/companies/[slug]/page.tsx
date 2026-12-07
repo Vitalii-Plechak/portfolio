@@ -37,5 +37,5 @@ export default async function CompanyRoute({ params }: PageProps<"/companies/[sl
     notFound();
   }
 
-  return <CompanyPage {...company} />;
+  return <CompanyPage {...company} slug={slug} />;
 }
