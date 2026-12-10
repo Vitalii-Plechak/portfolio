@@ -87,6 +87,7 @@ export function TimelineScene({
 
     function render() {
       const layerWidth = frontLayer.offsetWidth;
+      const layerHeight = frontLayer.offsetHeight;
       const progress = getSectionProgress(section!);
       const state = getTimelineState(progress, stops.length);
 
@@ -100,7 +101,7 @@ export function TimelineScene({
       Object.assign(avatar!.style, getTrailPlacement(state.world));
 
       if (!isFollowingAvatar) {
-        poseAvatar(getAvatarPose({ world: state.world, layerWidth, stopCount: stops.length }));
+        poseAvatar(getAvatarPose({ world: state.world, layerWidth, layerHeight, stopCount: stops.length }));
       }
 
       markers.forEach((marker, index) => marker.toggleAttribute("data-passed", index <= state.stopIndex));

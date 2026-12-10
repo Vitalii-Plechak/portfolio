@@ -4,12 +4,13 @@ import { getAvatarPose } from "./avatar-pose";
 import { getStopWorld, TRAIL_END } from "./trail-geometry";
 
 const LAYER_WIDTH = 11520;
+const LAYER_HEIGHT = 1049;
 const STOP_COUNT = 4;
 const LIMBS = ["nearThigh", "nearKnee", "farThigh", "farKnee", "nearArm", "farArm"] as const;
 const MID_STRIDE_WORLD = getStopWorld(1, STOP_COUNT) + 0.0337;
 
 function poseAt(world: number) {
-  return getAvatarPose({ world, layerWidth: LAYER_WIDTH, stopCount: STOP_COUNT });
+  return getAvatarPose({ world, layerWidth: LAYER_WIDTH, layerHeight: LAYER_HEIGHT, stopCount: STOP_COUNT });
 }
 
 describe("getAvatarPose", () => {
@@ -58,5 +59,12 @@ describe("getAvatarPose", () => {
 
   it("leans the torso on the climb", () => {
     expect(Math.max(...Array.from({ length: 200 }, (_, index) => poseAt(index / 199).torso))).toBeGreaterThan(3);
+  });
+
+  it("aims the headlamp up the trail on the climb", () => {
+    const poses = Array.from({ length: 200 }, (_, index) => poseAt(index / 199));
+    const steepestPose = poses.reduce((steepest, pose) => (pose.torso > steepest.torso ? pose : steepest));
+
+    expect(steepestPose.torso + steepestPose.headlamp).toBeLessThan(0);
   });
 });
