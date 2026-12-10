@@ -4,7 +4,8 @@ import type { Position } from "@/payload-types";
 export const TIMELINE_POSITION_FIELDS = {
   company: true,
   role: true,
-  summary: true,
+  excerpt: true,
+  content: true,
   startDate: true,
   endDate: true,
   slug: true,
@@ -20,12 +21,12 @@ export type TimelineStop = ReturnType<typeof toTimelineStops>[number];
 export function toTimelineStops(positions: TimelinePosition[]) {
   return positions
     .toSorted((first, second) => Date.parse(first.startDate) - Date.parse(second.startDate))
-    .map(({ id, company, role, summary, startDate, endDate, slug, projects }) => ({
+    .map(({ id, company, role, excerpt, content, startDate, endDate, slug, projects }) => ({
       id,
-      companySlug: projects?.docs?.length ? slug : undefined,
+      companySlug: projects?.docs?.length || content ? slug : undefined,
       company,
       role,
-      summary,
+      excerpt,
       period: formatPeriod(startDate, endDate),
       startYear: new Date(startDate).getUTCFullYear(),
       isCurrent: !endDate,

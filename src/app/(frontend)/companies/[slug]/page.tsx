@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/companies/[slug]"
 
   return company
     ? {
-        title: `${company.company} projects`,
-        description: company.summary,
+        title: company.company,
+        description: company.excerpt,
         alternates: {
           canonical: `/companies/${slug}`,
           types: { "text/markdown": `/companies/${slug}.md` },

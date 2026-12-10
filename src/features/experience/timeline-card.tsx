@@ -39,7 +39,7 @@ export function TimelineCard({
           <p className={ACCENT_CLASS}>
             {stop.company} · {stop.period}
           </p>
-          <p className={NOTE_CLASS}>{stop.summary}</p>
+          {stop.excerpt && <p className={NOTE_CLASS}>{stop.excerpt}</p>}
           {companySlug && (
             <Link
               href={`/companies/${companySlug}`}
@@ -47,7 +47,7 @@ export function TimelineCard({
               onClick={() => onCompanyOpen(companySlug)}
               className={linkClassName}
             >
-              See the projects
+              Read more
             </Link>
           )}
         </>

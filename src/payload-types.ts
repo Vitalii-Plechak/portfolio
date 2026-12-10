@@ -212,7 +212,22 @@ export interface Position {
    * Leave empty for a current position or a running project.
    */
   endDate?: string | null;
-  summary: string;
+  excerpt?: string | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   projects?: {
     docs?: (number | Project)[];
     hasNextPage?: boolean;
@@ -229,12 +244,12 @@ export interface Project {
   id: number;
   position: number | Position;
   name: string;
-  startDate: string;
+  startDate?: string | null;
   /**
    * Leave empty for a current position or a running project.
    */
   endDate?: string | null;
-  industry: string;
+  industry?: string | null;
   role: string;
   workItems: {
     text: string;
@@ -465,7 +480,8 @@ export interface PositionsSelect<T extends boolean = true> {
   role?: T;
   startDate?: T;
   endDate?: T;
-  summary?: T;
+  excerpt?: T;
+  content?: T;
   projects?: T;
   updatedAt?: T;
   createdAt?: T;

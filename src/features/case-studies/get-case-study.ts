@@ -1,5 +1,6 @@
 import { cacheTag } from "next/cache";
 
+import { formatPeriod } from "@/lib/format-period";
 import { getPayloadClient } from "@/lib/payload-client";
 
 export async function getCaseStudy(slug: string) {
@@ -44,8 +45,7 @@ export async function getCaseStudy(slug: string) {
     content,
     industry,
     role,
-    startDate,
-    endDate,
+    period: startDate ? formatPeriod(startDate, endDate) : undefined,
     createdAt,
     updatedAt,
     company: position.company,

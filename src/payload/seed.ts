@@ -151,7 +151,7 @@ const POSITIONS = [
     role: "Amet consectetur developer",
     startDate: "2016-05-01T00:00:00.000Z",
     endDate: "2018-02-01T00:00:00.000Z",
-    summary: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+    excerpt: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
     projects: [],
   },
   {
@@ -159,7 +159,7 @@ const POSITIONS = [
     role: "Lorem ipsum developer",
     startDate: "2018-03-01T00:00:00.000Z",
     endDate: "2021-06-01T00:00:00.000Z",
-    summary: "Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    excerpt: "Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
     projects: [
       {
         name: "Project Alpha",
@@ -176,7 +176,7 @@ const POSITIONS = [
     company: "Contoso Labs",
     role: "Dolor sit lead developer",
     startDate: "2021-07-01T00:00:00.000Z",
-    summary: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
+    excerpt: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
     projects: [
       {
         name: "Project Beta",
@@ -200,7 +200,7 @@ const POSITIONS = [
     company: "Tailspin Digital",
     role: "Adipiscing elit architect",
     startDate: "2023-09-01T00:00:00.000Z",
-    summary: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.",
+    excerpt: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.",
     projects: [],
   },
 ];

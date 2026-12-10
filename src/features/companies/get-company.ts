@@ -1,10 +1,13 @@
 import { cacheTag } from "next/cache";
+import type { Where } from "payload";
 
 import { formatPeriod } from "@/lib/format-period";
 import { latestDate } from "@/lib/latest-date";
 import { getPayloadClient } from "@/lib/payload-client";
 
 import { toCompanyPageModel } from "./company-page-model";
+
+const HAS_COMPANY_PAGE: Where = { or: [{ "projects.id": { exists: true } }, { content: { exists: true } }] };
 
 export async function getCompany(slug: string) {
   "use cache";
@@ -17,7 +20,7 @@ export async function getCompany(slug: string) {
     limit: 1,
     depth: 2,
     joins: { projects: { limit: 0 } },
-    select: { company: true, role: true, summary: true, startDate: true, endDate: true, projects: true },
+    select: { company: true, role: true, excerpt: true, content: true, startDate: true, endDate: true, projects: true },
     populate: {
       projects: {
         name: true,
@@ -44,7 +47,7 @@ export async function getCompanySlugs() {
   const payload = await getPayloadClient();
   const { docs } = await payload.find({
     collection: "positions",
-    where: { "projects.id": { exists: true } },
+    where: HAS_COMPANY_PAGE,
     depth: 0,
     pagination: false,
     select: { slug: true },
@@ -60,7 +63,7 @@ export async function getCompanySitemapEntries() {
   const payload = await getPayloadClient();
   const { docs } = await payload.find({
     collection: "positions",
-    where: { "projects.id": { exists: true } },
+    where: HAS_COMPANY_PAGE,
     depth: 1,
     pagination: false,
     joins: { projects: { limit: 0 } },
@@ -84,7 +87,7 @@ export async function getCompanyLinks() {
   const payload = await getPayloadClient();
   const { docs } = await payload.find({
     collection: "positions",
-    where: { "projects.id": { exists: true } },
+    where: HAS_COMPANY_PAGE,
     sort: "-startDate",
     depth: 0,
     pagination: false,

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { JsonLd } from "@/components/ui/json-ld";
 
-import { formatPeriod } from "@/lib/format-period";
+import { joinDetails } from "@/lib/join-details";
 import { getPersonStructuredData } from "@/lib/get-person-structured-data";
 import { toPlainLine } from "@/lib/to-plain-line";
 
@@ -23,8 +23,7 @@ export async function CaseStudyPage({
   companySlug,
   industry,
   role,
-  startDate,
-  endDate,
+  period,
   createdAt,
   updatedAt,
 }: CaseStudy) {
@@ -49,9 +48,7 @@ export async function CaseStudyPage({
         <h1 className="max-w-232 [font-variation-settings:'wdth'_80,'opsz'_72]">
           {title} {titleHighlight && <span className="text-accent">{titleHighlight}</span>}
         </h1>
-        <p className="mt-4 text-lead text-ink-soft">
-          {company} · {industry} · {formatPeriod(startDate, endDate)} · {role}
-        </p>
+        <p className="mt-4 text-lead text-ink-soft">{joinDetails([company, industry, period, role])}</p>
       </header>
       <RichText data={content} className="rich-text mt-14 max-w-176" />
       <footer className="mt-16 flex flex-wrap gap-x-10 gap-y-4 border-t-2 border-ink pt-6.5">

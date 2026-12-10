@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { toCompanyPageModel } from "./company-page-model";
 
-function createProject(id: number, startDate: string, caseStudySlug?: string) {
+function createProject(id: number, startDate: string | null, caseStudySlug?: string) {
   return {
     id,
     name: `Project ${id}`,
@@ -16,13 +16,25 @@ function createProject(id: number, startDate: string, caseStudySlug?: string) {
   };
 }
 
-function createPosition(projects: ReturnType<typeof createProject>[]) {
+const CONTENT = {
+  root: {
+    type: "root",
+    children: [{ type: "paragraph", version: 1, children: [{ type: "text", text: "Built the shop", version: 1 }] }],
+    direction: null,
+    format: "" as const,
+    indent: 0,
+    version: 1,
+  },
+};
+
+function createPosition(projects: ReturnType<typeof createProject>[], content: typeof CONTENT | null = null) {
   return {
     id: 1,
     company: "Northwind Systems",
     slug: "northwind-systems",
     role: "Lead developer",
-    summary: "Summary",
+    excerpt: "Excerpt",
+    content,
     startDate: "2018-03-01T00:00:00.000Z",
     endDate: "2021-06-01T00:00:00.000Z",
     projects: { docs: projects },
@@ -30,8 +42,15 @@ function createPosition(projects: ReturnType<typeof createProject>[]) {
 }
 
 describe("toCompanyPageModel", () => {
-  it("gives no page for a position with no projects", () => {
+  it("gives no page for a position without projects or content", () => {
     expect(toCompanyPageModel(createPosition([]))).toBeNull();
+  });
+
+  it("gives a page for a position with content only", () => {
+    const model = toCompanyPageModel(createPosition([], CONTENT));
+
+    expect(model?.content).toEqual(CONTENT);
+    expect(model?.projects).toEqual([]);
   });
 
   it("sorts the projects newest first", () => {
@@ -56,6 +75,20 @@ describe("toCompanyPageModel", () => {
     const model = toCompanyPageModel(createPosition([createProject(1, "2018-04-01T00:00:00.000Z")]));
 
     expect(model?.projects[0].caseStudySlug).toBeUndefined();
+  });
+
+  it("sorts the projects without a start date last", () => {
+    const model = toCompanyPageModel(
+      createPosition([createProject(1, null), createProject(2, "2020-01-01T00:00:00.000Z")]),
+    );
+
+    expect(model?.projects.map(({ id }) => id)).toEqual([2, 1]);
+  });
+
+  it("gives no period for a project without a start date", () => {
+    const model = toCompanyPageModel(createPosition([createProject(1, null)]));
+
+    expect(model?.projects[0].period).toBeUndefined();
   });
 
   it("gives the period text of each project", () => {

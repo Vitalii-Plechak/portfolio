@@ -203,7 +203,7 @@ export function TimelineScene({
         </div>
       </div>
       <ol ref={listRef} className="sr-only top-1/2 left-1/2">
-        {stops.map(({ id, role, company, period, summary, companySlug }, index) => (
+        {stops.map(({ id, role, company, period, excerpt, companySlug }, index) => (
           <li
             key={id}
             id={companySlug ? getExperienceStopId(companySlug) : undefined}
@@ -211,10 +211,10 @@ export function TimelineScene({
             onFocus={(event) => showStop(index, event)}
             onBlur={clearFocus}
           >
-            {role}, {company}, {period}. {summary}
+            {role}, {company}, {period}. {excerpt}
             {companySlug && (
               <Link href={`/companies/${companySlug}`} onClick={() => rememberStop(companySlug)}>
-                Projects at {company}
+                More about {company}
               </Link>
             )}
           </li>
