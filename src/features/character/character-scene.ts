@@ -38,6 +38,7 @@ export type CharacterScene = {
   flare: () => void;
   settle: () => void;
   wave: () => void;
+  nod: () => void;
   resize: () => void;
   render: (deltaSeconds: number) => void;
   dispose: () => void;
@@ -159,6 +160,11 @@ export async function createCharacterScene(canvas: HTMLCanvasElement): Promise<C
 
       waveAction.reset().setLoop(LoopOnce, 1).fadeIn(WAVE_FADE_IN_SECONDS).play();
       idleAction.fadeOut(WAVE_FADE_IN_SECONDS);
+    },
+    nod: () => {
+      if (!waveAction.isRunning()) {
+        gaze.nod();
+      }
     },
     resize: () => {
       const { clientWidth, clientHeight } = canvas;

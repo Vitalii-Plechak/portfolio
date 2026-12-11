@@ -37,7 +37,7 @@ export function SiteHeader() {
           </nav>
           <div className="ml-auto flex items-center gap-4.5 max-md:gap-1.5">
             <ThemeToggle />
-            <Link href="/#contact" className={buttonVariants()}>
+            <Link href="/#contact" className={buttonVariants()} data-focus-target>
               Book a call
             </Link>
           </div>

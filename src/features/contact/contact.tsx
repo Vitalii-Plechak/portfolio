@@ -33,7 +33,7 @@ export async function Contact({ children }: { children?: React.ReactNode }) {
           </p>
           <h3 className="sr-only">Contact links</h3>
           <ul className="mt-8.5 grid max-w-130 gap-1">
-            <li>
+            <li data-focus-target>
               <ContactLink href={bookingUrl} opensInNewTab>
                 Book a call
               </ContactLink>

@@ -42,7 +42,13 @@ export async function SiteFooter() {
           >
             <p className="max-w-[20ch] font-display text-h1 [font-variation-settings:'wdth'_78,'opsz'_72]">{pitch}</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants()}>
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants()}
+                data-focus-target
+              >
                 Book a call
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
