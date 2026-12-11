@@ -21,5 +21,6 @@ export const Positions: CollectionConfig = {
     { name: "excerpt", type: "textarea" },
     { name: "content", type: "richText", editor: contentEditor },
     { name: "projects", type: "join", collection: "projects", on: "position" },
+    { name: "caseStudies", type: "join", collection: "case-studies", on: "position" },
   ],
 };

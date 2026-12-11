@@ -82,6 +82,7 @@ export interface Config {
   collectionsJoins: {
     positions: {
       projects: 'projects';
+      caseStudies: 'case-studies';
     };
     projects: {
       caseStudy: 'case-studies';
@@ -233,6 +234,11 @@ export interface Position {
     hasNextPage?: boolean;
     totalDocs?: number;
   };
+  caseStudies?: {
+    docs?: (number | CaseStudy)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -271,16 +277,33 @@ export interface Project {
 export interface CaseStudy {
   id: number;
   _order?: string | null;
-  title: string;
   /**
-   * Shown after the title. The excerpt lights it up on scroll.
+   * Bold text is the highlight. The excerpt lights it up on scroll.
    */
-  titleHighlight?: string | null;
+  title: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   /**
    * Generated from title on first save.
    */
   slug?: string | null;
-  project: number | Project;
+  position: number | Position;
+  /**
+   * Optional. Without a project, the company page lists the case study on its own.
+   */
+  project?: (number | null) | Project;
   /**
    * Bold text at the start of a paragraph becomes its lead. The plain text is also the page description in search results and share previews.
    */
@@ -483,6 +506,7 @@ export interface PositionsSelect<T extends boolean = true> {
   excerpt?: T;
   content?: T;
   projects?: T;
+  caseStudies?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -515,8 +539,8 @@ export interface ProjectsSelect<T extends boolean = true> {
 export interface CaseStudiesSelect<T extends boolean = true> {
   _order?: T;
   title?: T;
-  titleHighlight?: T;
   slug?: T;
+  position?: T;
   project?: T;
   excerpt?: T;
   content?: T;

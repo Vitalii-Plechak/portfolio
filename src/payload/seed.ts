@@ -208,8 +208,7 @@ const POSITIONS = [
 const CASE_STUDIES = [
   {
     projectName: "Project Alpha",
-    title: "Lorem ipsum case study",
-    titleHighlight: "without a minute of downtime",
+    title: richTextLine(["Lorem ipsum case study ", 0], ["without a minute of downtime", NodeFormat.IS_BOLD]),
     excerpt: richTextParagraphs(
       [
         ["A retail group", NodeFormat.IS_BOLD],
@@ -234,8 +233,7 @@ const CASE_STUDIES = [
   },
   {
     projectName: "Project Gamma",
-    title: "Dolor sit case study",
-    titleHighlight: "on a single release",
+    title: richTextLine(["Dolor sit case study ", 0], ["on a single release", NodeFormat.IS_BOLD]),
     excerpt: richTextParagraphs(
       [
         ["A logistics firm", NodeFormat.IS_BOLD],
@@ -258,6 +256,31 @@ const CASE_STUDIES = [
       ["Laboriosam, nisi ut aliquid.", "Ex ea commodi consequatur.", "Quo voluptas nulla pariatur."],
     ),
   },
+  {
+    company: "Tailspin Digital",
+    title: richTextLine(["Amet elit case study ", 0], ["across the whole platform", NodeFormat.IS_BOLD]),
+    excerpt: richTextParagraphs(
+      [
+        ["A media group", NodeFormat.IS_BOLD],
+        [" at vero eos et accusamus et iusto odio dignissimos ducimus.", 0],
+      ],
+      [
+        ["The hard part", NodeFormat.IS_BOLD],
+        [" was blanditiis praesentium voluptatum deleniti atque corrupti.", 0],
+      ],
+      [
+        ["The platform runs", NodeFormat.IS_BOLD],
+        [" today, quos dolores et quas molestias excepturi sint.", 0],
+      ],
+    ),
+    content: caseStudyContent(
+      [
+        ["The starting point", "Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit."],
+        ["What went live", "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus."],
+      ],
+      ["Itaque earum rerum hic tenetur.", "A sapiente delectus.", "Ut aut reiciendis voluptatibus."],
+    ),
+  },
 ];
 
 async function deleteAll(payload: Payload, collection: "case-studies" | "projects" | "positions") {
@@ -269,10 +292,12 @@ async function seedPositions(payload: Payload) {
   await deleteAll(payload, "projects");
   await deleteAll(payload, "positions");
 
-  const projectIdsByName = new Map<string, number>();
+  const positionIdsByCompany = new Map<string, number>();
+  const projectsByName = new Map<string, { id: number; position: number }>();
 
   for (const { projects, ...positionData } of POSITIONS) {
     const position = await payload.create({ collection: "positions", data: positionData, context: SEED_CONTEXT });
+    positionIdsByCompany.set(position.company, position.id);
 
     for (const { workItems, tools, ...projectData } of projects) {
       const project = await payload.create({
@@ -285,14 +310,20 @@ async function seedPositions(payload: Payload) {
           stackTools: await Promise.all(tools.map((tool) => seedStackToolId(payload, tool))),
         },
       });
-      projectIdsByName.set(project.name, project.id);
+      projectsByName.set(project.name, { id: project.id, position: position.id });
     }
   }
 
-  for (const { projectName, ...caseStudyData } of CASE_STUDIES) {
+  for (const { company, projectName, ...caseStudyData } of CASE_STUDIES) {
+    const project = projectName ? projectsByName.get(projectName)! : undefined;
+
     await payload.create({
       collection: "case-studies",
-      data: { ...caseStudyData, project: projectIdsByName.get(projectName)! },
+      data: {
+        ...caseStudyData,
+        position: project?.position ?? positionIdsByCompany.get(company!)!,
+        project: project?.id,
+      },
       context: SEED_CONTEXT,
     });
   }

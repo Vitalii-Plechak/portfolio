@@ -1,6 +1,8 @@
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import Link from "next/link";
 
+import { INLINE_MARKS_CONVERTERS } from "@/components/ui/inline-marks-converters";
+
 import { joinDetails } from "@/lib/join-details";
 import { getExperienceStopId } from "@/lib/sections";
 
@@ -8,8 +10,26 @@ import type { CompanyPageModel } from "./company-page-model";
 
 const EYEBROW_CLASS = "text-label uppercase";
 const LINK_CLASS = "font-bold underline underline-offset-4 hover:text-accent";
+const CARD_CLASS = "border-t-2 border-ink pt-6.5";
+const CARD_TITLE_CLASS = "[font-variation-settings:'wdth'_80]";
 
-export function CompanyPage({ slug, company, role, period, content, projects }: CompanyPageModel & { slug: string }) {
+function CaseStudyLink({ slug }: { slug: string }) {
+  return (
+    <Link href={`/case-studies/${slug}`} className={`${LINK_CLASS} mt-6 inline-block`}>
+      Read the case study
+    </Link>
+  );
+}
+
+export function CompanyPage({
+  slug,
+  company,
+  role,
+  period,
+  content,
+  caseStudies,
+  projects,
+}: CompanyPageModel & { slug: string }) {
   return (
     <article className="mx-auto w-content pt-35 pb-27.5">
       <header>
@@ -23,11 +43,24 @@ export function CompanyPage({ slug, company, role, period, content, projects }: 
         </p>
       </header>
       {content && <RichText data={content} className="rich-text mt-14 max-w-176" />}
+      {caseStudies.length > 0 && (
+        <ul className="mt-14 grid max-w-232 gap-14">
+          {caseStudies.map(({ slug: caseStudySlug, title }) => (
+            <li key={caseStudySlug} className={CARD_CLASS}>
+              <p className={EYEBROW_CLASS}>Case study</p>
+              <h2 className={`mt-3 ${CARD_TITLE_CLASS}`}>
+                <RichText data={title} converters={INLINE_MARKS_CONVERTERS} disableContainer />
+              </h2>
+              <CaseStudyLink slug={caseStudySlug} />
+            </li>
+          ))}
+        </ul>
+      )}
       {projects.length > 0 && (
         <ol className="mt-14 grid max-w-232 gap-14">
           {projects.map(({ id, name, period, industry, role, workItems, stackTools, caseStudySlug }) => (
-            <li key={id} className="border-t-2 border-ink pt-6.5">
-              <h2 className="[font-variation-settings:'wdth'_80]">{name}</h2>
+            <li key={id} className={CARD_CLASS}>
+              <h2 className={CARD_TITLE_CLASS}>{name}</h2>
               <p className="mt-3 text-ink-soft">{joinDetails([period, industry, role])}</p>
               <ul className="mt-5 list-disc space-y-1 pl-5">
                 {workItems.map((item) => (
@@ -41,11 +74,7 @@ export function CompanyPage({ slug, company, role, period, content, projects }: 
                   </li>
                 ))}
               </ul>
-              {caseStudySlug && (
-                <Link href={`/case-studies/${caseStudySlug}`} className={`${LINK_CLASS} mt-6 inline-block`}>
-                  Read the case study
-                </Link>
-              )}
+              {caseStudySlug && <CaseStudyLink slug={caseStudySlug} />}
             </li>
           ))}
         </ol>

@@ -6,16 +6,16 @@ import type { HomePage, SiteSetting } from "@/payload-types";
 
 type ContactSettings = Pick<SiteSetting, "email" | "bookingUrl" | "footer"> & { resumeUrl?: string };
 
+type RichText = HomePage["hero"]["statement"];
+
 type CaseStudyExcerpt = {
   slug?: string | null;
-  title: string;
-  titleHighlight?: string | null;
-  excerpt: HomePage["hero"]["statement"];
+  title: RichText;
+  excerpt: RichText;
 };
 
 type CaseStudyPageData = {
-  title: string;
-  titleHighlight?: string | null;
+  title: RichText;
   company: string;
   companySlug?: string | null;
   industry?: string | null;
@@ -25,9 +25,6 @@ type CaseStudyPageData = {
 };
 
 const joinBlocks = (blocks: (string | false | null | undefined)[]) => `${blocks.filter(Boolean).join("\n\n")}\n`;
-
-const toTitle = ({ title, titleHighlight }: { title: string; titleHighlight?: string | null }) =>
-  [title, titleHighlight].filter(Boolean).join(" ");
 
 function toContactList({ email, bookingUrl, footer, resumeUrl }: ContactSettings) {
   return [
@@ -83,7 +80,7 @@ export function toHomeMarkdown({
     caseStudiesTab.lede,
     ...caseStudies.map(
       (caseStudy) =>
-        `### [${toTitle(caseStudy)}](${origin}/case-studies/${caseStudy.slug})\n\n${toPlainLine(caseStudy.excerpt)}`,
+        `### [${toPlainLine(caseStudy.title)}](${origin}/case-studies/${caseStudy.slug})\n\n${toPlainLine(caseStudy.excerpt)}`,
     ),
     "## Contact",
     contact.statement,
@@ -92,13 +89,14 @@ export function toHomeMarkdown({
 }
 
 export function toCompanyMarkdown(
-  { company, role, period, contentMarkdown, projects }: CompanyPageModel & { contentMarkdown: string },
+  { company, role, period, contentMarkdown, caseStudies, projects }: CompanyPageModel & { contentMarkdown: string },
   origin: string,
 ) {
   return joinBlocks([
     `# ${company}`,
     `${role}, ${period}`,
     contentMarkdown,
+    ...caseStudies.map((caseStudy) => `## [${toPlainLine(caseStudy.title)}](${origin}/case-studies/${caseStudy.slug})`),
     ...projects.map(
       ({ name, period: projectPeriod, industry, role: projectRole, workItems, stackTools, caseStudySlug }) =>
         [
@@ -115,11 +113,11 @@ export function toCompanyMarkdown(
 }
 
 export function toCaseStudyMarkdown(
-  { title, titleHighlight, company, companySlug, industry, role, period, contentMarkdown }: CaseStudyPageData,
+  { title, company, companySlug, industry, role, period, contentMarkdown }: CaseStudyPageData,
   origin: string,
 ) {
   return joinBlocks([
-    `# ${toTitle({ title, titleHighlight })}`,
+    `# ${toPlainLine(title)}`,
     joinDetails([company, industry, period, role]),
     contentMarkdown,
     companySlug && `[Back to ${company}](${origin}/companies/${companySlug})`,

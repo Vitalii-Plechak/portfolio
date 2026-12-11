@@ -1,5 +1,7 @@
 import { formatPeriod } from "@/lib/format-period";
-import type { Position, Project } from "@/payload-types";
+import type { CaseStudy, Position, Project } from "@/payload-types";
+
+type CompanyCaseStudy = Pick<CaseStudy, "slug" | "title">;
 
 type CompanyProject = Pick<Project, "id" | "name" | "startDate" | "endDate" | "industry" | "role" | "workItems"> & {
   stackTools?: (number | { name: string })[] | null;
@@ -8,6 +10,7 @@ type CompanyProject = Pick<Project, "id" | "name" | "startDate" | "endDate" | "i
 
 type CompanyPosition = Pick<Position, "company" | "role" | "excerpt" | "content" | "startDate" | "endDate"> & {
   projects?: { docs?: (number | CompanyProject)[] } | null;
+  caseStudies?: { docs?: (number | CompanyCaseStudy)[] } | null;
 };
 
 function toTime(date?: string | null) {
@@ -18,22 +21,29 @@ function isPopulated<Doc extends object>(doc: number | Doc): doc is Doc {
   return typeof doc === "object";
 }
 
-export type CompanyPageModel = NonNullable<ReturnType<typeof toCompanyPageModel>>;
+export type CompanyPageModel = ReturnType<typeof toCompanyPageModel>;
 
-export function toCompanyPageModel({ company, role, excerpt, content, startDate, endDate, projects }: CompanyPosition) {
-  const docs = (projects?.docs ?? []).filter(isPopulated);
-
-  if (docs.length === 0 && !content) {
-    return null;
-  }
-
+export function toCompanyPageModel({
+  company,
+  role,
+  excerpt,
+  content,
+  startDate,
+  endDate,
+  projects,
+  caseStudies,
+}: CompanyPosition) {
   return {
     company,
     role,
     excerpt,
     content,
     period: formatPeriod(startDate, endDate),
-    projects: docs
+    caseStudies: (caseStudies?.docs ?? [])
+      .filter(isPopulated)
+      .flatMap(({ slug, title }) => (slug ? [{ slug, title }] : [])),
+    projects: (projects?.docs ?? [])
+      .filter(isPopulated)
       .toSorted((first, second) => toTime(second.startDate) - toTime(first.startDate))
       .map((project) => ({
         id: project.id,

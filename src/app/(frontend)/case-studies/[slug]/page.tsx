@@ -24,7 +24,7 @@ export async function generateMetadata(
 
   return caseStudy
     ? {
-        title: caseStudy.title,
+        title: convertLexicalToPlaintext({ data: caseStudy.title }),
         description: convertLexicalToPlaintext({ data: caseStudy.excerpt }),
         alternates: {
           canonical: `/case-studies/${slug}`,

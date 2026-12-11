@@ -1,4 +1,5 @@
 import { formatPeriod } from "@/lib/format-period";
+import { hasCompanyPage } from "@/lib/has-company-page";
 import type { Position } from "@/payload-types";
 
 export const TIMELINE_POSITION_FIELDS = {
@@ -10,6 +11,7 @@ export const TIMELINE_POSITION_FIELDS = {
   endDate: true,
   slug: true,
   projects: true,
+  caseStudies: true,
 } as const;
 
 type TimelinePosition = Pick<Position, "id" | keyof typeof TIMELINE_POSITION_FIELDS>;
@@ -21,9 +23,9 @@ export type TimelineStop = ReturnType<typeof toTimelineStops>[number];
 export function toTimelineStops(positions: TimelinePosition[]) {
   return positions
     .toSorted((first, second) => Date.parse(first.startDate) - Date.parse(second.startDate))
-    .map(({ id, company, role, excerpt, content, startDate, endDate, slug, projects }) => ({
+    .map(({ id, company, role, excerpt, content, startDate, endDate, slug, projects, caseStudies }) => ({
       id,
-      companySlug: projects?.docs?.length || content ? slug : undefined,
+      companySlug: hasCompanyPage({ projects, caseStudies, content }) ? slug : undefined,
       company,
       role,
       excerpt,

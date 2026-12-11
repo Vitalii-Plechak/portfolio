@@ -60,7 +60,7 @@ describe("seed", () => {
     const caseStudies = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
 
     expect(positions.docs.map(({ slug }) => slug)).toContain("northwind-systems");
-    expect(caseStudies.docs.map(({ slug }) => slug)).toContain("lorem-ipsum-case-study");
+    expect(caseStudies.docs.map(({ slug }) => slug)).toContain("lorem-ipsum-case-study-without-a-minute-of-downtime");
     expect(projects.docs.length).toBeGreaterThan(0);
     expect(caseStudies.docs.length).toBeGreaterThan(0);
 
@@ -72,9 +72,15 @@ describe("seed", () => {
       expect(stackTools).not.toHaveLength(0);
     }
 
-    for (const { project } of caseStudies.docs) {
-      expect(projectIds).toContain(project);
+    for (const { position, project } of caseStudies.docs) {
+      expect(positionIds).toContain(position);
+
+      if (project) {
+        expect(projectIds).toContain(project);
+      }
     }
+
+    expect(caseStudies.docs.some(({ project }) => !project)).toBe(true);
   });
 
   it("fills the case studies tab", async () => {

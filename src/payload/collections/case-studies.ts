@@ -9,19 +9,32 @@ import { createSlugField } from "../slug-field";
 export const CaseStudies: CollectionConfig = {
   slug: "case-studies",
   admin: {
-    useAsTitle: "title",
+    useAsTitle: "slug",
   },
   orderable: true,
   hooks: createCollectionRevalidateHooks("case-studies"),
   fields: [
-    { name: "title", type: "text", required: true },
     {
-      name: "titleHighlight",
-      type: "text",
-      admin: { description: "Shown after the title. The excerpt lights it up on scroll." },
+      name: "title",
+      type: "richText",
+      required: true,
+      editor: inlineMarksEditor,
+      admin: { description: "Bold text is the highlight. The excerpt lights it up on scroll." },
     },
     createSlugField("title"),
-    { name: "project", type: "relationship", relationTo: "projects", required: true, unique: true },
+    { name: "position", type: "relationship", relationTo: "positions", required: true },
+    {
+      name: "project",
+      type: "relationship",
+      relationTo: "projects",
+      unique: true,
+      filterOptions: ({ siblingData }) => {
+        const { position } = siblingData as { position?: number | null };
+
+        return position ? { position: { equals: position } } : false;
+      },
+      admin: { description: "Optional. Without a project, the company page lists the case study on its own." },
+    },
     {
       name: "excerpt",
       type: "richText",
