@@ -53,7 +53,7 @@ const architectureZones = [
 ];
 
 export default defineConfig([
-  globalIgnores([".lighthouseci/**"]),
+  globalIgnores([".lighthouseci/**", "src/lib/cn-tables.ts"]),
   ...nextCoreWebVitals,
   ...nextTypescript,
   {

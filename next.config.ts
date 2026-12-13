@@ -1,5 +1,6 @@
 import { withPayload } from "@payloadcms/next/withPayload";
 import { withBotId } from "botid/next/config";
+import { withCn } from "cn/next";
 import type { NextConfig } from "next";
 
 const ONE_WEEK_IN_SECONDS = 60 * 60 * 24 * 7;
@@ -66,4 +67,7 @@ const withoutCriticalClientHints: NextConfig = {
 };
 
 // Payload sends Critical-CH for the admin theme. Chrome repeats the first request after it, and Lighthouse counts the repeat as a redirect.
-export default withBotId(withoutCriticalClientHints);
+export default withCn(withBotId(withoutCriticalClientHints), {
+  content: ["src/**/*.{ts,tsx}"],
+  out: "src/lib/cn-tables.ts",
+});
