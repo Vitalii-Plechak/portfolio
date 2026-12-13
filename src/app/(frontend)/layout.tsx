@@ -34,8 +34,12 @@ export default function FrontendLayout({ children }: LayoutProps<"/">) {
         {env.webMcpOriginTrialToken && <meta httpEquiv="origin-trial" content={env.webMcpOriginTrialToken} />}
       </head>
       <body>
-        <Analytics />
-        <SpeedInsights />
+        {env.isVercelDeployment && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
         <ThemeProvider attribute="data-theme" storageKey="theme">
           <SkipToContent href="#main" />
           <SiteHeader />
