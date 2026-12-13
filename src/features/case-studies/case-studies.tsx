@@ -30,6 +30,7 @@ export async function CaseStudies() {
           {caseStudies.map(({ id, title, slug, excerpt }) => (
             <article key={id} className="border-t-2 border-ink pt-6.5">
               <h3
+                id={`case-study-${id}-title`}
                 className="text-h2 leading-none [font-variation-settings:'wdth'_80] [&_span.font-bold]:animate-title-pop
                   [&_span.font-bold]:[--pop-color:var(--accent)]"
               >
@@ -41,7 +42,12 @@ export async function CaseStudies() {
               >
                 <RichText data={excerpt} converters={PARAGRAPH_CONVERTERS} disableContainer />
               </div>
-              <Link href={`/case-studies/${slug}`} className={buttonVariants({ className: "mt-7.5" })}>
+              <Link
+                id={`case-study-${id}-link`}
+                href={`/case-studies/${slug}`}
+                aria-labelledby={`case-study-${id}-link case-study-${id}-title`}
+                className={buttonVariants({ className: "mt-7.5" })}
+              >
                 Read the case study
               </Link>
             </article>

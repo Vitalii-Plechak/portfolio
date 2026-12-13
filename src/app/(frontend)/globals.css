@@ -329,7 +329,7 @@
 
 @keyframes title-pop {
   from {
-    color: color-mix(in srgb, var(--ink) 45%, transparent);
+    color: color-mix(in srgb, var(--ink) 60%, transparent);
   }
 }
 

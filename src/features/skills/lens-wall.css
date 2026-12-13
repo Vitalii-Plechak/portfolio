@@ -41,6 +41,10 @@
   clip-path: circle(var(--lens-radius) at var(--lens-x) var(--lens-y));
 }
 
+:root:not([data-section="skills"]) .lens-sharp {
+  color: var(--accent);
+}
+
 :root[data-theme="dark"] .lens-sharp {
   text-shadow: 0 0 24px color-mix(in srgb, var(--color-glacier) 45%, transparent);
 }
