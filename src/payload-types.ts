@@ -82,6 +82,7 @@ export interface Config {
   collectionsJoins: {
     positions: {
       projects: 'projects';
+      caseStudies: 'case-studies';
     };
     projects: {
       caseStudy: 'case-studies';
@@ -212,9 +213,29 @@ export interface Position {
    * Leave empty for a current position or a running project.
    */
   endDate?: string | null;
-  summary: string;
+  excerpt?: string | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   projects?: {
     docs?: (number | Project)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  caseStudies?: {
+    docs?: (number | CaseStudy)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
@@ -229,12 +250,12 @@ export interface Project {
   id: number;
   position: number | Position;
   name: string;
-  startDate: string;
+  startDate?: string | null;
   /**
    * Leave empty for a current position or a running project.
    */
   endDate?: string | null;
-  industry: string;
+  industry?: string | null;
   role: string;
   workItems: {
     text: string;
@@ -256,16 +277,33 @@ export interface Project {
 export interface CaseStudy {
   id: number;
   _order?: string | null;
-  title: string;
   /**
-   * Shown after the title. The excerpt lights it up on scroll.
+   * Bold text is the highlight. The excerpt lights it up on scroll.
    */
-  titleHighlight?: string | null;
+  title: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   /**
    * Generated from title on first save.
    */
   slug?: string | null;
-  project: number | Project;
+  position: number | Position;
+  /**
+   * Optional. Without a project, the company page lists the case study on its own.
+   */
+  project?: (number | null) | Project;
   /**
    * Bold text at the start of a paragraph becomes its lead. The plain text is also the page description in search results and share previews.
    */
@@ -465,8 +503,10 @@ export interface PositionsSelect<T extends boolean = true> {
   role?: T;
   startDate?: T;
   endDate?: T;
-  summary?: T;
+  excerpt?: T;
+  content?: T;
   projects?: T;
+  caseStudies?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -499,8 +539,8 @@ export interface ProjectsSelect<T extends boolean = true> {
 export interface CaseStudiesSelect<T extends boolean = true> {
   _order?: T;
   title?: T;
-  titleHighlight?: T;
   slug?: T;
+  position?: T;
   project?: T;
   excerpt?: T;
   content?: T;
@@ -603,13 +643,23 @@ export interface HomePage {
   };
   skills: {
     /**
-     * The light part of the title.
+     * Plain text is the light part of the title. Bold text is the heavy part.
      */
-    titleLead: string;
-    /**
-     * The heavy part of the title.
-     */
-    titleEmphasis: string;
+    title: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     standards: {
       name: string;
       summary: string;
@@ -624,13 +674,23 @@ export interface HomePage {
   };
   experience: {
     /**
-     * The light part of the title.
+     * Plain text is the light part of the title. Bold text is the heavy part.
      */
-    titleLead: string;
-    /**
-     * The heavy part of the title.
-     */
-    titleEmphasis: string;
+    title: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     /**
      * The heading of the card at the end of the timeline.
      */
@@ -642,13 +702,23 @@ export interface HomePage {
   };
   caseStudies: {
     /**
-     * The light part of the title.
+     * Plain text is the light part of the title. Bold text is the heavy part.
      */
-    titleLead: string;
-    /**
-     * The heavy part of the title.
-     */
-    titleEmphasis: string;
+    title: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     lede: string;
     /**
      * The large count behind the glassmorphism.
@@ -675,13 +745,23 @@ export interface HomePage {
   };
   contact: {
     /**
-     * The light part of the title.
+     * Plain text is the light part of the title. Bold text is the heavy part.
      */
-    titleLead: string;
-    /**
-     * The heavy part of the title.
-     */
-    titleEmphasis: string;
+    title: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
     statement: string;
   };
   updatedAt?: string | null;
@@ -728,8 +808,7 @@ export interface HomePageSelect<T extends boolean = true> {
   skills?:
     | T
     | {
-        titleLead?: T;
-        titleEmphasis?: T;
+        title?: T;
         standards?:
           | T
           | {
@@ -749,16 +828,14 @@ export interface HomePageSelect<T extends boolean = true> {
   experience?:
     | T
     | {
-        titleLead?: T;
-        titleEmphasis?: T;
+        title?: T;
         endTitle?: T;
         endText?: T;
       };
   caseStudies?:
     | T
     | {
-        titleLead?: T;
-        titleEmphasis?: T;
+        title?: T;
         lede?: T;
         finishedProjectCount?: T;
         countNote?: T;
@@ -766,8 +843,7 @@ export interface HomePageSelect<T extends boolean = true> {
   contact?:
     | T
     | {
-        titleLead?: T;
-        titleEmphasis?: T;
+        title?: T;
         statement?: T;
       };
   updatedAt?: T;

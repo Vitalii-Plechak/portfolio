@@ -151,7 +151,7 @@ const POSITIONS = [
     role: "Amet consectetur developer",
     startDate: "2016-05-01T00:00:00.000Z",
     endDate: "2018-02-01T00:00:00.000Z",
-    summary: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+    excerpt: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
     projects: [],
   },
   {
@@ -159,7 +159,7 @@ const POSITIONS = [
     role: "Lorem ipsum developer",
     startDate: "2018-03-01T00:00:00.000Z",
     endDate: "2021-06-01T00:00:00.000Z",
-    summary: "Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    excerpt: "Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
     projects: [
       {
         name: "Project Alpha",
@@ -176,7 +176,7 @@ const POSITIONS = [
     company: "Contoso Labs",
     role: "Dolor sit lead developer",
     startDate: "2021-07-01T00:00:00.000Z",
-    summary: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
+    excerpt: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
     projects: [
       {
         name: "Project Beta",
@@ -200,7 +200,7 @@ const POSITIONS = [
     company: "Tailspin Digital",
     role: "Adipiscing elit architect",
     startDate: "2023-09-01T00:00:00.000Z",
-    summary: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.",
+    excerpt: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.",
     projects: [],
   },
 ];
@@ -208,8 +208,7 @@ const POSITIONS = [
 const CASE_STUDIES = [
   {
     projectName: "Project Alpha",
-    title: "Lorem ipsum case study",
-    titleHighlight: "without a minute of downtime",
+    title: richTextLine(["Lorem ipsum case study ", 0], ["without a minute of downtime", NodeFormat.IS_BOLD]),
     excerpt: richTextParagraphs(
       [
         ["A retail group", NodeFormat.IS_BOLD],
@@ -234,8 +233,7 @@ const CASE_STUDIES = [
   },
   {
     projectName: "Project Gamma",
-    title: "Dolor sit case study",
-    titleHighlight: "on a single release",
+    title: richTextLine(["Dolor sit case study ", 0], ["on a single release", NodeFormat.IS_BOLD]),
     excerpt: richTextParagraphs(
       [
         ["A logistics firm", NodeFormat.IS_BOLD],
@@ -258,6 +256,31 @@ const CASE_STUDIES = [
       ["Laboriosam, nisi ut aliquid.", "Ex ea commodi consequatur.", "Quo voluptas nulla pariatur."],
     ),
   },
+  {
+    company: "Tailspin Digital",
+    title: richTextLine(["Amet elit case study ", 0], ["across the whole platform", NodeFormat.IS_BOLD]),
+    excerpt: richTextParagraphs(
+      [
+        ["A media group", NodeFormat.IS_BOLD],
+        [" at vero eos et accusamus et iusto odio dignissimos ducimus.", 0],
+      ],
+      [
+        ["The hard part", NodeFormat.IS_BOLD],
+        [" was blanditiis praesentium voluptatum deleniti atque corrupti.", 0],
+      ],
+      [
+        ["The platform runs", NodeFormat.IS_BOLD],
+        [" today, quos dolores et quas molestias excepturi sint.", 0],
+      ],
+    ),
+    content: caseStudyContent(
+      [
+        ["The starting point", "Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit."],
+        ["What went live", "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus."],
+      ],
+      ["Itaque earum rerum hic tenetur.", "A sapiente delectus.", "Ut aut reiciendis voluptatibus."],
+    ),
+  },
 ];
 
 async function deleteAll(payload: Payload, collection: "case-studies" | "projects" | "positions") {
@@ -269,10 +292,12 @@ async function seedPositions(payload: Payload) {
   await deleteAll(payload, "projects");
   await deleteAll(payload, "positions");
 
-  const projectIdsByName = new Map<string, number>();
+  const positionIdsByCompany = new Map<string, number>();
+  const projectsByName = new Map<string, { id: number; position: number }>();
 
   for (const { projects, ...positionData } of POSITIONS) {
     const position = await payload.create({ collection: "positions", data: positionData, context: SEED_CONTEXT });
+    positionIdsByCompany.set(position.company, position.id);
 
     for (const { workItems, tools, ...projectData } of projects) {
       const project = await payload.create({
@@ -285,14 +310,20 @@ async function seedPositions(payload: Payload) {
           stackTools: await Promise.all(tools.map((tool) => seedStackToolId(payload, tool))),
         },
       });
-      projectIdsByName.set(project.name, project.id);
+      projectsByName.set(project.name, { id: project.id, position: position.id });
     }
   }
 
-  for (const { projectName, ...caseStudyData } of CASE_STUDIES) {
+  for (const { company, projectName, ...caseStudyData } of CASE_STUDIES) {
+    const project = projectName ? projectsByName.get(projectName)! : undefined;
+
     await payload.create({
       collection: "case-studies",
-      data: { ...caseStudyData, project: projectIdsByName.get(projectName)! },
+      data: {
+        ...caseStudyData,
+        position: project?.position ?? positionIdsByCompany.get(company!)!,
+        project: project?.id,
+      },
       context: SEED_CONTEXT,
     });
   }
@@ -355,21 +386,18 @@ export async function seed(payload: Payload) {
         ),
       },
       skills: {
-        titleLead: "Lorem ipsum dolor sit",
-        titleEmphasis: "amet elit.",
+        title: richTextLine(["Lorem ipsum dolor sit", 0], ["amet elit.", NodeFormat.IS_BOLD]),
         standards: STANDARDS,
         toolsIntro: "And this is what I pack for it.",
         toolGroups,
       },
       experience: {
-        titleLead: "Lorem ipsum,",
-        titleEmphasis: "dolor sit.",
+        title: richTextLine(["Lorem ipsum,", 0], ["dolor sit.", NodeFormat.IS_BOLD]),
         endTitle: "Consectetur adipiscing.",
         endText: "Sed do eiusmod tempor incididunt, ut labore et dolore magna aliqua.",
       },
       caseStudies: {
-        titleLead: "Lorem ipsum stays unnamed.",
-        titleEmphasis: "The work doesn't.",
+        title: richTextLine(["Lorem ipsum stays unnamed.", 0], ["The work doesn't.", NodeFormat.IS_BOLD]),
         lede: "Dolor sit amet, consectetur adipiscing elit. Each case study names the industry, the hard part, and the result.",
         finishedProjectCount: "30+",
         countNote: richTextLine(
@@ -378,8 +406,7 @@ export async function seed(payload: Payload) {
         ),
       },
       contact: {
-        titleLead: "Lorem ipsum dolor sit",
-        titleEmphasis: "amet elit?",
+        title: richTextLine(["Lorem ipsum dolor sit", 0], ["amet elit?", NodeFormat.IS_BOLD]),
         statement: "Dolor sit amet, consectetur adipiscing elit. A short call is the fastest way to see if we fit.",
       },
     },

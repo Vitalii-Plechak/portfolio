@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useLayoutEffect, useSyncExternalStore } from "react";
 
 import { INITIAL_SECTION_ID, SECTIONS, type SectionId } from "@/lib/sections";
 
@@ -25,11 +25,28 @@ function findSectionIdAtBand(): SectionId {
   return passedSection?.id ?? INITIAL_SECTION_ID;
 }
 
+function findSectionIdAtHash() {
+  const hashTarget = document.getElementById(location.hash.slice(1));
+
+  return SECTIONS.find(({ id }) => document.getElementById(id)?.contains(hashTarget))?.id;
+}
+
+function activateHashSectionBeforePaint() {
+  if (observer) {
+    return;
+  }
+
+  const hashSectionId = findSectionIdAtHash();
+
+  if (hashSectionId) {
+    activate(hashSectionId);
+  }
+}
+
 function startObserver() {
   observer = new IntersectionObserver(() => activate(findSectionIdAtBand()), {
     rootMargin: `-${BAND_TOP_RATIO * 100}% 0px -${100 - BAND_TOP_RATIO * 100}% 0px`,
   });
-
   SECTIONS.forEach(({ id }) => {
     const section = document.getElementById(id);
 
@@ -37,6 +54,13 @@ function startObserver() {
       observer?.observe(section);
     }
   });
+}
+
+function stopObserver() {
+  observer?.disconnect();
+  observer = null;
+  activeSectionId = INITIAL_SECTION_ID;
+  delete document.documentElement.dataset.section;
 }
 
 function subscribe(listener: () => void) {
@@ -50,13 +74,14 @@ function subscribe(listener: () => void) {
     listeners.delete(listener);
 
     if (listeners.size === 0) {
-      observer?.disconnect();
-      observer = null;
+      stopObserver();
     }
   };
 }
 
 export function useActiveSection() {
+  useLayoutEffect(activateHashSectionBeforePaint, []);
+
   return useSyncExternalStore(
     subscribe,
     () => activeSectionId,

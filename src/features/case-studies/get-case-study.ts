@@ -1,5 +1,6 @@
 import { cacheTag } from "next/cache";
 
+import { formatPeriod } from "@/lib/format-period";
 import { getPayloadClient } from "@/lib/payload-client";
 
 export async function getCaseStudy(slug: string) {
@@ -11,41 +12,39 @@ export async function getCaseStudy(slug: string) {
     collection: "case-studies",
     where: { slug: { equals: slug } },
     limit: 1,
-    depth: 2,
+    depth: 1,
     select: {
       title: true,
-      titleHighlight: true,
       excerpt: true,
       content: true,
+      position: true,
       project: true,
       createdAt: true,
       updatedAt: true,
     },
     populate: {
-      projects: { industry: true, role: true, startDate: true, endDate: true, position: true },
-      positions: { company: true, slug: true },
+      positions: { company: true, slug: true, role: true, startDate: true, endDate: true },
+      projects: { industry: true, role: true, startDate: true, endDate: true },
     },
   });
   const [caseStudy] = docs;
-  const project = caseStudy?.project;
-  const position = typeof project === "object" ? project.position : null;
+  const position = caseStudy?.position;
 
-  if (!caseStudy || typeof project !== "object" || typeof position !== "object" || position === null) {
+  if (!caseStudy || typeof position !== "object") {
     return null;
   }
 
-  const { title, titleHighlight, excerpt, content, createdAt, updatedAt } = caseStudy;
-  const { industry, role, startDate, endDate } = project;
+  const { title, excerpt, content, project, createdAt, updatedAt } = caseStudy;
+  const populatedProject = typeof project === "object" ? project : null;
+  const { role, startDate, endDate } = populatedProject ?? position;
 
   return {
     title,
-    titleHighlight,
     excerpt,
     content,
-    industry,
+    industry: populatedProject?.industry,
     role,
-    startDate,
-    endDate,
+    period: startDate ? formatPeriod(startDate, endDate) : undefined,
     createdAt,
     updatedAt,
     company: position.company,

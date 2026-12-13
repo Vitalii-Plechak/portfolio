@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 const OBSERVED_STATES = [
   { attribute: "footerNear", rootMargin: "0px" },
@@ -8,10 +8,8 @@ const OBSERVED_STATES = [
 ] as const;
 
 export function FooterState() {
-  const markerRef = useRef<HTMLSpanElement>(null);
-
   useEffect(() => {
-    const footer = markerRef.current?.parentElement;
+    const footer = document.getElementById("site-footer");
 
     if (!footer) {
       return;
@@ -40,5 +38,5 @@ export function FooterState() {
     };
   }, []);
 
-  return <span ref={markerRef} hidden />;
+  return null;
 }

@@ -11,7 +11,7 @@ import {
   UnorderedListFeature,
 } from "@payloadcms/richtext-lexical";
 
-export const caseStudyContentEditor = lexicalEditor({
+export const contentEditor = lexicalEditor({
   features: () => [
     ParagraphFeature(),
     HeadingFeature({ enabledHeadingSizes: ["h2", "h3"] }),

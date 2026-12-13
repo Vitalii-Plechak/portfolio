@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
 
 import { useActiveSection } from "@/hooks/use-active-section";
 import {
@@ -8,18 +9,31 @@ import {
   ELEVATION_PROFILE_LINE_PATH,
   ELEVATION_PROFILE_VIEW_BOX,
 } from "@/lib/elevation-profile";
+import { createMagnifiedProfilePaths } from "./magnify-profile";
 import { measureScrollableHeight, scrollToProgress } from "@/lib/scroll";
 import { subscribeToScrollFrame } from "@/lib/scroll-frame";
 import { SECTIONS } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
+const MAGNIFICATION_PEAK = 0.2;
+const MAGNIFICATION_RADIUS_PX = 100;
+const BASE_LABEL_OPACITY = 0.7;
+
+const PROFILE_EASING = 0.2;
+const PROFILE_SETTLED_DISTANCE = 0.002;
+
 const PROFILE_LAYER = "absolute inset-x-0 top-0 h-8.5 w-full overflow-visible";
 
 export function SectionNavigation() {
+  return usePathname() === "/" ? <SectionNavigationBar /> : null;
+}
+
+function SectionNavigationBar() {
   const activeSectionId = useActiveSection();
   const navigationRef = useRef<HTMLElement>(null);
   const walkedProfileRef = useRef<SVGSVGElement>(null);
   const positionMarkerRef = useRef<HTMLDivElement>(null);
+  const profileMagnification = useRef({ center: 0, spread: 0.1, strength: 0, targetStrength: 0, frame: 0 });
 
   useEffect(() => {
     const navigation = navigationRef.current;
@@ -47,7 +61,10 @@ export function SectionNavigation() {
       positionMarkerRef.current?.style.setProperty("transform", `translateX(${progress * 100}%)`);
     });
 
+    const magnification = profileMagnification.current;
+
     return () => {
+      cancelAnimationFrame(magnification.frame);
       pageResizeObserver.disconnect();
       unsubscribeFromScroll();
     };
@@ -61,6 +78,67 @@ export function SectionNavigation() {
     const bounds = event.currentTarget.getBoundingClientRect();
 
     scrollToProgress((event.clientX - bounds.left) / bounds.width);
+  }
+
+  function paintProfile() {
+    const { center, spread, strength } = profileMagnification.current;
+    const { linePath, areaPath } = createMagnifiedProfilePaths(center, spread, strength);
+
+    navigationRef.current?.querySelectorAll("[data-profile-line]").forEach((path) => path.setAttribute("d", linePath));
+    navigationRef.current?.querySelector("[data-profile-area]")?.setAttribute("d", areaPath);
+  }
+
+  function easeProfile() {
+    const magnification = profileMagnification.current;
+    const remaining = magnification.targetStrength - magnification.strength;
+    const settled = Math.abs(remaining) < PROFILE_SETTLED_DISTANCE;
+
+    magnification.strength = settled
+      ? magnification.targetStrength
+      : magnification.strength + remaining * PROFILE_EASING;
+    magnification.frame = settled ? 0 : requestAnimationFrame(easeProfile);
+    paintProfile();
+  }
+
+  function magnifyProfile(event: PointerEvent<HTMLElement>, targetStrength: number) {
+    const magnification = profileMagnification.current;
+    const bounds = event.currentTarget.getBoundingClientRect();
+
+    magnification.center = (event.clientX - bounds.left) / bounds.width;
+    magnification.spread = MAGNIFICATION_RADIUS_PX / bounds.width;
+    magnification.targetStrength = targetStrength;
+
+    if (!magnification.frame) {
+      magnification.frame = requestAnimationFrame(easeProfile);
+    }
+  }
+
+  function magnifyAroundPointer(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "mouse") {
+      return;
+    }
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      magnifyProfile(event, 1);
+    }
+
+    event.currentTarget.querySelectorAll("a").forEach((link) => {
+      const bounds = link.getBoundingClientRect();
+      const distance = Math.abs(event.clientX - (bounds.left + bounds.width / 2));
+      const proximity = Math.exp(-((distance / MAGNIFICATION_RADIUS_PX) ** 2));
+
+      link.style.setProperty("--magnify", (1 + MAGNIFICATION_PEAK * proximity).toFixed(3));
+      link.style.setProperty("--emphasis", (BASE_LABEL_OPACITY + (1 - BASE_LABEL_OPACITY) * proximity).toFixed(3));
+    });
+  }
+
+  function resetMagnification(event: PointerEvent<HTMLElement>) {
+    magnifyProfile(event, 0);
+
+    event.currentTarget.querySelectorAll("a").forEach((link) => {
+      link.style.removeProperty("--magnify");
+      link.style.removeProperty("--emphasis");
+    });
   }
 
   return (
@@ -79,6 +157,8 @@ export function SectionNavigation() {
         ref={navigationRef}
         aria-label="Page sections"
         onClick={scrollToPointer}
+        onPointerMove={magnifyAroundPointer}
+        onPointerLeave={resetMagnification}
         className={cn(
           `fixed inset-x-0 bottom-3.5 z-45 mx-auto h-13 w-content cursor-pointer text-ink
           not-data-ready:pointer-events-none not-data-ready:animate-pulse`,
@@ -92,8 +172,9 @@ export function SectionNavigation() {
           aria-hidden="true"
           className={PROFILE_LAYER}
         >
-          <path d={ELEVATION_PROFILE_AREA_PATH} className="fill-current opacity-12" />
+          <path data-profile-area d={ELEVATION_PROFILE_AREA_PATH} className="fill-current opacity-12" />
           <path
+            data-profile-line
             d={ELEVATION_PROFILE_LINE_PATH}
             vectorEffect="non-scaling-stroke"
             className="fill-none stroke-current stroke-[1.5] opacity-55"
@@ -107,6 +188,7 @@ export function SectionNavigation() {
           className={cn(PROFILE_LAYER, "[clip-path:inset(0_100%_0_0)]")}
         >
           <path
+            data-profile-line
             d={ELEVATION_PROFILE_LINE_PATH}
             vectorEffect="non-scaling-stroke"
             className="fill-none stroke-accent stroke-[2.5]"
@@ -129,10 +211,10 @@ export function SectionNavigation() {
               key={id}
               href={`#${id}`}
               aria-current={id === activeSectionId || undefined}
-              className="absolute bottom-0 -translate-x-1/2 text-xs/none font-semibold whitespace-nowrap opacity-70
-                transition-opacity duration-200 before:absolute before:bottom-4 before:left-1/2 before:h-1.75
-                before:w-[1.5px] before:bg-current hover:opacity-100 aria-current:opacity-100
-                max-md:not-aria-current:text-[0px]"
+              className="absolute bottom-0 origin-bottom -translate-x-1/2 scale-(--magnify) text-xs/none font-semibold
+                whitespace-nowrap opacity-(--emphasis,0.7) transition-[opacity,scale] duration-150 ease-out
+                before:absolute before:bottom-4 before:left-1/2 before:h-1.75 before:w-[1.5px] before:bg-current
+                hover:opacity-100 aria-current:opacity-100 motion-reduce:scale-100 max-md:not-aria-current:text-[0px]"
             >
               {label}
             </a>

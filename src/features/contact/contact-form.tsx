@@ -40,7 +40,7 @@ export function ContactForm() {
       <FieldGroup className="gap-3.5 pt-2">
         <Field data-invalid={Boolean(errors.name)}>
           <FieldLabel htmlFor="contact-name">
-            Name <span className="text-spark">*</span>
+            Name <span className="text-ink">*</span>
           </FieldLabel>
           <Input
             id="contact-name"
@@ -57,7 +57,7 @@ export function ContactForm() {
         </Field>
         <Field data-invalid={Boolean(errors.email)}>
           <FieldLabel htmlFor="contact-email">
-            Email <span className="text-spark">*</span>
+            Email <span className="text-ink">*</span>
           </FieldLabel>
           <Input
             id="contact-email"
@@ -75,7 +75,7 @@ export function ContactForm() {
         </Field>
         <Field data-invalid={Boolean(errors.message)}>
           <FieldLabel htmlFor="contact-message">
-            Message <span className="text-spark">*</span>
+            Message <span className="text-ink">*</span>
           </FieldLabel>
           <Textarea
             id="contact-message"

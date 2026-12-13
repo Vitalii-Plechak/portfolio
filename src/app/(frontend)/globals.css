@@ -184,6 +184,41 @@
   }
 }
 
+@utility slanted {
+  isolation: isolate;
+
+  &::before,
+  &:is(:focus-visible, [data-focused])::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+  }
+
+  &::before {
+    inset: 0;
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+    transition: inherit;
+  }
+
+  &:is(:focus-visible, [data-focused])::after {
+    inset: -6px;
+    background: var(--focus-color, var(--accent));
+    clip-path: polygon(
+      evenodd,
+      calc(var(--slant) + 1.5px) 0,
+      100% 0,
+      100% 100%,
+      -2px 100%,
+      calc(var(--slant) + 1.5px) 0,
+      calc(var(--slant) + 3px) 2px,
+      1px calc(100% - 2px),
+      calc(100% - 2px) calc(100% - 2px),
+      calc(100% - 2px) 2px,
+      calc(var(--slant) + 3px) 2px
+    );
+  }
+}
+
 @utility link-icon-motion {
   & svg {
     --icon-fly-x: 1;
@@ -236,15 +271,9 @@
 @utility glass-band {
   background-color: color-mix(in srgb, var(--ground) 15%, transparent);
   backdrop-filter: blur(16px) saturate(1.5);
-  opacity: 0;
   transition: opacity 0.9s ease 0.4s;
 
-  :root[data-loaded] & {
-    opacity: 1;
-  }
-
   @media (scripting: none), (prefers-reduced-motion: reduce) {
-    opacity: 1;
     transition: none;
   }
 }
@@ -332,7 +361,11 @@
 :root {
   --load-progress-duration: 15s;
 
-  --ground: var(--color-fold);
+  --ground: var(--color-shirt);
+  --ink: var(--color-graphite);
+  --ink-soft: #545e5a;
+  --accent: var(--color-fold);
+  --line: rgb(28 35 33 / 0.14);
   --spark: var(--color-mandarin);
   --footer-ground: var(--color-fold-deep);
 
@@ -343,87 +376,18 @@
   --mark-fold-shadow: var(--color-fold);
 }
 
-:root:not([data-theme="dark"], :not([data-subpage])[data-header-on-footer]):is(
-    [data-section="skills"],
-    [data-section="experience"],
-    [data-section="contact"],
-    [data-subpage]
-  ) {
+:root:not([data-theme="dark"]) {
   @apply mark-graphite;
 }
 
-:root:is([data-section="skills"], [data-section="experience"], [data-section="contact"], [data-subpage]) {
-  --ink: var(--color-graphite);
-}
-
-:root[data-section="case-studies"] {
-  --ground: var(--color-denim);
-  --accent: var(--color-crest);
-}
-
-:root[data-section="contact"] {
-  --ground: var(--color-fold-light);
-  --ink-soft: #2f4a40;
-  --accent: var(--color-fold-deep);
-  --line: rgb(28 35 33 / 0.18);
-}
-
-:root[data-section="experience"] {
-  --ground: #e6eae4;
-}
-
-:root:is([data-section="skills"], [data-section="experience"], [data-subpage]) {
-  --ink-soft: #545e5a;
-  --accent: var(--color-fold);
-  --line: rgb(28 35 33 / 0.14);
-}
-
-:root:is([data-section="skills"], [data-subpage]) {
-  --ground: var(--color-shirt);
-}
-
 :root[data-theme="dark"] {
-  --ground: #071a4a;
+  --ground: #0a1216;
   --ink: var(--color-ice);
   --ink-soft: rgb(228 238 241 / 0.72);
-  --accent: var(--color-fold-light);
+  --accent: var(--color-glacier);
   --line: rgb(228 238 241 / 0.16);
   --spark: var(--color-glacier);
   --footer-ground: #03100f;
-}
-
-:root[data-theme="dark"][data-section="contact"] {
-  --ground: #072a31;
-}
-
-:root[data-theme="dark"][data-section="case-studies"] {
-  --ground: #0a1446;
-  --accent: var(--color-crest);
-}
-
-:root[data-theme="dark"][data-section="experience"] {
-  --ground: #050c1c;
-}
-
-:root[data-theme="dark"]:is([data-section="skills"], [data-section="experience"], [data-subpage]) {
-  --accent: var(--color-glacier);
-}
-
-:root[data-theme="dark"]:is([data-section="skills"], [data-subpage]) {
-  --ground: #0a1216;
-}
-
-/* Keep last: the header-on-footer rules must override the section blocks above. */
-:root,
-:root:not([data-subpage])[data-theme][data-header-on-footer] {
-  --ink: var(--color-shirt);
-  --ink-soft: rgb(240 239 234 / 0.74);
-  --accent: var(--color-fold-light);
-  --line: rgb(240 239 234 / 0.2);
-}
-
-:root:not([data-subpage])[data-theme][data-header-on-footer] {
-  --ground: var(--footer-ground);
 }
 
 @layer base {
@@ -490,29 +454,6 @@
 
   body {
     @apply bg-ground font-body text-body text-ink antialiased;
-    transition:
-      background-color 0.7s ease,
-      color 0.7s ease;
-  }
-
-  @supports (animation-timeline: view()) {
-    body {
-      background-color: color-mix(in oklab, var(--ground), var(--footer-ground) calc(var(--footer-mix) * 100%));
-    }
-  }
-
-  :root[data-footer-near] body {
-    transition: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    body {
-      transition: none;
-    }
-  }
-
-  :root[data-theme-switching] body {
-    transition: none;
   }
 
   body::after {
@@ -535,8 +476,12 @@
 
 /* Unlayered, so the focus outline also wins over component utilities such as `outline-none`. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-color, var(--accent));
   outline-offset: 4px;
+}
+
+.slanted:focus-visible {
+  outline: none;
 }
 
 @keyframes icon-fly-through {

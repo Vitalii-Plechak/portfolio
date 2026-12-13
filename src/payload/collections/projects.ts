@@ -2,7 +2,7 @@ import type { CollectionConfig } from "payload";
 
 import { createCollectionRevalidateHooks } from "@/lib/revalidate-cache-tag-hooks";
 
-import { periodFields } from "../period-fields";
+import { createPeriodFields } from "../period-fields";
 
 export const Projects: CollectionConfig = {
   slug: "projects",
@@ -13,8 +13,8 @@ export const Projects: CollectionConfig = {
   fields: [
     { name: "position", type: "relationship", relationTo: "positions", required: true },
     { name: "name", type: "text", required: true },
-    ...periodFields,
-    { name: "industry", type: "text", required: true },
+    ...createPeriodFields({ isStartRequired: false }),
+    { name: "industry", type: "text" },
     { name: "role", type: "text", required: true },
     {
       name: "workItems",

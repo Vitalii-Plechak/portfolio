@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { BrandMark } from "@/components/ui/brand-mark";
 import {
@@ -8,7 +8,7 @@ import {
   ELEVATION_PROFILE_LINE_PATH,
   ELEVATION_PROFILE_VIEW_BOX,
 } from "@/lib/elevation-profile";
-import { markPageLoaded } from "@/lib/page-loaded";
+import { clearPageLoaded, markPageLoaded, restorePageLoaded } from "@/lib/page-loaded";
 import { isReducedMotion } from "@/lib/reduced-motion";
 
 const FADE_OUT_TIMING: KeyframeAnimationOptions = { duration: 200, easing: "ease", fill: "forwards" };
@@ -56,6 +56,12 @@ export function PageLoader() {
   const loaderRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<SVGSVGElement>(null);
+
+  useLayoutEffect(() => {
+    restorePageLoaded();
+
+    return clearPageLoaded;
+  }, []);
 
   useEffect(() => {
     const loader = loaderRef.current;

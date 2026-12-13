@@ -12,7 +12,7 @@ export async function getCaseStudies() {
     sort: "_order",
     depth: 0,
     pagination: false,
-    select: { title: true, titleHighlight: true, slug: true, excerpt: true },
+    select: { title: true, slug: true, excerpt: true },
   });
 
   return docs;

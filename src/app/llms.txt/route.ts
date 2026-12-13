@@ -39,8 +39,8 @@ export async function GET() {
     "## Case studies",
     "",
     ...caseStudies.map(
-      ({ slug, title, titleHighlight, excerpt }) =>
-        `- [${[title, titleHighlight].filter(Boolean).join(" ")}](${env.siteOrigin}/case-studies/${slug}): ${toPlainLine(excerpt)}`,
+      ({ slug, title, excerpt }) =>
+        `- [${toPlainLine(title)}](${env.siteOrigin}/case-studies/${slug}): ${toPlainLine(excerpt)}`,
     ),
     "",
     "## Contact",

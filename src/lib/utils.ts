@@ -1,10 +1,5 @@
-import { createCn } from "cn/config";
+import { createCn } from "cn/engine";
 
-export const cn = createCn({
-  extend: {
-    theme: {
-      text: ["display", "h1", "h2", "h3", "h4", "h5", "h6", "lead", "body", "small", "label"],
-      ease: ["overshoot", "emphasized"],
-    },
-  },
-});
+import tables from "./cn-tables";
+
+export const cn = createCn(tables);

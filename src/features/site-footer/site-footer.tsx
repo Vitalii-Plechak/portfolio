@@ -5,11 +5,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { BASE_LOCATION } from "@/lib/base-location";
 import { getSiteSettings } from "@/lib/get-site-settings";
 
-import { FooterState } from "./footer-state";
 import { FooterWordmark } from "./footer-wordmark";
 import { getCopyrightYear } from "./get-copyright-year";
-
-import "./site-footer.css";
 
 const LINK_CLASS_NAME = buttonVariants({ variant: "link" });
 
@@ -31,12 +28,12 @@ export async function SiteFooter() {
 
   return (
     <footer
-      className="site-footer relative z-6 bg-footer-ground pt-section text-shirt [--accent:var(--color-shirt)]
-        [--ground:var(--color-fold-deep)] [--ink-soft:rgb(240_239_234/0.7)] [--ink:var(--color-fold-light)]
-        [--line:rgb(154_216_189/0.22)] [--wordmark-hot:224_243_84] [--wordmark-rest:154_216_189]
-        supports-[animation-timeline:view()]:bg-transparent max-md:pt-16 dark:[--wordmark-hot:110_214_255]"
+      id="site-footer"
+      className="relative z-6 bg-footer-ground pt-section text-shirt [--accent:var(--color-shirt)]
+        [--ground:var(--color-fold-deep)] [--ink-soft:rgb(240_239_234/0.76)] [--ink:var(--color-fold-light)]
+        [--line:rgb(154_216_189/0.22)] [--wordmark-hot:224_243_84] [--wordmark-rest:154_216_189] max-md:pt-16
+        dark:[--wordmark-hot:110_214_255]"
     >
-      <FooterState />
       <div className="mx-auto w-content">
         <div className="grid grid-cols-2 border-y border-line max-md:grid-cols-1">
           <div
@@ -45,7 +42,13 @@ export async function SiteFooter() {
           >
             <p className="max-w-[20ch] font-display text-h1 [font-variation-settings:'wdth'_78,'opsz'_72]">{pitch}</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants()}>
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants()}
+                data-focus-target
+              >
                 Book a call
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>

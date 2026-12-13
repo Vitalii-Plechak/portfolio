@@ -6,8 +6,9 @@ import { CharacterStage } from "@/features/character/character-stage";
 import { Contact } from "@/features/contact/contact";
 import { Experience } from "@/features/experience/experience";
 import { Hero } from "@/features/hero/hero";
+import { HomePalette } from "@/features/home-palette/home-palette";
+import { NightSky } from "@/features/night-sky/night-sky";
 import { PageLoader } from "@/features/page-loader/page-loader";
-import { SectionNavigation } from "@/features/section-navigation/section-navigation";
 import { Skills } from "@/features/skills/skills";
 
 export const metadata: Metadata = {
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <HomePalette />
+      <NightSky />
       <PageLoader />
       <Hero>
         <CharacterPortrait outfit="casual" />
@@ -28,7 +31,6 @@ export default function HomePage() {
       <Experience />
       <CaseStudies />
       <Contact />
-      <SectionNavigation />
     </>
   );
 }

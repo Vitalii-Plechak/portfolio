@@ -7,6 +7,7 @@ export function BookCallBadge() {
       <a
         href="#contact"
         aria-label="Book a call"
+        data-focus-target
         className="relative grid size-37 place-items-center rounded-full bg-spark text-fold-deep transition-transform
           duration-300 ease-overshoot hover:scale-105 hover:-rotate-6 motion-reduce:hover:transform-none max-md:size-30
           dark:text-abyss dark:shadow-[0_0_48px_rgb(95_211_243/0.35)]"

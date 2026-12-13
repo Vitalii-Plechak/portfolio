@@ -1,5 +1,9 @@
 import type { Field } from "payload";
 
+import { toPlainLine } from "@/lib/to-plain-line";
+
+type SlugSource = string | Parameters<typeof toPlainLine>[0];
+
 export function slugify(text: string) {
   return text
     .normalize("NFKD")
@@ -22,8 +26,13 @@ export function createSlugField(sourceFieldName: string): Field {
     hooks: {
       beforeValidate: [
         ({ value, siblingData }) => {
-          const source = siblingData[sourceFieldName];
-          return value || (typeof source === "string" ? slugify(source) : value);
+          const source: SlugSource | undefined = siblingData[sourceFieldName];
+
+          if (value || !source) {
+            return value;
+          }
+
+          return slugify(typeof source === "string" ? source : toPlainLine(source));
         },
       ],
     },
