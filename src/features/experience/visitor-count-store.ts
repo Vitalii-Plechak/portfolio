@@ -51,9 +51,8 @@ export async function markVisitOnce() {
     return;
   }
   isMarkInFlight = true;
-  const newTotal = await markVisitor().finally(() => {
-    isMarkInFlight = false;
-  });
+  const newTotal = await markVisitor().catch(() => undefined);
+  isMarkInFlight = false;
   if (newTotal === undefined) {
     return;
   }

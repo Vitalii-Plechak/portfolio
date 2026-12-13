@@ -32,7 +32,7 @@ export function Scrollbar() {
     const track = trackRef.current;
     const thumbRail = thumbRailRef.current;
 
-    if (!track || !thumbRail) {
+    if (!track || !thumbRail || !track.checkVisibility()) {
       return;
     }
 
@@ -107,7 +107,8 @@ export function Scrollbar() {
       onPointerDown={jumpToPointer}
       className={cn(
         `group fixed inset-y-2 right-0 z-50 w-4.5 touch-none opacity-0 transition-opacity duration-450
-        not-supports-[animation-timeline:scroll()]:hidden hover:opacity-100 motion-reduce:transition-none`,
+        not-supports-[animation-timeline:scroll()]:hidden not-pointer-fine:hidden hover:opacity-100
+        motion-reduce:transition-none`,
         (isScrolling || thumbDrag) && "opacity-100",
       )}
     >
