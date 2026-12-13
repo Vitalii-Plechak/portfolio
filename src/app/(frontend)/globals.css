@@ -402,12 +402,14 @@
   }
 
   @supports (animation-timeline: scroll()) {
-    html {
-      scrollbar-width: none;
-    }
+    @media (pointer: fine) {
+      html {
+        scrollbar-width: none;
+      }
 
-    html::-webkit-scrollbar {
-      display: none;
+      html::-webkit-scrollbar {
+        display: none;
+      }
     }
   }
 

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { BrandMark } from "@/components/ui/brand-mark";
+import { useIsHydrating } from "@/hooks/use-is-hydrating";
 import {
   ELEVATION_PROFILE_AREA_PATH,
   ELEVATION_PROFILE_LINE_PATH,
@@ -12,16 +13,6 @@ import { clearPageLoaded, markPageLoaded, restorePageLoaded } from "@/lib/page-l
 import { isReducedMotion } from "@/lib/reduced-motion";
 
 const FADE_OUT_TIMING: KeyframeAnimationOptions = { duration: 200, easing: "ease", fill: "forwards" };
-
-const subscribeToNothing = () => () => {};
-
-function useIsHydrating() {
-  return useSyncExternalStore(
-    subscribeToNothing,
-    () => false,
-    () => true,
-  );
-}
 
 function waitForWindowLoad() {
   return new Promise<void>((resolve) => {

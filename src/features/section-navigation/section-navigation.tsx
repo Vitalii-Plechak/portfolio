@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
 
 import { useActiveSection } from "@/hooks/use-active-section";
+import { useIsHydrating } from "@/hooks/use-is-hydrating";
 import {
   ELEVATION_PROFILE_AREA_PATH,
   ELEVATION_PROFILE_LINE_PATH,
@@ -25,7 +26,10 @@ const PROFILE_SETTLED_DISTANCE = 0.002;
 const PROFILE_LAYER = "absolute inset-x-0 top-0 h-8.5 w-full overflow-visible";
 
 export function SectionNavigation() {
-  return usePathname() === "/" ? <SectionNavigationBar /> : null;
+  const pathname = usePathname();
+  const isHydrating = useIsHydrating();
+
+  return !isHydrating && pathname === "/" ? <SectionNavigationBar /> : null;
 }
 
 function SectionNavigationBar() {

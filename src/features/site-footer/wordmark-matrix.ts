@@ -10,8 +10,6 @@ const HEAT_FADE_PER_SECOND = 1.4;
 const RIPPLE_SPEED = 520;
 const RIPPLE_LIFETIME = 2.4;
 const RIPPLE_WIDTH = 46;
-const INTRO_MS = 2000;
-const POINTER_IDLE_MS = 3000;
 const STILL_FRAME_SECONDS = 99;
 
 function readPalette(canvas: HTMLCanvasElement): Palette {
@@ -140,7 +138,6 @@ export async function mountWordmark(canvas: HTMLCanvasElement, name: string) {
   let width = 0;
   let height = 0;
   let isVisible = false;
-  let activeUntil = 0;
   let lastFrame = 0;
   let frameRequest = 0;
 
@@ -215,14 +212,12 @@ export async function mountWordmark(canvas: HTMLCanvasElement, name: string) {
     frameRequest = 0;
     draw(now);
 
-    if (isVisible && now < activeUntil) {
+    if (isVisible && !isReducedMotion) {
       frameRequest = requestAnimationFrame(renderFrame);
     }
   }
 
-  function wake(durationMs: number) {
-    activeUntil = Math.max(activeUntil, performance.now() + durationMs);
-
+  function requestFrame() {
     if (isVisible && !frameRequest) {
       frameRequest = requestAnimationFrame(renderFrame);
     }
@@ -244,7 +239,6 @@ export async function mountWordmark(canvas: HTMLCanvasElement, name: string) {
       (event) => {
         readPointer(event);
         pointer.isInside = true;
-        wake(POINTER_IDLE_MS);
       },
       { signal },
     );
@@ -252,7 +246,6 @@ export async function mountWordmark(canvas: HTMLCanvasElement, name: string) {
       "pointerleave",
       () => {
         pointer.isInside = false;
-        wake(POINTER_IDLE_MS / 2);
       },
       { signal },
     );
@@ -261,7 +254,6 @@ export async function mountWordmark(canvas: HTMLCanvasElement, name: string) {
       (event) => {
         readPointer(event);
         ripples.push({ x: pointer.x, y: pointer.y, startedAt: performance.now() / 1000 });
-        wake(RIPPLE_LIFETIME * 1000);
       },
       { signal },
     );
@@ -269,15 +261,15 @@ export async function mountWordmark(canvas: HTMLCanvasElement, name: string) {
 
   const resizeObserver = new ResizeObserver(() => {
     build();
-    wake(0);
+    requestFrame();
   });
   const visibilityObserver = new IntersectionObserver(([entry]) => {
     isVisible = entry.isIntersecting;
-    wake(isReducedMotion ? 0 : INTRO_MS);
+    requestFrame();
   });
   const themeObserver = new MutationObserver(() => {
     palette = readPalette(canvas);
-    wake(0);
+    requestFrame();
   });
 
   build();
