@@ -134,7 +134,7 @@
     "prettier-plugin-classnames": "^0.10.5",
     "prettier-plugin-merge": "^0.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "puppeteer-core": "^25.19.0",
+    "puppeteer-core": "^26.1.0",
     "secretlint": "^14.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
