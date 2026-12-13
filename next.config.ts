@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   agentRules: false,
-  experimental: { globalNotFound: true },
+  experimental: { globalNotFound: true, agentUpgrade: false },
   async rewrites() {
     return {
       beforeFiles: [
