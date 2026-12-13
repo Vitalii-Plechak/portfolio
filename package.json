@@ -97,6 +97,8 @@
     "@payloadcms/next": "3.94.2",
     "@payloadcms/richtext-lexical": "3.94.2",
     "@payloadcms/storage-vercel-blob": "3.94.2",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "botid": "^1.5.14",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",

@@ -13,9 +13,16 @@ const LINK_CLASS = "font-bold underline underline-offset-4 hover:text-accent";
 const CARD_CLASS = "border-t-2 border-ink pt-6.5";
 const CARD_TITLE_CLASS = "[font-variation-settings:'wdth'_80]";
 
-function CaseStudyLink({ slug }: { slug: string }) {
+function CaseStudyLink({ slug, titleId }: { slug: string; titleId: string }) {
+  const linkId = `${titleId}-link`;
+
   return (
-    <Link href={`/case-studies/${slug}`} className={`${LINK_CLASS} mt-6 inline-block`}>
+    <Link
+      id={linkId}
+      href={`/case-studies/${slug}`}
+      aria-labelledby={`${linkId} ${titleId}`}
+      className={`${LINK_CLASS} mt-6 inline-block`}
+    >
       Read the case study
     </Link>
   );
@@ -48,10 +55,10 @@ export function CompanyPage({
           {caseStudies.map(({ slug: caseStudySlug, title }) => (
             <li key={caseStudySlug} className={CARD_CLASS}>
               <p className={EYEBROW_CLASS}>Case study</p>
-              <h2 className={`mt-3 ${CARD_TITLE_CLASS}`}>
+              <h2 id={`case-study-${caseStudySlug}-title`} className={`mt-3 ${CARD_TITLE_CLASS}`}>
                 <RichText data={title} converters={INLINE_MARKS_CONVERTERS} disableContainer />
               </h2>
-              <CaseStudyLink slug={caseStudySlug} />
+              <CaseStudyLink slug={caseStudySlug} titleId={`case-study-${caseStudySlug}-title`} />
             </li>
           ))}
         </ul>
@@ -60,7 +67,9 @@ export function CompanyPage({
         <ol className="mt-14 grid max-w-232 gap-14">
           {projects.map(({ id, name, period, industry, role, workItems, stackTools, caseStudySlug }) => (
             <li key={id} className={CARD_CLASS}>
-              <h2 className={CARD_TITLE_CLASS}>{name}</h2>
+              <h2 id={`project-${id}-title`} className={CARD_TITLE_CLASS}>
+                {name}
+              </h2>
               <p className="mt-3 text-ink-soft">{joinDetails([period, industry, role])}</p>
               <ul className="mt-5 list-disc space-y-1 pl-5">
                 {workItems.map((item) => (
@@ -74,7 +83,7 @@ export function CompanyPage({
                   </li>
                 ))}
               </ul>
-              {caseStudySlug && <CaseStudyLink slug={caseStudySlug} />}
+              {caseStudySlug && <CaseStudyLink slug={caseStudySlug} titleId={`project-${id}-title`} />}
             </li>
           ))}
         </ol>

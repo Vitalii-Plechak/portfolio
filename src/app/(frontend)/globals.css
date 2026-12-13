@@ -297,6 +297,19 @@
   }
 }
 
+@utility animate-header-entrance {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.9s ease var(--header-entrance-delay, 0s),
+      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--header-entrance-delay, 0s);
+
+    :root:has([data-page-loader]) & {
+      opacity: 0;
+      translate: 0 -12px;
+    }
+  }
+}
+
 @utility animate-load-progress {
   animation: clip-reveal var(--load-progress-duration) cubic-bezier(0.1, 1, 0.2, 0.9) both;
 }
@@ -329,7 +342,7 @@
 
 @keyframes title-pop {
   from {
-    color: color-mix(in srgb, var(--ink) 45%, transparent);
+    color: color-mix(in srgb, var(--ink) 60%, transparent);
   }
 }
 

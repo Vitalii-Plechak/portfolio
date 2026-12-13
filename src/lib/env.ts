@@ -53,6 +53,9 @@ export const env = {
   get isProduction() {
     return process.env.NODE_ENV === "production";
   },
+  get isVercelDeployment() {
+    return Boolean(readEnv().VERCEL_ENV);
+  },
   get databaseUrl() {
     return readEnv().DATABASE_URL;
   },

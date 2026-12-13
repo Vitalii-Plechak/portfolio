@@ -28,14 +28,21 @@ export function SiteHeader() {
           <Link href="/#hero" aria-label="Vitalii Plechak, home" data-logo-mark>
             <BrandMark className="block h-auto w-11.5" />
           </Link>
-          <nav aria-label="Primary" className="flex gap-6.5 text-base leading-none font-semibold max-md:hidden">
+          <nav
+            aria-label="Primary"
+            className="flex animate-header-entrance gap-6.5 text-base leading-none font-semibold
+              [--header-entrance-delay:0.1s] max-md:hidden"
+          >
             {PRIMARY_LINKS.map(({ href, label }) => (
               <Link key={href} href={href} className={buttonVariants({ variant: "link", className: "py-2" })}>
                 {label}
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-4.5 max-md:gap-1.5">
+          <div
+            className="ml-auto flex animate-header-entrance items-center gap-4.5 [--header-entrance-delay:0.2s]
+              max-md:gap-1.5"
+          >
             <ThemeToggle />
             <Link href="/#contact" className={buttonVariants()} data-focus-target>
               Book a call
