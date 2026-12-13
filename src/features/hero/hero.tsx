@@ -83,10 +83,10 @@ export async function Hero({ children }: { children?: React.ReactNode }) {
         <NameWord word={lastName} delay="0.1s" className="md:col-start-3 md:justify-self-start" />
       </h1>
       <p
-        className="z-10 mt-14 animate-hero-entrance text-center font-serif text-[clamp(40px,5.6vw,96px)] leading-none
+        className="z-10 mt-14 animate-hero-entrance text-center font-serif text-[clamp(50px,5.6vw,96px)] leading-none
           font-medium text-shirt italic [--hero-entrance-delay:0.3s]
           [text-shadow:0_0_6px_var(--color-fold-deep),0_0_18px_var(--color-fold-deep),0_2px_28px_var(--color-fold-deep)]
-          max-md:mt-5.5 max-md:text-[40px]"
+          max-md:mt-5.5 max-md:text-[40px] md:portrait:mt-32"
       >
         <RichText data={role} converters={INLINE_MARKS_CONVERTERS} disableContainer />
       </p>
