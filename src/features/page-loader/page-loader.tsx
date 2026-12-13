@@ -89,6 +89,7 @@ export function PageLoader() {
     <div
       ref={loaderRef}
       aria-hidden="true"
+      data-page-loader
       className="fixed inset-0 z-60 flex animate-fallback-exit flex-col items-center justify-center gap-10 bg-shirt
         text-fold dark:bg-[#0a1216] dark:text-fold-light noscript:hidden"
     >

@@ -10,6 +10,8 @@ import { env } from "@/lib/env";
 import { FONT_VARIABLES } from "@/lib/fonts";
 import { getSiteIdentity } from "@/lib/get-site-identity";
 import { getSiteSettings } from "@/lib/get-site-settings";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import "./globals.css";
 
@@ -32,6 +34,12 @@ export default function FrontendLayout({ children }: LayoutProps<"/">) {
         {env.webMcpOriginTrialToken && <meta httpEquiv="origin-trial" content={env.webMcpOriginTrialToken} />}
       </head>
       <body>
+        {env.isVercelDeployment && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
         <ThemeProvider attribute="data-theme" storageKey="theme">
           <SkipToContent href="#main" />
           <SiteHeader />
