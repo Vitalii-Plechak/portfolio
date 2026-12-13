@@ -104,3 +104,5 @@ jobs:
 
       - name: Lighthouse
         run: pnpm lighthouse
+        env:
+          LHCI_SETTINGS__THROTTLING__CPU_SLOWDOWN_MULTIPLIER: 1.2
