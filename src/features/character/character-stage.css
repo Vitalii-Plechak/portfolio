@@ -127,9 +127,12 @@
 
 .character-canvas {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  left: 50%;
   height: 100%;
+  min-width: 100%;
+  aspect-ratio: 16 / 25;
+  translate: -50% 0;
   opacity: 0;
   transform: translateY(var(--character-lift, 0px));
   transition: opacity 0.4s ease;
