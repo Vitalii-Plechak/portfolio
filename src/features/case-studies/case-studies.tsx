@@ -14,33 +14,29 @@ const READABLE_WIDTH_CLASS = "md:max-w-3/5";
 
 export async function CaseStudies() {
   const [{ caseStudies: tab }, caseStudies] = await Promise.all([getHomePage(), getCaseStudies()]);
-  const { titleLead, titleEmphasis, lede, finishedProjectCount, countNote } = tab;
+  const { title: sectionTitle, lede, finishedProjectCount, countNote } = tab;
 
   return (
     <section
       id="case-studies"
       aria-labelledby="case-studies-title"
-      className="relative min-h-svh overflow-clip pt-35 pb-27.5 max-md:flex max-md:flex-col md:pb-[65svh]"
+      className="relative min-h-svh overflow-clip pt-35 pb-27.5 max-md:flex max-md:flex-col
+        md:min-h-[calc(90svh+min(80svh,46.4vw)-3.5rem)] md:pb-[65svh]"
     >
       <div className="relative z-4 mx-auto w-content">
-        <SectionTitle
-          id="case-studies-title"
-          lead={titleLead}
-          emphasis={titleEmphasis}
-          className={READABLE_WIDTH_CLASS}
-        />
+        <SectionTitle id="case-studies-title" title={sectionTitle} className={READABLE_WIDTH_CLASS} />
         <div className={cn("mt-12 grid gap-14", READABLE_WIDTH_CLASS)}>
-          <p className="max-w-[30ch] text-lead text-ink-soft">{lede}</p>
-          {caseStudies.map(({ id, title, titleHighlight, slug, excerpt }) => (
+          <p className="text-lead text-ink-soft">{lede}</p>
+          {caseStudies.map(({ id, title, slug, excerpt }) => (
             <article key={id} className="border-t-2 border-ink pt-6.5">
-              <h3 className="text-h2 leading-none [font-variation-settings:'wdth'_80]">
-                {title}{" "}
-                {titleHighlight && (
-                  <span className="animate-title-pop [--pop-color:var(--accent)]">{titleHighlight}</span>
-                )}
+              <h3
+                className="text-h2 leading-none [font-variation-settings:'wdth'_80] [&_span.font-bold]:animate-title-pop
+                  [&_span.font-bold]:[--pop-color:var(--accent)]"
+              >
+                <RichText data={title} converters={INLINE_MARKS_CONVERTERS} disableContainer />
               </h3>
               <div
-                className="mt-6.5 grid grid-cols-1 gap-6.5 text-ink-soft md:grid-cols-2 [&_span.font-bold]:font-semibold
+                className="mt-6.5 space-y-6.5 text-ink-soft [&_span.font-bold]:font-semibold
                   [&_span.font-bold]:text-ink"
               >
                 <RichText data={excerpt} converters={PARAGRAPH_CONVERTERS} disableContainer />

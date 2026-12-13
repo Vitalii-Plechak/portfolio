@@ -11,6 +11,7 @@ const SHOULDER: Point = { x: 22, y: 20 };
 const ELBOW: Point = { x: 23, y: 29 };
 const HAND: Point = { x: 29, y: 33 };
 const POLE_TIP: Point = { x: 36, y: 68 };
+const LAMP: Point = { x: 28.6, y: 4.4 };
 
 const JOINT_PIVOTS: Record<AvatarJoint, Point> = {
   torso: HIP,
@@ -20,6 +21,7 @@ const JOINT_PIVOTS: Record<AvatarJoint, Point> = {
   farKnee: KNEE,
   nearArm: SHOULDER,
   farArm: SHOULDER,
+  headlamp: LAMP,
 };
 
 const SIDE_COLORS: Record<
@@ -105,6 +107,32 @@ function Head() {
       <circle cx="25" cy="8.2" r="0.85" fill="#241a15" />
       <line x1="23.4" y1="6.2" x2="26.2" y2="6.4" stroke="#2b1d16" strokeWidth="0.9" strokeLinecap="round" />
       <line x1="24.4" y1="12" x2="26" y2="12" stroke="#b98a68" strokeWidth="0.6" strokeLinecap="round" />
+      <Headlamp />
+    </g>
+  );
+}
+
+function Headlamp() {
+  return (
+    <g className="scene-headlamp">
+      <defs>
+        <radialGradient id="headlamp-beam" cx={LAMP.x} cy={LAMP.y} r="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff3d1" stopOpacity="0.5" />
+          <stop offset="0.6" stopColor="#fff3d1" stopOpacity="0.2" />
+          <stop offset="1" stopColor="#fff3d1" stopOpacity="0" />
+        </radialGradient>
+        <filter id="headlamp-soften" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="1.6" />
+        </filter>
+      </defs>
+      <g data-joint="headlamp" fill="url(#headlamp-beam)" filter="url(#headlamp-soften)">
+        <path d={`M${LAMP.x} ${LAMP.y} L136 70 H62 z`} />
+        <path d={`M${LAMP.x} ${LAMP.y} L114 70 H84 z`} />
+        <ellipse cx="99" cy="70" rx="38" ry="3" />
+      </g>
+      <path d="M16.4 6.4 q5 -2.4 10.8 -2.2" fill="none" stroke="#1c2321" strokeWidth="1.3" strokeLinecap="round" />
+      <rect x="26" y="2.9" width="2.8" height="2.8" rx="0.7" fill="#2e3835" />
+      <circle cx={LAMP.x} cy={LAMP.y} r="1" fill="#fff8e4" />
     </g>
   );
 }

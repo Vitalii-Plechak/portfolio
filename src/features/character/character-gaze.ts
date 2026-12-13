@@ -17,10 +17,21 @@ const BLINK_SECONDS = 0.16;
 const FIRST_BLINK_SECONDS = 1.5;
 const DOUBLE_BLINK_CHANCE = 0.2;
 const DOUBLE_BLINK_GAP_SECONDS = 0.12;
-const BLINK_GAP_SECONDS = { min: 2.4, spread: 3.2 };
+const BLINK_GAP_SECONDS = { min: 2.4, max: 5.6 };
+const IDLE_SMILE = { resting: 0.15, lookBoost: 0.2, pulseBoost: 0.3 };
+const SMILE_PULSE_SECONDS = 2.4;
+const FIRST_SMILE_PULSE_SECONDS = 6;
+const SMILE_PULSE_GAP_SECONDS = { min: 8, max: 15 };
+const SMILE_SQUINT_RATIO = 0.15;
+const SMILE_BROW_RAISE_RATIO = 0.2;
+const NOD_SECONDS = 0.9;
+const NOD_DIPS = 2;
+const NOD_PITCH_RADIANS = -0.16;
+const FACE_MORPHS = ["blink_L", "blink_R", "lidLookDown", "smile", "browUp"] as const;
 const IDENTITY = new Quaternion();
 const headTurn = new Quaternion();
 const neckTurn = new Quaternion();
+const nodTurn = new Quaternion();
 const eyeTurn = new Quaternion();
 const worldEyeTurn = new Quaternion();
 const parentRotation = new Quaternion();
@@ -28,11 +39,18 @@ const eyeLocalTurn = new Quaternion();
 const turnAngles = new Euler();
 const NO_LOOK = { x: 0, y: 0 };
 
+type FaceMorph = (typeof FACE_MORPHS)[number];
+
 type FaceMesh = {
   influences: number[];
-  blinkLeft: number;
-  blinkRight: number;
-  lidLookDown: number;
+  mixerInfluences: number[];
+  morphIndices: Partial<Record<FaceMorph, number>>;
+};
+
+type Swell = {
+  seconds: number;
+  firstAt: number;
+  measureGap: () => number;
 };
 
 function findFaceMesh(node: Object3D): FaceMesh | null {
@@ -41,15 +59,42 @@ function findFaceMesh(node: Object3D): FaceMesh | null {
     morphTargetInfluences: number[];
   }>;
 
-  if (!morphTargetDictionary || !morphTargetInfluences || !("blink_L" in morphTargetDictionary)) {
+  if (!morphTargetDictionary || !morphTargetInfluences) {
     return null;
   }
 
-  return {
-    influences: morphTargetInfluences,
-    blinkLeft: morphTargetDictionary.blink_L,
-    blinkRight: morphTargetDictionary.blink_R,
-    lidLookDown: morphTargetDictionary.lidLookDown ?? -1,
+  const morphIndices = Object.fromEntries(
+    FACE_MORPHS.flatMap((morph) => (morph in morphTargetDictionary ? [[morph, morphTargetDictionary[morph]]] : [])),
+  );
+
+  return Object.keys(morphIndices).length > 0
+    ? { influences: morphTargetInfluences, mixerInfluences: [...morphTargetInfluences], morphIndices }
+    : null;
+}
+
+function createSwell({ seconds, firstAt, measureGap }: Swell) {
+  let startedAt = -1;
+  let nextAt = firstAt;
+
+  return function measure(elapsedSeconds: number) {
+    if (startedAt < 0 && elapsedSeconds >= nextAt) {
+      startedAt = elapsedSeconds;
+    }
+
+    if (startedAt < 0) {
+      return 0;
+    }
+
+    const progress = (elapsedSeconds - startedAt) / seconds;
+
+    if (progress < 1) {
+      return Math.sin(progress * Math.PI);
+    }
+
+    startedAt = -1;
+    nextAt = elapsedSeconds + measureGap();
+
+    return 0;
   };
 }
 
@@ -69,11 +114,24 @@ export function createGaze(model: Object3D, canvas: HTMLCanvasElement) {
     }
   });
 
-  const rests = [head, neck, ...eyes].flatMap((node) => (node ? { node, rest: node.quaternion.clone() } : []));
+  const mixerPoses = [head, neck, ...eyes].flatMap((node) => (node ? { node, pose: node.quaternion.clone() } : []));
   const pointer = { x: 0, y: 0, movedAt: -Infinity };
   const look = { x: 0, y: 0 };
-  const blink = { nextAt: FIRST_BLINK_SECONDS, startedAt: -1 };
+  const measureBlink = createSwell({
+    seconds: BLINK_SECONDS,
+    firstAt: FIRST_BLINK_SECONDS,
+    measureGap: () =>
+      Math.random() < DOUBLE_BLINK_CHANCE
+        ? DOUBLE_BLINK_GAP_SECONDS
+        : MathUtils.randFloat(BLINK_GAP_SECONDS.min, BLINK_GAP_SECONDS.max),
+  });
+  const measureSmilePulse = createSwell({
+    seconds: SMILE_PULSE_SECONDS,
+    firstAt: FIRST_SMILE_PULSE_SECONDS,
+    measureGap: () => MathUtils.randFloat(SMILE_PULSE_GAP_SECONDS.min, SMILE_PULSE_GAP_SECONDS.max),
+  });
   let elapsedSeconds = 0;
+  let nodStartedAt = -Infinity;
   let isFollowing = false;
 
   function trackPointer(event: PointerEvent) {
@@ -112,6 +170,22 @@ export function createGaze(model: Object3D, canvas: HTMLCanvasElement) {
     head?.quaternion.multiply(headTurn);
   }
 
+  function measureNodProgress() {
+    return (elapsedSeconds - nodStartedAt) / NOD_SECONDS;
+  }
+
+  function nodHead() {
+    const progress = measureNodProgress();
+
+    if (progress >= 1) {
+      return;
+    }
+
+    const dip = Math.sin(progress * NOD_DIPS * Math.PI) ** 2 * (1 - progress);
+    nodTurn.setFromEuler(turnAngles.set(dip * NOD_PITCH_RADIANS, 0, 0));
+    head?.quaternion.multiply(nodTurn);
+  }
+
   function turnEyes() {
     eyeTurn.setFromEuler(turnAngles.set(look.y * EYE_PITCH_RANGE, look.x * EYE_YAW_RANGE, 0));
 
@@ -124,67 +198,88 @@ export function createGaze(model: Object3D, canvas: HTMLCanvasElement) {
     });
   }
 
-  function measureBlink() {
-    if (blink.startedAt < 0 && elapsedSeconds >= blink.nextAt) {
-      blink.startedAt = elapsedSeconds;
-    }
+  function raiseMorph(morph: FaceMorph, amount: number) {
+    for (const { influences, morphIndices } of faceMeshes) {
+      const index = morphIndices[morph];
 
-    if (blink.startedAt < 0) {
-      return 0;
-    }
-
-    const progress = (elapsedSeconds - blink.startedAt) / BLINK_SECONDS;
-
-    if (progress < 1) {
-      return Math.sin(progress * Math.PI);
-    }
-
-    const isDoubleBlink = Math.random() < DOUBLE_BLINK_CHANCE;
-    blink.startedAt = -1;
-    blink.nextAt =
-      elapsedSeconds +
-      (isDoubleBlink ? DOUBLE_BLINK_GAP_SECONDS : BLINK_GAP_SECONDS.min + Math.random() * BLINK_GAP_SECONDS.spread);
-
-    return 0;
-  }
-
-  function blendLids(blinkAmount: number, lookDownAmount: number, blend: (current: number, amount: number) => number) {
-    for (const { influences, blinkLeft, blinkRight, lidLookDown } of faceMeshes) {
-      influences[blinkLeft] = blend(influences[blinkLeft], blinkAmount);
-      influences[blinkRight] = blend(influences[blinkRight], blinkAmount);
-
-      if (lidLookDown >= 0) {
-        influences[lidLookDown] = blend(influences[lidLookDown], lookDownAmount);
+      if (index !== undefined) {
+        influences[index] = Math.max(influences[index], amount);
       }
     }
   }
 
-  function closeLids() {
-    blendLids(measureBlink(), Math.max(look.y, 0) * LID_LOOK_DOWN_RATIO, Math.max);
+  function readMorph(morph: FaceMorph) {
+    return faceMeshes.reduce((peak, { influences, morphIndices }) => {
+      const index = morphIndices[morph];
+
+      return index === undefined ? peak : Math.max(peak, influences[index]);
+    }, 0);
+  }
+
+  function smile() {
+    const idleSmile =
+      IDLE_SMILE.resting +
+      Math.hypot(look.x, look.y) * IDLE_SMILE.lookBoost +
+      measureSmilePulse(elapsedSeconds) * IDLE_SMILE.pulseBoost;
+    raiseMorph("smile", Math.min(idleSmile, 1));
+    const smileAmount = readMorph("smile");
+    raiseMorph("browUp", smileAmount * SMILE_BROW_RAISE_RATIO);
+
+    return smileAmount;
+  }
+
+  function closeLids(smileAmount: number) {
+    const lidAmount = Math.max(measureBlink(elapsedSeconds), smileAmount * SMILE_SQUINT_RATIO);
+    raiseMorph("blink_L", lidAmount);
+    raiseMorph("blink_R", lidAmount);
+    raiseMorph("lidLookDown", Math.max(look.y, 0) * LID_LOOK_DOWN_RATIO);
+  }
+
+  function rememberMixerPose() {
+    for (const { node, pose } of mixerPoses) {
+      pose.copy(node.quaternion);
+    }
+
+    for (const { influences, mixerInfluences } of faceMeshes) {
+      influences.forEach((influence, index) => {
+        mixerInfluences[index] = influence;
+      });
+    }
   }
 
   return {
     startFollowing() {
       isFollowing = true;
     },
+    nod() {
+      if (measureNodProgress() >= 1) {
+        nodStartedAt = elapsedSeconds;
+      }
+    },
     restore() {
-      for (const { node, rest } of rests) {
-        node.quaternion.copy(rest);
+      for (const { node, pose } of mixerPoses) {
+        node.quaternion.copy(pose);
       }
 
-      blendLids(0, 0, (_current, amount) => amount);
+      for (const { influences, mixerInfluences } of faceMeshes) {
+        mixerInfluences.forEach((influence, index) => {
+          influences[index] = influence;
+        });
+      }
     },
     apply(deltaSeconds: number) {
       elapsedSeconds += deltaSeconds;
+      rememberMixerPose();
 
       if (isFollowing) {
         easeLook(deltaSeconds);
         turnHeadAndNeck();
       }
 
+      nodHead();
       turnEyes();
 
-      closeLids();
+      closeLids(smile());
     },
     dispose() {
       window.removeEventListener("pointermove", trackPointer);

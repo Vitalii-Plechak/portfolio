@@ -1,34 +1,30 @@
 import type { CompanyPageModel } from "@/features/companies/company-page-model";
 import type { TimelineStop } from "@/features/experience/timeline-stops";
-import { formatPeriod } from "@/lib/format-period";
+import { joinDetails } from "@/lib/join-details";
 import { toPlainLine } from "@/lib/to-plain-line";
 import type { HomePage, SiteSetting } from "@/payload-types";
 
 type ContactSettings = Pick<SiteSetting, "email" | "bookingUrl" | "footer"> & { resumeUrl?: string };
 
+type RichText = HomePage["hero"]["statement"];
+
 type CaseStudyExcerpt = {
   slug?: string | null;
-  title: string;
-  titleHighlight?: string | null;
-  excerpt: HomePage["hero"]["statement"];
+  title: RichText;
+  excerpt: RichText;
 };
 
 type CaseStudyPageData = {
-  title: string;
-  titleHighlight?: string | null;
+  title: RichText;
   company: string;
   companySlug?: string | null;
-  industry: string;
+  industry?: string | null;
   role: string;
-  startDate: string;
-  endDate?: string | null;
+  period?: string;
   contentMarkdown: string;
 };
 
 const joinBlocks = (blocks: (string | false | null | undefined)[]) => `${blocks.filter(Boolean).join("\n\n")}\n`;
-
-const toTitle = ({ title, titleHighlight }: { title: string; titleHighlight?: string | null }) =>
-  [title, titleHighlight].filter(Boolean).join(" ");
 
 function toContactList({ email, bookingUrl, footer, resumeUrl }: ContactSettings) {
   return [
@@ -70,12 +66,12 @@ export function toHomeMarkdown({
       })
       .join("\n"),
     "## Experience",
-    ...positions.map(({ company, companySlug, role, period, summary }) =>
+    ...positions.map(({ company, companySlug, role, period, excerpt }) =>
       [
         `### ${company}`,
         `${role}, ${period}`,
-        summary,
-        companySlug && `[Projects at ${company}](${origin}/companies/${companySlug})`,
+        excerpt,
+        companySlug && `[More about ${company}](${origin}/companies/${companySlug})`,
       ]
         .filter(Boolean)
         .join("\n\n"),
@@ -84,7 +80,7 @@ export function toHomeMarkdown({
     caseStudiesTab.lede,
     ...caseStudies.map(
       (caseStudy) =>
-        `### [${toTitle(caseStudy)}](${origin}/case-studies/${caseStudy.slug})\n\n${toPlainLine(caseStudy.excerpt)}`,
+        `### [${toPlainLine(caseStudy.title)}](${origin}/case-studies/${caseStudy.slug})\n\n${toPlainLine(caseStudy.excerpt)}`,
     ),
     "## Contact",
     contact.statement,
@@ -92,16 +88,20 @@ export function toHomeMarkdown({
   ]);
 }
 
-export function toCompanyMarkdown({ company, role, period, summary, projects }: CompanyPageModel, origin: string) {
+export function toCompanyMarkdown(
+  { company, role, period, contentMarkdown, caseStudies, projects }: CompanyPageModel & { contentMarkdown: string },
+  origin: string,
+) {
   return joinBlocks([
     `# ${company}`,
     `${role}, ${period}`,
-    summary,
+    contentMarkdown,
+    ...caseStudies.map((caseStudy) => `## [${toPlainLine(caseStudy.title)}](${origin}/case-studies/${caseStudy.slug})`),
     ...projects.map(
       ({ name, period: projectPeriod, industry, role: projectRole, workItems, stackTools, caseStudySlug }) =>
         [
           `## ${name}`,
-          `${projectPeriod} · ${industry} · ${projectRole}`,
+          joinDetails([projectPeriod, industry, projectRole]),
           workItems.map((item) => `- ${item}`).join("\n"),
           stackTools.length > 0 && `Stack: ${stackTools.join(", ")}`,
           caseStudySlug && `[Read the case study](${origin}/case-studies/${caseStudySlug})`,
@@ -113,22 +113,12 @@ export function toCompanyMarkdown({ company, role, period, summary, projects }: 
 }
 
 export function toCaseStudyMarkdown(
-  {
-    title,
-    titleHighlight,
-    company,
-    companySlug,
-    industry,
-    role,
-    startDate,
-    endDate,
-    contentMarkdown,
-  }: CaseStudyPageData,
+  { title, company, companySlug, industry, role, period, contentMarkdown }: CaseStudyPageData,
   origin: string,
 ) {
   return joinBlocks([
-    `# ${toTitle({ title, titleHighlight })}`,
-    `${company} · ${industry} · ${formatPeriod(startDate, endDate)} · ${role}`,
+    `# ${toPlainLine(title)}`,
+    joinDetails([company, industry, period, role]),
     contentMarkdown,
     companySlug && `[Back to ${company}](${origin}/companies/${companySlug})`,
   ]);

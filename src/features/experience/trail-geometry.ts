@@ -48,6 +48,10 @@ export function getStopWorld(index: number, stopCount: number) {
   return TRAIL_START + (index / stopCount) * (TRAIL_END - TRAIL_START);
 }
 
+export function getStopProgress(stopIndex: number, stopCount: number) {
+  return stopIndex / (stopCount + 1);
+}
+
 export const FLAG_WORLD = TRAIL_END + 0.012;
 
 export function getTimelineState(progress: number, stopCount: number) {

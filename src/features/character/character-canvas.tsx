@@ -5,8 +5,8 @@ import { useRef } from "react";
 
 import { useActiveSection } from "@/hooks/use-active-section";
 
-import { PORTRAIT_ALT } from "./character-config";
 import { useCharacterScene } from "./hooks/use-character-scene";
+import { useFocusTargetNod } from "./hooks/use-focus-target-nod";
 import { useCharacterStop } from "./hooks/use-character-stop";
 import { useContactWave } from "./hooks/use-contact-wave";
 import { useSceneAppearance } from "./hooks/use-scene-appearance";
@@ -25,16 +25,9 @@ export function CharacterCanvas() {
   useCharacterStop(canvasRef);
   useSceneAppearance(scene, activeSectionId, stageTheme);
   useContactWave(scene, activeSectionId);
+  useFocusTargetNod(scene);
   useSceneViewport(scene, canvasRef);
   useSceneRenderLoop(scene, canvasRef, activeSectionId === FADED_OUT_SECTION_ID);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      role="img"
-      aria-label={PORTRAIT_ALT}
-      data-ready={scene ? "" : undefined}
-      className="character-canvas"
-    />
-  );
+  return <canvas ref={canvasRef} aria-hidden="true" data-ready={scene ? "" : undefined} className="character-canvas" />;
 }

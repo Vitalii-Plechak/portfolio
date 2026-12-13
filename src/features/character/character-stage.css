@@ -10,6 +10,7 @@
   width: 50vw;
   height: calc(100svh - 12rem);
   pointer-events: none;
+  transform: translateX(-50%);
   transition:
     transform var(--character-slide-duration) var(--ease-emphasized),
     opacity 0.6s ease;
@@ -142,10 +143,6 @@
   --glass-left: 61vw;
 }
 
-:root[data-section="hero"] .character-stage {
-  transform: translateX(-50%);
-}
-
 :root[data-section="skills"] .character-stage {
   transform: translateX(-100%);
 }
@@ -208,7 +205,7 @@
     height: 86svh;
   }
 
-  :root[data-section] .character-stage {
+  :root .character-track .character-stage {
     position: sticky;
     inset: auto;
     top: calc(100svh - 46svh - 64px);

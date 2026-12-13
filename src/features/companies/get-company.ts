@@ -1,10 +1,14 @@
 import { cacheTag } from "next/cache";
+import type { Where } from "payload";
 
 import { formatPeriod } from "@/lib/format-period";
+import { HAS_COMPANY_PAGE } from "@/lib/has-company-page";
 import { latestDate } from "@/lib/latest-date";
 import { getPayloadClient } from "@/lib/payload-client";
 
 import { toCompanyPageModel } from "./company-page-model";
+
+const WITHOUT_PROJECT: Where = { project: { exists: false } };
 
 export async function getCompany(slug: string) {
   "use cache";
@@ -13,11 +17,20 @@ export async function getCompany(slug: string) {
   const payload = await getPayloadClient();
   const { docs } = await payload.find({
     collection: "positions",
-    where: { slug: { equals: slug } },
+    where: { and: [{ slug: { equals: slug } }, HAS_COMPANY_PAGE] },
     limit: 1,
     depth: 2,
-    joins: { projects: { limit: 0 } },
-    select: { company: true, role: true, summary: true, startDate: true, endDate: true, projects: true },
+    joins: { projects: { limit: 0 }, caseStudies: { limit: 0, sort: "_order", where: WITHOUT_PROJECT } },
+    select: {
+      company: true,
+      role: true,
+      excerpt: true,
+      content: true,
+      startDate: true,
+      endDate: true,
+      projects: true,
+      caseStudies: true,
+    },
     populate: {
       projects: {
         name: true,
@@ -30,7 +43,7 @@ export async function getCompany(slug: string) {
         caseStudy: true,
       },
       "stack-tools": { name: true },
-      "case-studies": { slug: true },
+      "case-studies": { slug: true, title: true },
     },
   });
 
@@ -39,12 +52,12 @@ export async function getCompany(slug: string) {
 
 export async function getCompanySlugs() {
   "use cache";
-  cacheTag("positions", "projects");
+  cacheTag("positions", "projects", "case-studies");
 
   const payload = await getPayloadClient();
   const { docs } = await payload.find({
     collection: "positions",
-    where: { "projects.id": { exists: true } },
+    where: HAS_COMPANY_PAGE,
     depth: 0,
     pagination: false,
     select: { slug: true },
@@ -55,12 +68,12 @@ export async function getCompanySlugs() {
 
 export async function getCompanySitemapEntries() {
   "use cache";
-  cacheTag("positions", "projects");
+  cacheTag("positions", "projects", "case-studies");
 
   const payload = await getPayloadClient();
   const { docs } = await payload.find({
     collection: "positions",
-    where: { "projects.id": { exists: true } },
+    where: HAS_COMPANY_PAGE,
     depth: 1,
     pagination: false,
     joins: { projects: { limit: 0 } },
@@ -79,12 +92,12 @@ export async function getCompanySitemapEntries() {
 
 export async function getCompanyLinks() {
   "use cache";
-  cacheTag("positions", "projects");
+  cacheTag("positions", "projects", "case-studies");
 
   const payload = await getPayloadClient();
   const { docs } = await payload.find({
     collection: "positions",
-    where: { "projects.id": { exists: true } },
+    where: HAS_COMPANY_PAGE,
     sort: "-startDate",
     depth: 0,
     pagination: false,

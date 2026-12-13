@@ -9,13 +9,12 @@ const buttonStyles = cva(
   {
     variants: {
       variant: {
-        primary: `min-h-13 bg-ink pr-6.5 pl-[calc(--spacing(6.5)+var(--slant)/2)] text-body leading-none font-bold
-        text-ground transition-[translate,background-color] duration-180 [--slant:1rem]
-        [clip-path:polygon(var(--slant)_0,100%_0,100%_100%,0_100%)] hover:-translate-y-0.5 hover:bg-accent
-        focus-visible:[clip-path:none] motion-reduce:transition-none`,
+        primary: `slanted relative min-h-13 pr-6.5 pl-[calc(--spacing(6.5)+var(--slant)/2)] text-body leading-none
+        font-bold text-ground transition-[translate,background-color] duration-180 [--slant:1rem] before:bg-ink
+        hover:-translate-y-0.5 hover:before:bg-accent motion-reduce:transition-none`,
         pill: `rounded-full bg-ink px-6 py-3 text-base font-bold text-ground transition-colors duration-180
         hover:bg-ink/90 motion-reduce:transition-none`,
-        link: `inline link-underline whitespace-normal [&_svg]:ml-1.5 [&_svg]:inline [&_svg]:align-text-bottom
+        link: `inline link-underline whitespace-normal [&_svg]:ml-1.5 [&_svg]:inline [&_svg]:align-[calc(0.5cap-0.5rem)]
         [&_svg[data-icon=inline-start]]:mr-1.5 [&_svg[data-icon=inline-start]]:ml-0`,
       },
     },

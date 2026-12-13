@@ -18,9 +18,10 @@ export function WeatherChip({
       type="button"
       aria-label={`${WEATHER_CHOICE_LABELS[choice]}, switch to ${nextLabel}`}
       onClick={() => onChange(nextChoice)}
-      className="absolute right-content-edge bottom-24 z-6 cursor-pointer bg-(--card-ground) px-5 py-2.5 pl-6 text-small
-        leading-none font-bold text-(--card-ink) shadow-(--card-edge) backdrop-blur-md
-        [clip-path:polygon(10px_0,100%_0,100%_100%,0_100%)]"
+      className="slanted absolute right-content-edge bottom-24 z-6 cursor-pointer px-5 py-2.5 pl-6 text-small
+        leading-none font-bold text-(--card-ink) [--focus-color:var(--color-shirt)] [--slant:10px]
+        before:bg-(--card-ground) before:shadow-(--card-edge) before:backdrop-blur-md
+        dark:[--focus-color:var(--color-glacier)]"
     >
       {WEATHER_CHOICE_LABELS[choice]}
     </button>

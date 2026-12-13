@@ -1,12 +1,9 @@
-import { convertLexicalToMarkdown, editorConfigFactory } from "@payloadcms/richtext-lexical";
-
 import { getCaseStudy } from "@/features/case-studies/get-case-study";
 import { env } from "@/lib/env";
-import { getPayloadClient } from "@/lib/payload-client";
-import { caseStudyContentEditor } from "@/payload/case-study-content-editor";
 
 import { toCaseStudyMarkdown } from "../../markdown-pages";
 import { markdownResponse, notFoundResponse } from "../../markdown-response";
+import { toContentMarkdown } from "../../to-content-markdown";
 
 export async function GET(_request: Request, { params }: RouteContext<"/markdown/case-studies/[slug]">) {
   const { slug } = await params;
@@ -16,9 +13,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/markdown
     return notFoundResponse();
   }
 
-  const { config } = await getPayloadClient();
-  const editorConfig = await editorConfigFactory.fromEditor({ config, editor: caseStudyContentEditor });
-  const contentMarkdown = convertLexicalToMarkdown({ data: caseStudy.content, editorConfig });
+  const contentMarkdown = await toContentMarkdown(caseStudy.content);
 
   return markdownResponse(toCaseStudyMarkdown({ ...caseStudy, contentMarkdown }, env.siteOrigin));
 }

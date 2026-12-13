@@ -37,12 +37,12 @@ export const HomePage: GlobalConfig = {
           name: "skills",
           label: "Skills",
           fields: [
-            { name: "titleLead", type: "text", required: true, admin: { description: "The light part of the title." } },
             {
-              name: "titleEmphasis",
-              type: "text",
+              name: "title",
+              type: "richText",
               required: true,
-              admin: { description: "The heavy part of the title." },
+              editor: inlineMarksEditor,
+              admin: { description: "Plain text is the light part of the title. Bold text is the heavy part." },
             },
             {
               name: "standards",
@@ -72,12 +72,12 @@ export const HomePage: GlobalConfig = {
           label: "Experience",
           description: "The positions come from the Positions collection.",
           fields: [
-            { name: "titleLead", type: "text", required: true, admin: { description: "The light part of the title." } },
             {
-              name: "titleEmphasis",
-              type: "text",
+              name: "title",
+              type: "richText",
               required: true,
-              admin: { description: "The heavy part of the title." },
+              editor: inlineMarksEditor,
+              admin: { description: "Plain text is the light part of the title. Bold text is the heavy part." },
             },
             {
               name: "endTitle",
@@ -98,12 +98,12 @@ export const HomePage: GlobalConfig = {
           label: "Case studies",
           description: "The case studies come from the Case studies collection.",
           fields: [
-            { name: "titleLead", type: "text", required: true, admin: { description: "The light part of the title." } },
             {
-              name: "titleEmphasis",
-              type: "text",
+              name: "title",
+              type: "richText",
               required: true,
-              admin: { description: "The heavy part of the title." },
+              editor: inlineMarksEditor,
+              admin: { description: "Plain text is the light part of the title. Bold text is the heavy part." },
             },
             { name: "lede", type: "textarea", required: true },
             {
@@ -125,12 +125,12 @@ export const HomePage: GlobalConfig = {
           name: "contact",
           label: "Contact",
           fields: [
-            { name: "titleLead", type: "text", required: true, admin: { description: "The light part of the title." } },
             {
-              name: "titleEmphasis",
-              type: "text",
+              name: "title",
+              type: "richText",
               required: true,
-              admin: { description: "The heavy part of the title." },
+              editor: inlineMarksEditor,
+              admin: { description: "Plain text is the light part of the title. Bold text is the heavy part." },
             },
             { name: "statement", type: "textarea", required: true },
           ],

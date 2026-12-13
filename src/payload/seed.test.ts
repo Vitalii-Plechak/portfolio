@@ -60,7 +60,7 @@ describe("seed", () => {
     const caseStudies = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
 
     expect(positions.docs.map(({ slug }) => slug)).toContain("northwind-systems");
-    expect(caseStudies.docs.map(({ slug }) => slug)).toContain("lorem-ipsum-case-study");
+    expect(caseStudies.docs.map(({ slug }) => slug)).toContain("lorem-ipsum-case-study-without-a-minute-of-downtime");
     expect(projects.docs.length).toBeGreaterThan(0);
     expect(caseStudies.docs.length).toBeGreaterThan(0);
 
@@ -72,9 +72,15 @@ describe("seed", () => {
       expect(stackTools).not.toHaveLength(0);
     }
 
-    for (const { project } of caseStudies.docs) {
-      expect(projectIds).toContain(project);
+    for (const { position, project } of caseStudies.docs) {
+      expect(positionIds).toContain(position);
+
+      if (project) {
+        expect(projectIds).toContain(project);
+      }
     }
+
+    expect(caseStudies.docs.some(({ project }) => !project)).toBe(true);
   });
 
   it("fills the case studies tab", async () => {
@@ -83,22 +89,21 @@ describe("seed", () => {
     const { caseStudies } = await payload.findGlobal({ slug: "home-page" });
 
     expect(caseStudies).toEqual({
-      titleLead: expect.any(String),
-      titleEmphasis: expect.any(String),
+      title: expect.objectContaining({ root: expect.any(Object) }),
       lede: expect.any(String),
       finishedProjectCount: "30+",
       countNote: expect.objectContaining({ root: expect.any(Object) }),
     });
   });
 
-  it("relates each case study to a different project", async () => {
+  it("relates each project case study to a different project", async () => {
     await seed(payload);
 
     const { docs } = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
-    const projectIds = docs.map(({ project }) => project);
+    const projectIds = docs.flatMap(({ project }) => (project ? [project] : []));
 
-    expect(docs).toHaveLength(2);
-    expect(new Set(projectIds).size).toBe(docs.length);
+    expect(projectIds).toHaveLength(2);
+    expect(new Set(projectIds).size).toBe(projectIds.length);
   });
 
   it("gives each case study two h2 headings and a list in its content", async () => {
@@ -121,7 +126,7 @@ describe("seed", () => {
     const caseStudies = await payload.find({ collection: "case-studies", pagination: false, depth: 0 });
     const { totalDocs: positionCount } = await payload.count({ collection: "positions" });
     const positionsWithProject = new Set(projects.docs.map(({ position }) => position));
-    const projectsWithCaseStudy = new Set(caseStudies.docs.map(({ project }) => project));
+    const projectsWithCaseStudy = new Set(caseStudies.docs.flatMap(({ project }) => (project ? [project] : [])));
 
     expect(positionsWithProject.size).toBeLessThan(positionCount);
     expect(projectsWithCaseStudy.size).toBeLessThan(projects.docs.length);
@@ -133,8 +138,7 @@ describe("seed", () => {
     const { experience } = await payload.findGlobal({ slug: "home-page" });
 
     expect(experience).toEqual({
-      titleLead: expect.any(String),
-      titleEmphasis: expect.any(String),
+      title: expect.objectContaining({ root: expect.any(Object) }),
       endTitle: expect.any(String),
       endText: expect.any(String),
     });
@@ -146,8 +150,7 @@ describe("seed", () => {
     const { contact } = await payload.findGlobal({ slug: "home-page" });
 
     expect(contact).toEqual({
-      titleLead: expect.any(String),
-      titleEmphasis: expect.any(String),
+      title: expect.objectContaining({ root: expect.any(Object) }),
       statement: expect.any(String),
     });
   });
