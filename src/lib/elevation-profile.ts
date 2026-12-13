@@ -30,7 +30,7 @@ export const ELEVATION_PROFILE: ProfilePoint[] = TRAIL_Y_POSITIONS.map((y, index
 ]);
 
 export function createLinePath(points: readonly ProfilePoint[]) {
-  return points.map(([x, y], index) => `${index === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+  return points.map(([x, y], index) => `${index === 0 ? "M" : "L"}${Math.round(x)} ${Math.round(y)}`).join(" ");
 }
 
 export const ELEVATION_PROFILE_LINE_PATH = createLinePath(ELEVATION_PROFILE);
